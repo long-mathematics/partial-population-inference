@@ -16,6 +16,8 @@ guarantees and limitations of each choice.
 
 The [incidence companion](manuscripts/incidence_inference.tex) derives an unbiased risk estimate for Poisson Good–Turing from shared observation histories, identifies the worst overlap at a fixed type budget, and gives a count-corrected estimator. It also gives a finite-sample interval for the expected number of new features in the next iid batch and a separate upper limit for the probability of any discovery. The [audit and usage examples](audit/INCIDENCE.md) describe which procedures need whole-batch histories, the known batch cap and the sampling design. The [original bridge handoff](research/incidence_bridge_transfer.md) records the starting point.
 
+Hexagon received the first version of the overlapping-batch companion on December 3, 2026. The [publication audit](audit/INCIDENCE.md#hexagon-reconciliation-on-december-3-2026) records the source match and the disposition of the five earlier manuscripts.
+
 ## Classical estimators and applications
 
 | Estimator or method | Inferential target | Treatment in this repository |
