@@ -1,0 +1,32 @@
+{
+  "seed": 10427,
+  "replicates_per_law": 2000,
+  "effort": 10,
+  "batch_cap": 2,
+  "results": [
+    {
+      "model": "disjoint pairs",
+      "canonical_mse": 0.320751,
+      "corrected_mse": 0.239512,
+      "paired_difference_se": 0.006283,
+      "canonical_exact": 0.318705,
+      "corrected_exact": 0.243183
+    },
+    {
+      "model": "cycle edges",
+      "canonical_mse": 0.133342,
+      "corrected_mse": 0.145006,
+      "paired_difference_se": 0.004375,
+      "canonical_exact": 0.130831,
+      "corrected_exact": 0.139111
+    },
+    {
+      "model": "fixed pair",
+      "canonical_mse": 0.0,
+      "corrected_mse": 0.067627,
+      "paired_difference_se": 0.002128,
+      "canonical_exact": 0.0002,
+      "corrected_exact": 0.072878
+    }
+  ]
+}

@@ -1,7 +1,13 @@
 PYTHON ?= python
 LATEXMK ?= latexmk
-.PHONY: check check-discovery check-transfer check-new check-capture check-projection check-empirical check-pdfs pdf publish-pdfs
-check: check-discovery check-transfer check-new check-capture check-projection check-empirical check-pdfs
+.PHONY: check check-discovery check-transfer check-new check-capture check-projection check-empirical check-pdfs check-incidence pdf publish-pdfs
+check: check-discovery check-transfer check-new check-capture check-projection check-empirical check-pdfs check-incidence
+check-incidence:
+	PYTHONPATH=src $(PYTHON) verification/incidence/check_kernels.py
+	PYTHONPATH=src $(PYTHON) verification/verify_incidence_risk.py
+	PYTHONPATH=src $(PYTHON) verification/verify_incidence_normalizer.py
+	PYTHONPATH=src $(PYTHON) verification/verify_incidence_prediction.py
+	PYTHONPATH=src $(PYTHON) verification/incidence/paired_example.py --check
 check-discovery:
 	$(PYTHON) verification/discovery/run_checks.py
 check-transfer:
@@ -25,6 +31,7 @@ pdf:
 	$(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error -outdir=build research/master_identity_and_deletion.tex
 	$(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error -outdir=build manuscripts/capture_recapture.tex
 	$(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error -outdir=build manuscripts/classical_data.tex
+	$(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error -outdir=build manuscripts/incidence_inference.tex
 	$(PYTHON) scripts/check_latex_logs.py
 publish-pdfs: pdf
 	$(PYTHON) scripts/pdfs.py --publish

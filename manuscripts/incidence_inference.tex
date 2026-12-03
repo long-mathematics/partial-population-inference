@@ -1,0 +1,679 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}\newcommand{\Pois}{\operatorname{Pois}}
+\DeclareMathOperator{\Cov}{Cov}
+\title{Good--Turing Risk and Calibrated Discovery\protect\\for Overlapping Batches}
+\author{Christopher D. Long}
+\date{December 2, 2026\\Research draft, version 0.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose each survey records a random set of features. The expected number of
+unseen features in the next set and the probability of any discovery depend on
+different aspects of the population. For the first target we derive an exact
+Good--Turing risk kernel and a nonnegative unbiased estimate of its Poisson
+risk from coincident singleton and doubleton observation histories. At fixed
+batch probabilities and sizes, disjoint feature blocks maximize that risk.
+For a known batch-size cap $B$, correcting for the random survey count improves
+the sharp uniform Poisson risk constant from $1$ to $0.608037$ in units of
+$B^2/t$. The same asymptotic constant governs the worst fixed-sample risk of
+the ordinary incidence estimator. We construct a two-sided fixed-sample
+confidence interval from marginal counts by combining a read-$B$ moment bound
+with whole-batch deletion. For the probability of any discovery we give an
+incidence-based holdout bound requiring no size cap. We also characterize the
+attainable law of the next discovery count from panel marginals and derive a
+simultaneous prediction rule for future discovery paths. The confidence and
+prediction statements specify which observations their coverage averages over.
+\end{abstract}
+
+\section{Observations, targets and information}
+A batch $C$ is a finite subset of a countable label space, with law $q$,
+and successive batches are iid. The empty batch is a valid observation.
+Write $p_i=\PP(i\in C)$, $p_{ij}=\PP(i,j\in C)$, including $p_{ii}=p_i$.
+Assume $\sum_i p_i=\E|C|<\infty$ for incidence means. A bound $|C|\le B$,
+when invoked, uses a positive integer and holds for the population. Let $D$ be the record, $S$ its
+observed union, $X_i$ the occurrence count and $F_r=\sum_i\ind\{X_i=r\}$.
+In the fixed design the record has $n$ batches. In the Poisson design its
+length $N\sim\Pois(t)$ is independent of the iid sequence and $t>0$ is known.
+In either experiment the realized unseen incidence mass and hit probability are
+\[
+ U=\E[|C'\setminus S|\mid D]=\sum_{i\notin S}p_i,\qquad
+ P=\PP(C'\not\subseteq S\mid D)
+\]
+for an independent next batch $C'$. Thus $U$ can exceed one. Missing
+batch-type mass is instead $\sum_{A:M_A=0}q_A$, where $M_A$ counts whole
+batches of type $A$. A previously unseen combination of familiar labels
+changes batch-type mass without revealing a feature. Distinct future
+discoveries count each new label only once across a specified future window.
+Recaptures count labels already in $S$. Richness counts positive-incidence
+labels, while $\#\{i:X_i\le r,\ p_i>0\}$ counts insufficiently covered labels.
+These counts can be infinite even when $U$ is finite.
+
+The rate-weighted measure $\sum_i p_i\delta_{p_i}$ suffices for additive
+first moments. For instance its $(k-1)$st moment $\sum_i p_i^k$ is recovered
+without bias by $\sum_i\binom{X_i}{k}/\binom{n}{k}$ for $1\le k\le n$.
+Normalized incidence diversity uses the probabilities $p_i/\sum_j p_j$
+when the denominator is positive. The normalization and Hill transformation
+are nonlinear. A complete law $q$ determines $p_i$ and simultaneous
+incidences of all orders. Marginals alone need not identify even $P$ for a
+specified $S$. Take two labels and compare $q_{12}=1/4$ with
+$q_1=q_2=1/4$, assigning remaining mass to the empty batch in each case.
+With $S$ empty both give $U=1/2$, but $P=1/4$ and $1/2$ respectively.
+Selecting a uniform slot from a batch padded to two slots gives the
+same one-label observation law in both models. Whole batches distinguish them.
+
+Finite data impose an additional limit even if the full iid experiment
+identifies $q$. Give the empty batch mass $1-\epsilon$ and distribute
+$\epsilon$ over $L$ fresh singletons. Relative to an always-empty population,
+the total variation distance of $n$-record laws is $1-(1-\epsilon)^n$ for
+every $L$. An honest finite deterministic upper richness endpoint at the
+all-empty record is impossible over this class. If the target counts objects
+of zero detection probability as well, arbitrary additions preserve the
+entire observation law. An actual population under heterogeneous
+capture requires a sampling design or explicit assumptions about inclusion.
+Independent object histories and fixed-size marking have separate
+likelihoods in the capture--recapture companion \cite{repository}.
+
+\section{The sampling kernel and first-moment inversion}
+Condition the independent type clocks of rates $q_A$ on all terminal counts
+(times are measured in units of effort). Each indexed occurrence then has
+an independent uniform time as a fraction of the total horizon. With interval
+lengths $v_j$ summing to one, the conditional increment PGF is
+\[
+ \prod_A\left(\sum_j v_j\prod_{i\in A}z_{ij}\right)^{M_A}.
+\]
+For a two-interval split this is the scalar bridge. Shared events give
+conditional raw count covariance
+$(\min(u,v)-uv)\sum_{A\ni i,j}M_A$ at times $u,v$.
+The rate parameters have disappeared from the conditional experiment.
+At fixed retained size $k$, the type vector $b$ has probability
+$\prod_A\binom{M_A}{b_A}/\binom nk$ for $\sum b_A=k$. Thus the retained
+PGF is $[y^k]\prod_A(1+y\prod_{i\in A}z_i)^{M_A}/\binom nk$.
+Both statements follow by assigning one mark per indexed event or choosing
+its index in a uniform subset. The handoff's records $(12,3)$ and $(13,2)$
+have identical marginals but different retained PGFs. Auxiliary times permit
+exact averaging of statistics on nested surveys. Given the entire terminal
+record, averaging independent auxiliary randomness cannot increase squared
+error for a target determined by that record and the model (conditional Jensen).
+
+Write $K_{n,k}g$ for the average over subsets of a symmetric statistic.
+Every fixed indexed subset is iid. Hence $\E K_{n,k}g=\E_{q,k}g$.
+In particular if $g_k\ge0$ and $\sum_k\pi_t(k)\E_{q,k}g_k\le1$, then
+$\E\sum_{k\le n}\pi_t(k)K_{n,k}g_k\le1$, with
+$\pi_t(k)=e^{-t}t^k/k!$. The missing tail stays outside the sum. The
+inequality can be strict even with equality in the original experiment.
+Conditional on the endpoint, the bridge history supplies no further rate information.
+These bridge and transfer principles predate this work \cite{last,repository}.
+
+For one label, $X_i\sim\mathrm{Bin}(n,p_i)$ or $\Pois(tp_i)$.
+Thus $\E F_1/n=\E U_{n-1}$, with bias $\sum_i p_i^2(1-p_i)^{n-1}$
+for $U_n$; $\E F_1/t=\E U$ in the Poisson design. More generally,
+$(r+1)\E F_{r+1}(n+1)/(n+1)=\sum_i p_i\PP(X_i(n)=r)$.
+Expected future discoveries observed at least $r$ times in $m$ new iid
+batches equal $\sum_i(1-p_i)^n\PP(\mathrm{Bin}(m,p_i)\ge r)$.
+Replacing the absence factor by $1-(1-p_i)^n$ gives recaptures with the
+same threshold. Applying the same formulas to the type labels $A$ recovers
+batch-type quantities. For a finite population Cauchy--Schwarz on the
+binomial probabilities yields
+$2n\E F_0\E F_2\ge(n-1)(\E F_1)^2$ for $n\ge2$, with the familiar
+Poisson factor $2\E F_0\E F_2\ge(\E F_1)^2$. These are population moment
+inequalities behind Chao2; a sample ratio needs separate calibration.
+The rarefaction mean $\sum_{X_i>0}[1-\binom{n-X_i}k/\binom nk]$
+likewise uses only marginal counts \cite{colwell,ayed}.
+
+For independent Poisson past and future efforts $t,s$ in the same law,
+write $b=s/t$. The sum over labels of the following statistic of $X_i$
+has the same mean as the number of new features with future frequency at least $r$:
+\[
+ g_{r,b}(j)=\ind\{j\ge r\}(-1)^{j-r}\binom{j-1}{r-1} b^j
+ \quad (r\ge1,\ g_{r,b}(j)=0\text{ for }j<r).
+\]
+Indeed for $a=tp_i$, expand
+$1-e^{-ba}\sum_{l<r}(ba)^l/l!$ in powers $a^j/j!$, using
+$\sum_{l=0}^{r-1}(-1)^l\binom jl=(-1)^{r-1}\binom{j-1}{r-1}$ for $j\ge r$.
+Multiplication by $e^{-a}$ accounts for past absence. For finitely many
+independent survey designs with rates $p_{id}$ and paired past/future
+efforts $t_d>0,s_d\ge0$ and $\sum_i p_{id}<\infty$, multiply the corresponding $g$'s \emph{per label}
+and sum. This recovers the mean count absent from every past survey and
+passing every future threshold. Matching feature labels across surveys is
+necessary. For fixed finite efforts each absolute Poisson series is bounded
+by a constant times $p_{id}$ on $[0,1]$, so the sums are justified. Instability
+may nevertheless grow rapidly with the horizon. For fixed $n$ there is no
+general exact extrapolator even for one possible feature: expectations of
+statistics are polynomials of degree at most $n$, whereas
+$(1-p)^n[1-(1-p)^m]$ has degree $n+m$ for $m>0$ \cite{good,eriksson}.
+
+\section{Exact risk and the extremal geometry of overlap}
+Let $c=p_{ij}$, $p=p_i$, $s=p_j$ and $u=p+s-c$ for an ordered pair.
+Write $R_P(t)=\E(F_1/t-U)^2$ and $S(t)=\sum_i p_i e^{-tp_i}$.
+In the next two risk identities it suffices that $\E|C|^2<\infty$.
+For each label let $H_i$ be its set of observed batch indices, and let
+$n_H$ count labels with the same nonempty $H_i=H$.
+
+\begin{theorem}[Pair risk and a history estimator]\label{thm:risk}
+In the Poisson design,
+\[
+ R_P(t)=\sum_{i,j}(c/t+c^2)e^{-tu},\qquad
+ \widehat R_P=t^{-2}\Big(\sum_{|H|=1}n_H^2+2\sum_{|H|=2}n_H^2\Big)
+ \quad\text{satisfies}\quad \E\widehat R_P=R_P(t).
+\]
+For prescribed positive type probabilities and sizes, replacing each type's
+features by private copies maximizes $R_P(t)$ on an unrestricted label space.
+Equality in the resulting bound holds precisely when distinct positive types
+have disjoint label sets.
+\end{theorem}
+\begin{proof}
+Set $a=tp$, $b=ts$, $z=tc$, $v=tu$ and $Y_i=\ind_{X_i=1}-a\ind_{X_i=0}$.
+Shared, $i$-only and $j$-only event counts are independent Poissons. The
+probabilities of $(0,0),(1,0),(0,1),(1,1)$, multiplied by $e^v$, are
+$1,a-z,b-z,(a-z)(b-z)+z$. Therefore $\E Y_iY_j=(z+z^2)e^{-v}$, also on
+the diagonal. Equal indexed histories of size $k$ have probability
+$e^{-v}z^k/k!$. Summing for $k=1,2$ proves the estimator claim. Finite
+label truncations converge in squared mean since $F_1$ is dominated by the
+compound Poisson total incidence and $U\le\E|C|$.
+
+Put $x_A=tq_A$ and $f(x)=(1+x)e^{-x}$. Expand the factor $z$ as a sum of
+$x_A$ over types containing the pair. For each summand $v\ge z\ge x_A$,
+so $(1+z)e^{-v}\le f(x_A)$ by monotonicity. This gives
+$t^2R_P\le\sum_A |A|^2x_A f(x_A)$. Private copies attain equality.
+Any label shared by two positive types gives strict inequality in its
+diagonal term because $f$ is strictly decreasing on $(0,\infty)$.
+\end{proof}
+
+For at most $K$ positive types and $|C|\le B$, with at least $BK$ available
+labels, the exact maximum is $B^2$ times the ordinary $K$-label maximum
+under the same Poisson effort. The uniform and one-heavy phase classification
+in \cite{phase} thus transfers with a \emph{type} budget; a feature budget
+can forbid the private-block extremizers. With unrestricted type count the
+supremum is $B^2/t$, approached by increasingly many equiprobable private
+full blocks. The statistic $\widehat R_P$ uses expected $O(N+L)$ hashing operations
+for $L$ observed incidences: retain the first two indices and a saturation
+flag for each feature. Unbiased risk estimation alone gives no studentized
+coverage guarantee.
+
+\begin{theorem}[Removing survey-count noise]\label{thm:control}
+Suppose $|C|\le B$. For a fixed real $h$, let
+$T_h=(F_1-h B(N-t))/t$. Its mean error for $U$ is zero and
+\[
+ R_h=R_P(t)+(h^2B^2-2hB S(t))/t.
+\]
+For $h\ge0$, $tR_h/B^2\le h^2+e^{-2h}$. Let $h_*=e^{-2h_*}>0$ and
+$\kappa=h_*^2+h_*=0.6080367865\ldots$. The bound $R_{h_*}\le\kappa B^2/t$
+is attained at $t=2h_*K$ for each positive integer $K$. The constant is
+optimal asymptotically in the class of all deterministic linear coefficients
+$h_t$, with unrestricted type count.
+\end{theorem}
+\begin{proof}
+$N-X_i$ is independent of $X_i$, so $\E[Y_i(N-t)]=tp_i e^{-tp_i}$.
+This gives the risk identity. Since $z\le a\le v$ and
+$\sum_j p_{ij}=\E[|C|\ind_{i\in C}]\le B p_i$, the pair formula yields
+$tR_P\le B\sum_i p_i(1+tp_i)e^{-tp_i}$. Subtract the covariance term
+and maximize $(1+x-2h)e^{-x}$ over $x\ge0$ to obtain $e^{-2h}$.
+Use $\sum_i p_i\le B$ and minimize $h^2+e^{-2h}$. On $K$ equiprobable
+private full blocks, with $x=t/K$, the normalized risk is exactly
+$(h-e^{-x})^2+(1+x)e^{-x}-e^{-2x}$. Take $x=2h_*$ or take the nearest
+positive integer $K$ to $t/(2h_*)$ as $t\to\infty$. Dropping the square
+proves the lower bound for any sequence $h_t$.
+\end{proof}
+
+Projecting $T_{h_*}$ onto $[0,B]$ and taking radius
+$B\sqrt{\kappa/(\alpha t)}$ gives a Poisson-design interval by Markov's
+inequality. $N$ includes empty batches. With $t=10$, $B=2$, the exact
+model MSEs (rounded) illustrate the distinction between worst-case and
+pointwise performance.
+\begin{center}
+\begin{tabular}{lrr}\toprule
+Equiprobable batch types & $F_1/t$ & $T_{h_*}$\\\midrule
+Twelve disjoint pairs & .31870535 & .24318264\\
+Twelve edges of a cycle & .13083149 & .13911055\\
+A single fixed pair & .00019976 & .07287789\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}[Fixed-size canonical risk]\label{thm:fixed}
+Write $R_F(n)=\E(F_1/n-U_n)^2$. For $n\ge2$ the exact summand per ordered
+pair is
+\[
+ (1-u)^{n-2}\left[(c-pu)(c-su)+(c-ps)/n\right].
+\]
+Uniformly in $n\ge1$ and $|C|\le B$,
+$|R_F(n)-R_P(n)+S(n)^2/n|\le23B^2/n^2$. Consequently
+$R_F(n)\le (\kappa+23/n)B^2/n$ and its supremum is
+$\kappa B^2/n+O(B^2/n^2)$. The supremum ranges over unrestricted label
+and type counts.
+\end{theorem}
+\begin{proof}
+Write $b=(1-u)^{n-2}$. Enumerate the same four joint count events as in
+Theorem~\ref{thm:risk}. Their probabilities are $(1-u)^n$,
+$n(p-c)(1-u)^{n-1}$, $n(s-c)(1-u)^{n-1}$, and
+$nc(1-u)^{n-1}+n(n-1)(p-c)(s-c)b$. Expansion gives the stated summand,
+with $0^0=1$. For $n\ge4$ put $x=nu$, $e_u=e^{-x}$. Telescoping the
+difference between $(e^{-u})^n$ and $(1-u)^n$, using
+$0\le e^{-u}-(1-u)\le u^2/2$, gives
+$|b-e_u|\le(2x+x^2/2)e^{-x/2}/n$ and $b\le e^{-x/2}$.
+The pair contribution to the remainder is the sum
+\begin{align*}
+ &(b-e_u)(c^2+c/n)-bcu(p+s)+bpsu^2\\
+ &\hspace{18mm}{}-ps(b-e_u)/n-ps e_u(1-e^{-nc})/n .
+\end{align*}
+Use $p,s,c\le u$, $1-e^{-nc}\le nc$,
+$\sum c,\sum ps\le B^2$ and $A_k=(2k/e)^k=\sup_{x\ge0}x^ke^{-x/2}$.
+The five absolute sums, in units $B^2/n^2$, are bounded respectively by
+$A_3/2+5A_2/2+2A_1$, $2A_2$, $A_2$, $2A_1+A_2/2$, $4/e^2$.
+For example, in the last use $ps\le u^2$ after factoring out $c$.
+Their sum is below 23. For $n\le3$ use $R_F\le B^2$, $R_P\le B^2/n$,
+$S\le B$. Completing a square gives
+$R_P(n)-S(n)^2/n\le R_{h_*}(n)$. On the private uniform blocks the leading
+normalized expression is $(1+x)e^{-x}-e^{-2x}$. Taking
+$K$ nearest to $n/(2h_*)$ gives the asserted matching order.
+\end{proof}
+
+The fixed-size all-estimator minimax risk is at least $B^2$ times that of
+ordinary missing mass: encode each label as a known private $B$-block.
+The observed experiments are equivalent and the target scales by $B$.
+This gives the minimax rate with Theorem~\ref{thm:fixed}; determining the
+all-estimator constant remains open. The ordinary fixed-size constant
+$\kappa$ is known \cite{acharya,skorski}. Unbiased estimation of $R_F(n)$ for
+all laws needs two additional batches already on one possible feature:
+the risk $p^2(1-p)^n+(p/n)(1-p)^{n-1}$ has degree $n+2$. Two suffice:
+for each training $n$-subset of $n+2$ observations, multiply
+$(F_1/n-Z_1)(F_1/n-Z_2)$, where each $Z_j$ is the number new relative to
+that same training subset in validation batch $j$. Average over subsets.
+Conditional independence gives the required expectation.
+
+\section{Finite-sample confidence from marginal counts}
+A species-wise product of ordinary marginal moment generating functions can
+underestimate the true normalizer. Two features always observed together give
+$\E Z^2>(\E Z)^2$ for a nonconstant factor $Z$. A replacement is the
+generalized H\"older inequality of Finner \cite{finner}. If nonnegative
+functions $G_i$ depend on the independent type counts incident to $i$, and
+$w_i>0$ satisfy $\sum_{i\in A} w_i\le1$ for every positive type, then
+\[
+ \E\prod_i G_i^{w_i}\le\prod_i (\E G_i)^{w_i}.
+\]
+For finite families integrate one independent coordinate at a time, applying
+H\"older to its incident functions with weights $w_i$ and filling unused
+weight with the constant one. For countably many input coordinates and a finite panel, approximate
+each factor in its indicated norm by conditional expectations on increasing
+finite coordinate sets and use Fatou. For factors of feature counts one
+can also aggregate clocks by their intersection with the panel. Take growing panels and Fatou for nonnegative products with an
+almost sure limit. With unknown hypergraph and a known cap take $w_i=1/B$.
+An observed batch maximum cannot establish this population constraint.
+
+\begin{theorem}[A marginal-count interval for realized unseen incidence]\label{thm:ci}
+Fix $n\ge1$, $B\ge1$, $0<\alpha<1$, $0<t\le n$ and $0<h\le1/2$ before
+seeing the data. Let $K\sim\Pois(t)$ conditioned on $K\le n$, and conditional
+on $K$ retain a uniform $K$-subset of the record. Define
+\[
+ \rho=\PP(\Pois(t)\le n),\quad d=1-\E K/n,\quad
+ A=\E_{\rm del} F_1^{[K]},\quad
+ L=\log(2/(\alpha\rho)).
+\]
+Set $r_+=B(h/2+L/(ht))$, $r_-=B(3h/5+L/(ht))$. The interval with endpoints
+\[
+ \max\left(0,\frac{A/t-r_--dB}{1-d}\right),
+ \qquad \min(B,A/t+r_+)
+\]
+covers $U_n$ with probability at least $1-\alpha$ for every such iid
+population. Only the positive marginal counts and the total sample size
+enter the procedure.
+\end{theorem}
+\begin{proof}
+For $X\sim\Pois(a)$ put $Y=a\ind_{X=0}-\ind_{X=1}$. Its mean is zero.
+Let $m_l(a)=\E e^{lY}$. Using the probabilities at zero and one,
+\[
+ \frac{m_l(a)-1}{a}
+ =\int_0^l\left(e^{-(1-v)a}-e^{-a-v}\right)\,dv .
+\]
+For $0\le v\le1/2$ the integrand at $a=0$ is $1-e^{-v}\le v$, and it
+vanishes as $a\to\infty$. At an interior maximum the derivative is zero
+and the value is $v e^{-(1-v)a}\le v$. For $l=-h$ write the integrand
+after reversing sign as $e^{v-a}-e^{-(1+v)a}$, $0\le v\le h$. It is
+decreasing in $a$ since $1+v\le e^v$. Therefore
+\[
+ \log m_h(a)\le ah^2/2,\qquad
+ \log m_{-h}(a)\le a(e^h-1-h)\le 3ah^2/5 .
+\]
+For the last inequality bound the series divided by $h^2$ by
+$1/2+(h/6)/(1-h/4)\le25/42$. Since $\sum_i tp_i\le tB$, Finner with
+$w_i=1/B$ proves that $\exp\{l(tU-F_1)/B-c_l\}$, with
+$c_h=th^2/2$, $c_{-h}=3th^2/5$, has expectation at most one in the
+Poisson experiment. The exponent converges on countable supports:
+$U\le B$ and $F_1\le BN$.
+
+Transfer the score at the candidate true $q$ by the unnormalized deletion
+weights. The transferred score dominates, by Jensen,
+\[
+ \rho\exp\{l(t\E_{\rm del}U_{[K]}-A)/B-c_l\}.
+\]
+Any feature already seen in the full record has a specified occurrence.
+Losing it requires deleting that occurrence, of probability $d$. Thus
+$U_n\le\E_{\rm del}U_{[K]}\le(1-d)U_n+dB$.
+Use the lower bound at $l=h$, the upper at $l=-h$, and apply Markov to
+each dominated score at threshold $2/\alpha$. Solving the two inequalities
+gives the displayed interval. In particular the factor $\rho$ survives the
+conditional averaging.
+\end{proof}
+
+A feature of frequency $x$ contributes the mean of
+$x\binom{n-x}{K-1}/\binom nK$ to $A$ (zero for $K=0$).
+The implementation computes all contributions in $O(n+D)$ rational
+operations for $D$ observed features. Let $a_x$ be the deletion probability
+of avoiding $x$ marked events. Then $a_0=1$, $a_1=d$ and the contribution
+is $x(a_{x-1}-a_x)$. To see the recurrence set
+$G(s)=\sum_{k=0}^n t^k s^{n-k}/k!$. Its coefficient of $(s-1)^x$ is
+$G(1)\binom nx a_x$. Expand
+$s^2G'=(ns-t)G+t^{n+1}/n!$ at one to obtain
+$(n-x)a_{x+1}=(n-t-2x)a_x+xa_{x-1}$ for $1\le x<n$.
+Cantelli gives $\rho\ge (n+1-t)^2/[(n+1-t)^2+t]$.
+The code rounds the logarithmic penalty upward using rational arithmetic.
+These are arithmetic-operation bounds; rational bit lengths grow with $n$.
+
+For $n\ge2$ choose $t=n-\lfloor\sqrt n\rfloor$. Then $\rho\ge1/2$,
+$d\le(n-t+\sqrt t/\rho)/n\le3/\sqrt n$ by Cauchy--Schwarz.
+Taking $h$ of order $\min(1/2,\sqrt{\log(4/\alpha)/t})$ gives
+width $O(B\sqrt{\log(4/\alpha)/n})$ for $\log(4/\alpha)=O(n)$
+(after intersection with the parameter range).
+This width order is necessary at fixed conventional confidence. Give each
+of $2n$ disjoint $B$-blocks probability $p/(2n)$ and give the empty batch
+the remainder. On a record with $D'$ distinct blocks the target is
+$Bp(1-D'/(2n))$. At $p_0=1/2$, $p_1=1/2+1/(4\sqrt n)$ the record KL
+divergence is $-(n/2)\log(1-1/(4n))\le1/6$. By Pinsker the total
+variation distance is at most $1/\sqrt{12}$. Under the first law any honest
+interval covers both record-dependent targets with probability at least
+$1-2\alpha-1/\sqrt{12}$. Their separation is at least $B/(8\sqrt n)$.
+
+There is a joint version for several insufficient-coverage masses
+$U_r=\sum_i p_i\ind_{X_i\le r}$. Replace $Y$ by
+$Y_r=a\ind_{X\le r}-X\ind_{X\le r+1}$, which is centered by Poisson shifting.
+For a fixed finite direction $l$ use the deterministic normalizer
+$t\sup_{0<a\le t}a^{-1}\log\E\exp(\sum_r l_rY_r)$.
+The ratio stays bounded at zero by Taylor expansion, and the log moment
+is nonnegative by Jensen. The same Finner argument proves calibration.
+For $r<n$ the loss term enlarging $U_r$ after deletion is bounded in
+conditional mean by $d_r(B-U_r)$, with
+$d_r=1-\E[(K)_{r+1}]/(n)_{r+1}$, where $(x)_j$ is the falling factorial.
+A previously well-covered label has $r+1$ specified incidences; keeping
+them all precludes loss of coverage. At $r\ge n$ loss is zero. Use the
+appropriate sign per coordinate and univariate hypergeometric means for
+the observable scores. A preset mixture of the resulting e-values tested
+at $1/\alpha$ gives a joint region by one Markov inequality. Optimizing
+a direction on the same data needs a new justification.
+
+\section{Probability of a new feature and a joint sequential bound}
+\begin{theorem}[Holdout inversion]\label{thm:hit}
+Fix a validation size $1\le h\le n$ and $0\le a<1$. For each $h$-subset
+$J$ let $L_J$ count validation batches which contain a feature absent from
+the union of the training complement. Set
+$V_h(a)=\binom nh^{-1}\sum_J a^{L_J}$, with $0^0=1$. A distribution-free
+upper confidence limit for the full-record probability $P_n$ is
+\[
+ \min\left(1,\frac{1-(\alpha V_h(a))^{1/h}}{1-a}\right).
+\]
+It requires the complete incidence record and no bound on batch size.
+\end{theorem}
+\begin{proof}
+Conditional on a given training complement, $L_J$ is binomial with size $h$
+and hit probability $P_{-J}$. Its PGF at $a$ is
+$[1-(1-a)P_{-J}]^h$. Since $P_n\le P_{-J}$, replacing the training target
+in the denominator by $P_n$ decreases the normalized score. In the only
+singular case ($a=0$ and hit probability one), define the zero score on the
+almost sure event $L_J>0$. The score with the training target has expectation
+at most one. Averaging over $J$, applying Markov, and including equality at
+the endpoint gives the claim. When $V_h(0)=0$ the limit is one.
+\end{proof}
+
+At $a=0$, $V_h(0)$ is the fraction of deletions that preserve the full union.
+The excluded events are $H_i\subseteq J$ for observed histories of size
+at most $h$. Inclusion--exclusion groups signed coefficients by union $H$,
+with a term $\binom{n-|H|}{h-|H|}/\binom nh$ for each such union. Duplicate
+histories give one exclusion. Singleton histories force their incident
+batch to stay in training. On each connected component of the remaining
+histories the algorithm forms the polynomial counting permissible deletions
+by size, then convolves the polynomials up to degree $h$. With $d_j$ distinct
+histories in component $j$, the counting work after component formation is
+$O(\sum_j [(d_j+h)2^{d_j}+h^2]+h+1)$ arithmetic/mask operations.
+Masks have $n$ bits. Direct enumeration for general $a$ takes
+$O((L+n+1)\binom nh)$ expected hash operations. Exact computation for varying
+$h$ is \#P-hard under Turing reductions even at $B=3$. Take one batch per
+vertex of a cubic graph and one feature per edge, observed at both ends.
+Union-preserving deletions are independent sets, and summing their counts
+over all $h$ counts all independent sets \cite{greenhill}. Alternatively
+average the numerators over $R$ independent uniform splits chosen independently
+of the record. This is already a valid randomized score for any fixed $R$,
+by the same training-complement proof; its conditional Monte Carlo variance
+is at most $1/(4R)$. The
+normalized scores $V_h(a)/[1-(1-a)P_n]^h$ can be mixed with fixed weights. At $h=1$
+the complementary coverage fraction counts batches bearing at least one
+singleton label. Dividing that count by $n$ estimates $\E P_{n-1}$ without
+bias, by exchangeability. On a record consisting of one repeated nonempty
+batch, any $h<n$ gives $V_h(0)=1$ and limit $1-\alpha^{1/h}$.
+
+A sequential variant covers the hit probability and unseen incidence jointly.
+Let $S_j$ denote the union through batch $j$ and condition on the chronological
+history $\mathcal F_j$. Take $Z_j=\ind\{C_j\not\subseteq S_{j-1}\}$ for hits
+or $Z_j=|C_j\setminus S_{j-1}|/B$ for incidence. In either case
+$x_{j-1}=\E[Z_j\mid\mathcal F_{j-1}]$ is nonincreasing along every path.
+For predictable $0\le\gamma_j<1$ put
+\[
+ E_n(x)=\prod_{j=1}^n\frac{1-\gamma_j Z_j}{1-\gamma_j x}.
+\]
+$E_n(x_n)$ is a nonnegative supermartingale at the true law: it is at most
+$E_n(x_{n-1})$, whose conditional expectation is $E_{n-1}(x_{n-1})$.
+Ville's inequality applied to a fixed convex mixture of the two true
+processes gives simultaneous, all-time coverage of the pairs
+$(P_n,U_n/B)$ by inversion at $1/\alpha$. Predictable stakes and stopping
+based on the observed past are allowed. The argument uses the same iid
+next-batch law throughout. Changing survey fields adaptively can change the
+conditional means in either direction. This extends classical bounded-mean
+betting \cite{betting} to these decreasing targets.
+
+The same sequential proof applies to fixed blocks of $m$ batches at block
+boundaries. Use $Z$ equal to the number of newly discovered features reaching
+a prespecified threshold $r\le m$, divided by $\lfloor mB/r\rfloor$. Its
+conditional expectation is a sum of fixed binomial tails over a shrinking
+set of unseen labels.
+
+\section{Sharp recovery from known incidence marginals}
+Fix a finite panel $I$ of $d$ labels, such as specified labels outside a
+given observed union. Suppose their true marginal probabilities are supplied,
+and outside labels impose no further constraints. Write
+$p_{(1)}\ge\cdots\ge p_{(d)}$ for their rearrangement.
+\begin{theorem}[Feasible discovery count laws]\label{thm:geometry}
+A probability vector $(g_s)_{s=0}^{\min(B,d)}$ is the law of $|C\cap I|$
+for some population with the supplied marginals and $|C|\le B$ if and only if
+\[
+ \sum_i p_i=\sum_s s g_s,\qquad
+ \sum_{i=1}^k p_{(i)}\le\sum_s \min(k,s)g_s\quad(1\le k\le d).
+\]
+For rational marginals and masses with common denominator $m$, the same
+conditions permit an actual table of $m$ equally likely indexed batches.
+For $B\ge1$ and compatible marginals ($\sum_i p_i\le B$), the sharp continuous interval for the hit probability is
+\[
+ \left[\max\left(\max_{i\in I}p_i,\frac{\sum_{i\in I}p_i}{B}\right),
+                  \ \min\left(1,\sum_{i\in I}p_i\right)\right]
+\]
+(with the empty-panel maximum zero).
+\end{theorem}
+\begin{proof}
+Send $p_i$ units of flow from the source to feature $i$, at most $g_s$ from
+each feature to a size-$s$ node, and at most $s g_s$ from there to the sink.
+For a source-side feature subset $J$, minimizing the cut over size nodes
+costs $\sum_{i\notin J}p_i+\sum_s\min(|J|,s)g_s$. At each cardinality the
+largest demand comes from the largest marginals. The cut theorem gives
+saturation exactly under the displayed constraints. For $g_s>0$, divide
+the resulting flows to size $s$ by $g_s$. The vector lies in
+$[0,1]^d\cap\{\sum x_i=s\}$, whose vertices are binary: two fractional
+entries can be perturbed oppositely and one fractional entry contradicts
+integrality of $s$. Mix the binary vertices within that stratum. On a
+common denominator grid instead make $m g_s$ separate row nodes of size
+$s$, with unit feature-to-row capacities and source capacities $m p_i$.
+The same cuts scale by $m$, and integral maximum flow produces the table.
+This is the degree-sequence construction of Gale and Ryser \cite{ryser}.
+
+For positive hit probability $v$, the conditional marginals $p_i/v$ on a
+nonempty batch lie in $[0,1]^d$ with sum in $[1,B]$. Conversely every such
+vector is a mixture of nonempty binary vectors of size at most $B$: if the
+sum is interior, one can perturb a fractional entry, and on either integer
+boundary the previous vertex argument applies. Mixing with an empty batch
+gives exactly $v$. The all-zero case is immediate.
+\end{proof}
+
+A prescribed grid requires rounding the hit count: on $m$ equiprobable rows,
+each integer $H$ from $\max(\max_i mp_i,\lceil\sum_i mp_i/B\rceil)$ to
+$\min(m,\sum_i mp_i)$ is attainable when all $mp_i$ are integral. For $H>0$,
+fill $H$ rows cyclically using $mp_i$ successive slots for each feature;
+no label repeats in one row, all rows are nonempty, and their sizes differ
+by at most one. A tail probability or convex loss of the novelty count has
+sharp extrema by linear programming in $g$, and any violated cut is a
+certificate of infeasibility. Sorting the rates and accumulating successive
+size tails checks the cuts in $O(d\log(d+1)+B)$ arithmetic operations.
+If marginal intervals are simultaneous, projecting the same size strata
+with variable flow and interval source demands gives a conservative
+confidence region by set inclusion. A region for structural marginals
+requires a separate sampling argument. If seen-label marginals, forbidden
+batch types, or matching constraints are supplied, use nonnegative variables
+$q_A$ on the permitted types with their exact linear constraints. The
+unrestricted-panel extrema may enlarge that feasible set.
+
+\section{Prediction of a realized future survey}
+Let the future consist of $m$ independent batches and let $Y_r$ count features
+absent from the past and appearing at least $r$ times in the future.
+For retained subsets of past and future with retained novelty $Y_r'$,
+$d_I$ observed past labels lost, and $\ell$ retained future batches, one has
+\[
+ Y_r'-\min(d_I,\lfloor B\ell/r\rfloor)
+ \ \le Y_r\le\ Y_r'+\min(B(m-\ell),\lfloor Bm/r\rfloor).
+\]
+On the left, extra discoveries require lost historical labels and $r$
+retained incidences each. On the right, losing a truly new qualifying label
+requires at least one removed future incidence. At $r=1$ the bounded-weight
+sandwich already appears in the transfer companion \cite{repository}.
+
+Here is a separate rank construction, using the complete future path as
+a single prediction target. After an optional pilot, group observations
+into $b$ past blocks of length $m$ and one future block of length $m$.
+Conditional on the pilot, assume exchangeability of these ordered blocks.
+For each block $j$ of the augmented record form the vector $Z_j(h,r)$
+of features absent from the pilot and all other blocks and observed at least
+$r$ times through row $h$ of block $j$, $1\le r\le h\le m$.
+Write $j=0$ for the future. For a fixed real score $a$ (possibly chosen
+on the pilot), the conservative rank of $a(Z_0)$ is
+$(1+\#\{j\ge1:a(Z_j)\ge a(Z_0)\})/(b+1)$. Given the unordered multiset
+of complete blocks and the pilot, the designated future block has a uniform
+index. This rank is a valid p-value by exchangeability \cite{conformal}.
+It would require knowing the future; the following projection uses only the past.
+
+\begin{theorem}[Projection over future completions]\label{thm:rank}
+Assume $|C|\le B$, allow arbitrary fresh labels and empty batches. In each
+historical block $j$ identify its labels $P_j$ absent from the pilot and
+other past blocks. Let $v_{jf}$ be the prefix/threshold indicator vector of
+label $f\in P_j$, and $W_j=\sum_{f\in P_j}v_{jf}$. For a feasible future
+path $y$ set $K=mB-\sum_{r=1}^m y(m,r)$ and
+\[
+ c_j=\min\{|D|:D\subseteq P_j,\quad
+ a(W_j-\textstyle\sum_{f\in D}v_{jf})\ge a(y)\}.
+\]
+An impossible comparison costs infinity. In increasing order of costs, set
+\[
+ p^*(y)=\frac{1+\max\{k:\sum_{j=1}^k c_{(j)}\le K,\ 0\le k\le b\}}{b+1}.
+\]
+This is the largest attainable complete-data rank at that path. The
+feasible $y$ with $p^*(y)>\alpha$ form a joint prediction set of coverage
+at least $1-\alpha$, also for any smaller permitted family of batches.
+\end{theorem}
+\begin{proof}
+Pad absent coordinates by zero and put $u_{hr}=y(h,r)-y(h-1,r)$.
+Feasibility is exactly integer $u_{hr}\ge0$, $\sum_r u_{hr}\le B$ and
+$u_{hr}\le y(h-1,r-1)-y(h-1,r)$ for $r\ge2$. Introduce $u_{h1}$ new labels
+and advance $u_{hr}$ labels of previous frequency $r-1$ in distinct groups.
+This realizes the path using $\sum_r y(m,r)$ slots. Each private historical
+label hit by the future loses its \emph{whole} signature $v_{jf}$.
+The $P_j$ are disjoint, so any choice of up to $K$ private labels can be
+hit by filling free slots once per selected label. Thus turning $k$
+comparisons true costs at least the sum of the $k$ smallest costs and the
+best feasible $k$ is attainable. The projected p-value dominates the rank
+of the realized completion. The assertion follows from its conditional rank
+law. It averages over historical and future blocks; the given historical
+record does not have a conditional coverage guarantee.
+\end{proof}
+
+For one scalar $y=Z_0(m,r)$, choose $K=mB-ry$; place exactly $r$ copies
+of each of $y$ fresh labels in cyclic row positions to attain this
+budget. $W_j$ then counts private labels occurring at least $r$ times.
+For the upper-tail score $a(x)=x$, $p^*(y)=(1+\#\{j:W_j\ge y\})/(b+1)$;
+this upper prediction rule also works without a cap. For $a(x)=-x$ the
+cost is $(W_j-y)_+$. When $b+1<1/\alpha$, every feasible candidate passes.
+A general vector score can be expensive: for $d'$ queried coordinates,
+a block with $s$ private features has at most $(s+1)^{d'}$ possible
+sums of their signatures. A 0/1 subset recursion keeping the least cost
+for each sum uses $O(d'(s+1)^{d'+1})$ arithmetic operations for a given
+block, apart from evaluation of $a$. This bound concerns score evaluation
+on a specified set of coordinates; the full path determines the free slots.
+No optimal-width assertion is implicit in an exact rank projection.
+
+\section{Scope and prior results}
+Good and Good--Toulmin supply the classical singleton and extrapolation
+lineage \cite{good}. Sample-based rarefaction and Chao2 already exploit
+incidence frequencies \cite{colwell}. Ayed et al.\ study this very feature
+missing-mass target and supply nonasymptotic inference for the Bernoulli
+product experiment \cite{ayed}. Eriksson treats bounded-set observations:
+Proposition~13 gives a joint-incidence covariance for the Good--Toulmin
+error on a realized future count, and the paper uses private-block replication
+to scale loss \cite{eriksson}. In fact, with $a,b,z,v$ as in
+Theorem~\ref{thm:risk} and Poisson future effort $rt$, subtracting the
+conditional future sampling noise leaves a centered single-label error
+$(-r)^{X_i}-e^{-ra}\ind_{X_i=0}$ for the conditional future mean.
+Its pair covariance by the bivariate PGF is
+\[
+ e^{-v-r(a+b)}\big[e^{(2r+r^2)z}-2e^{rz}+1\big].
+\]
+Dividing by $r^2$ and letting $r\downarrow0$ recovers $(z+z^2)e^{-v}$.
+This identifies the pair kernel as a short-horizon consequence of the same
+covariance calculus. Theorems~\ref{thm:risk}--\ref{thm:fixed}
+concern the conditional one-batch mean, an indexed-history unbiased risk
+statistic, a fixed-type extremal inequality and a uniform fixed-size
+remainder. They do not require a normal approximation. The
+Finner, holdout and rank procedures target different random quantities.
+Their finite-sample proofs use the specified sampling symmetry and the
+observed incidence information; selecting scores on the evaluation record
+can invalidate calibration. The motivating clock work of Adam Guetz
+\cite{guetz} conditions on auxiliary arrivals. The bridges themselves use
+classical Poisson conditioning \cite{last}.
+
+Unresolved problems include sharp finite-$n$ risk under a feature budget,
+the minimax constant over all estimators, efficient two-sided hit bounds
+under partial incidence data, and calibrated inference with uncertain label
+matches or nonexchangeable survey effort. The repository audit provides
+the exact checks, comparisons with compression and occupancy models, and a
+survey-data assessment. No assumption about a conjectural bounded-batch
+normal approximation enters the results.
+\begin{thebibliography}{99}\small
+\bibitem{good} I.~J. Good, \emph{The population frequencies of species and
+the estimation of population parameters}, Biometrika (1953).
+I.~J. Good and G.~H. Toulmin, \href{https://doi.org/10.1093/biomet/43.1-2.45}{The number of new species, and the increase in population coverage, when a sample is increased}, Biometrika (1956).
+\bibitem{colwell} R.~K. Colwell et al., \href{https://doi.org/10.1093/jpe/rtr044}{Models and estimators linking individual-based and sample-based rarefaction, extrapolation and comparison of assemblages}, Journal of Plant Ecology (2012), esp.\ equations (17)--(21).
+\bibitem{ayed} F. Ayed, M. Battiston, F. Camerlenghi and S. Favaro,
+\href{https://arxiv.org/abs/1902.10490}{A Good--Turing estimator for feature allocation models}.
+\bibitem{eriksson} E. Eriksson, \href{https://arxiv.org/abs/2602.08769v4}{The unseen species problem revisited}, v4 (2026).
+\bibitem{acharya} J. Acharya, Y. Bao, Y. Kang and Z. Sun, \href{https://doi.org/10.1109/ISIT.2018.8437620}{Improved bounds for minimax risk of estimating missing mass}, ISIT (2018).
+\bibitem{skorski} M. Skorski, \href{https://arxiv.org/abs/2104.07029}{Mean-squared accuracy of Good--Turing estimator} (2021).
+\bibitem{finner} H. Finner, \href{https://doi.org/10.1214/aop/1176989534}{A generalization of H\"older's inequality and some probability inequalities}, Annals of Probability (1992).
+\bibitem{betting} I. Waudby-Smith and A. Ramdas, \href{https://doi.org/10.1093/jrsssb/qkad009}{Estimating means of bounded random variables by betting}, JRSS B (2024).
+\bibitem{ryser} H.~J. Ryser, \href{https://doi.org/10.4153/CJM-1957-044-3}{Combinatorial properties of matrices of zeros and ones}, Canadian Journal of Mathematics (1957).
+\bibitem{greenhill} C. Greenhill, \href{https://web.maths.unsw.edu.au/~csg/papers/complexity.pdf}{The complexity of counting colourings and independent sets in sparse graphs and hypergraphs}, Computational Complexity (2000).
+\bibitem{conformal} V. Vovk, A. Gammerman and G. Shafer, \emph{Algorithmic Learning in a Random World}, Springer (2005).
+\bibitem{last} G. Last and M. Penrose, \href{https://doi.org/10.1017/9781316104477}{Lectures on the Poisson Process}, Cambridge University Press (2017).
+\bibitem{guetz} A. Guetz, \href{https://learnedresponselabs.github.io/papers/luce_cycles_temperature_path.html}{Cycles of Luce permutations along a temperature path} (2026).
+\bibitem{phase} C.~D. Long, \href{https://github.com/long-mathematics/missing-mass-good-turing}{Missing-mass phase diagrams and Poissonized Good--Turing extremizers}.
+\bibitem{repository} C.~D. Long, \href{https://github.com/long-mathematics/partial-population-inference}{Partial-population inference}, discovery, transfer and capture--recapture manuscripts and incidence bridge handoff (2026).
+\end{thebibliography}
+\end{document}

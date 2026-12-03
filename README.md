@@ -12,9 +12,9 @@ coverage/width comparisons, source-version sensitivity, and known-removal
 capture inference. The [implementation audit](audit/EMPIRICAL.md) states the
 guarantees and limitations of each choice.
 
-## Incidence bridge research handoff
+## Overlapping batches
 
-[Transfer through batch-incidence bridges](research/incidence_bridge_transfer.md) gives the exact deletion kernel for overlapping observations, explains what incidence data must be retained, and specifies the next calibration and computation tasks. It connects this program to bounded-batch discovery without treating marginal feature counts as sufficient data.
+The [incidence companion](manuscripts/incidence_inference.tex) derives an unbiased risk estimate for Poisson Good–Turing from shared observation histories, identifies the worst overlap at a fixed type budget, and gives a count-corrected estimator. It also gives a finite-sample interval for the expected number of new features in the next iid batch and a separate upper limit for the probability of any discovery. The [audit and usage examples](audit/INCIDENCE.md) describe which procedures need whole-batch histories, the known batch cap and the sampling design. The [original bridge handoff](research/incidence_bridge_transfer.md) records the starting point.
 
 ## Classical estimators and applications
 
@@ -50,6 +50,7 @@ The assumptions depend on the experiment and target. Some richness and envelope 
 | [Additive cumulants and fixed-sample computation](research/master_identity_and_deletion.tex) | [PDF](https://github.com/long-mathematics/partial-population-inference/raw/refs/heads/main/pdf/master_identity_and_deletion.pdf) | Integrability conditions; polynomial deletion algorithms; threshold costs; effort-optimized full-count calibration. |
 | [Capture–recapture](manuscripts/capture_recapture.tex) | [PDF](https://github.com/long-mathematics/partial-population-inference/raw/refs/heads/main/pdf/capture_recapture.pdf) | Classical estimators; exact recovery and transfers; fixed-size and sequential intervals; repeated captures; independent-history calibration. |
 | [Classical data: discovery, recapture, and serial numbers](manuscripts/classical_data.tex) | [PDF](https://github.com/long-mathematics/partial-population-inference/raw/refs/heads/main/pdf/classical_data.pdf) | Certified continuum endpoints; normal calibration choices; 64 paired comparison summaries; ecological and vocabulary data; sunfish removals; conflicting taxi frequencies; historical serial-data availability. |
+| [Overlapping batches](manuscripts/incidence_inference.tex) | [PDF](pdf/incidence_inference.pdf) | Exact risk, worst-case incidence geometry, fixed-sample confidence, future discovery paths and chronological inference. |
 
 Each paper develops the mathematics first and places its detailed comparison with prior work near the end, with brief citations at the points of use. See also the [literature audit](audit/LITERATURE.md), [mathematical and computational audit](audit/AUDIT.md), and [source provenance](provenance/SOURCES.md).
 
@@ -70,7 +71,7 @@ To build all five PDFs, install a TeX distribution with `latexmk` and the packag
 make pdf
 ```
 
-PDFs are written to `build/`, and the build checks the logs for errors, unresolved references, and layout warnings. Run `make publish-pdfs` to refresh the downloadable copies in [pdf/](pdf/README.md). CI checks their source and dependency hashes and independently rebuilds all five papers; it also retains PDFs as build artifacts.
+PDFs are written to `build/`, and the build checks the logs for errors, unresolved references, and layout warnings. Run `make publish-pdfs` to refresh the downloadable copies in [pdf/](pdf/README.md). CI checks their source and dependency hashes and independently rebuilds all six papers; it also retains PDFs as build artifacts.
 
 [src/partial_population/deletion.py](src/partial_population/deletion.py) implements log-domain population and prediction deletion scores and common-score effort optimization. The population polynomial takes O(n²) arithmetic operations and O(n) storage.
 

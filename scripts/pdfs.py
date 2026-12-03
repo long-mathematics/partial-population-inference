@@ -12,6 +12,7 @@ SOURCES=(
     'research/master_identity_and_deletion.tex',
     'manuscripts/capture_recapture.tex',
     'manuscripts/classical_data.tex',
+    'manuscripts/incidence_inference.tex',
 )
 
 def dependencies(source):

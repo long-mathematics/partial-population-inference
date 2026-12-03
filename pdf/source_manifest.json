@@ -50,6 +50,13 @@
         "data/processed/wartime_comparison.json": "cfce306f6a4fb222997c21069d6225280e2dabd0aeef34cca9a9f631bcb72d35",
         "data/processed/frequency_variants.json": "8711dcf36d69949e354559132bf1f437b06500f29cd52c0c8b196300a06b7da7"
       }
+    },
+    {
+      "source": "manuscripts/incidence_inference.tex",
+      "source_sha256": "0d0939e965a74e19bba0f7952899345b2e0b563912ceb23856fd3869b1daebfb",
+      "pdf": "pdf/incidence_inference.pdf",
+      "pdf_sha256": "fe09034e4ac544c0bb7f8089a73f904ad35c8b13059fc25cb4e253bf7c5b2f5b",
+      "dependencies": {}
     }
   ]
 }
