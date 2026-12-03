@@ -62,3 +62,7 @@ All three LaTeX sources compiled successfully: discovery 35 pages, transfer 23 p
 The work does not yet supply a certified production continuum optimizer, a real-data width study, or the recovered tag–retag manuscript. The repository's name describes the program's scope, not completed sharp solutions for every population problem.
 
 The earlier drafts remain separately versioned. Full consolidation, theorem-level novelty review, and target-matched statistical comparisons are the next research steps.
+
+## Overlapping-batch companion
+
+The [December 2 incidence audit](INCIDENCE.md) records the risk, calibration, prediction and recovery results, independent proof reviews, computation and survey-data assessment.

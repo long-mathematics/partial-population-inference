@@ -48,3 +48,12 @@ Preserve the established theorem numbering while integrating specializations thr
 Connect bounded-batch fluctuation work after recovering its current version. Overlap changes the needed joint incidence data, and one-label extraction loses information about the original batches. The [incidence bridge handoff](incidence_bridge_transfer.md) now supplies the exact batch-type bridge and uniform-deletion kernel, with explicit calibration and computation tasks. Its finite conditional identities do not establish a general joint-incidence score normalizer or resolve the arbitrary-pair approximation problem.
 
 Before submission, replace literature-search impressions by explicit theorem-level comparisons. The moment-envelope and common-score conditioning arguments may have close antecedents; no priority conclusion follows from the searches completed so far.
+
+## Overlapping incidence after the bridge handoff
+
+The [companion manuscript](../manuscripts/incidence_inference.tex) resolves the handoff's score and computation tasks for a known batch-size cap. It gives a fixed-count two-sided interval from marginal counts, a full-incidence bound for the probability of any discovery, and an exact Poisson Good–Turing risk estimator. Its fixed-type extremal result transfers the ordinary Poisson phase diagram when the label space can accommodate private copies. The [audit](../audit/INCIDENCE.md) links the proofs, code, finite enumerations and literature comparisons.
+
+1. Characterize the extremal risk with both a feature and a type budget. Private copies can violate the former. Determine sharp finite fixed-size extremizers and the all-estimator minimax constant.
+2. Develop lower confidence bounds for the batch hit probability when a sparse or incomplete incidence table is available. Check attainable coverage against the bounds for known panel marginals.
+3. Evaluate loss in the projected block-rank region when the future horizon consumes a substantial fraction of the sample. Compute stronger completions under verified incidence restrictions.
+4. For observational pipelines, collect survey-wide exposure and injection information and model match errors before fitting a heterogeneous population. The astronomical evidence reviewed so far supports individual matched histories.
