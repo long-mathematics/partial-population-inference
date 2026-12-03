@@ -45,6 +45,6 @@ The older private tag–retag work has not been recovered here; the current deve
 
 Preserve the established theorem numbering while integrating specializations through explicit cross-references. Put detailed prior-art comparisons near the end of each paper, retaining citations at use. A combined exposition should proceed from experiments and transfer kernels to the additive transform, measure geometry, calibration, and dual certificates. The tank game belongs as a finite decision example; it is not a Poisson species-factorization corollary.
 
-Connect bounded-batch fluctuation work after recovering its current version. Overlap changes the needed joint incidence data, and one-label extraction loses information about the original batches.
+Connect bounded-batch fluctuation work after recovering its current version. Overlap changes the needed joint incidence data, and one-label extraction loses information about the original batches. The [incidence bridge handoff](incidence_bridge_transfer.md) now supplies the exact batch-type bridge and uniform-deletion kernel, with explicit calibration and computation tasks. Its finite conditional identities do not establish a general joint-incidence score normalizer or resolve the arbitrary-pair approximation problem.
 
 Before submission, replace literature-search impressions by explicit theorem-level comparisons. The moment-envelope and common-score conditioning arguments may have close antecedents; no priority conclusion follows from the searches completed so far.
