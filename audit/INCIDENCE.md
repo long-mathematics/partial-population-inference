@@ -75,3 +75,11 @@ A population inference would additionally need the complete denominator of searc
 ## Build and audit record
 
 Local verification used Python 3.12.16 and the pinned numerical dependencies. The individual incidence runs and the full repository check passed, including the 8,350 existing transfer checks and the stored empirical certificate replay. All six documents rebuilt. The log checker found no errors, warnings or overfull/underfull boxes, and all six downloads passed manifest verification. Every one of the 11 pages of the published companion was rendered with Poppler and visually inspected, including the risk comparison table, the two-sided interval, the capacity inequalities and the bibliography.
+
+## Hexagon reconciliation on December 3, 2026
+
+Hexagon received *Good–Turing Risk and Calibrated Discovery for Overlapping Batches* as a first-version deposit on December 3, 2026. The submitted TeX is byte-identical to the [source merged in PR #5](https://github.com/long-mathematics/partial-population-inference/blob/aabaff0bca4bb21cf951eff99cc4481057b5aab9/manuscripts/incidence_inference.tex), SHA-256 `0d0939e965a74e19bba0f7952899345b2e0b563912ceb23856fd3869b1daebfb`. All 11 pages in Hexagon’s compile preview matched the rendered repository PDF pixel for pixel. The deposit license is CC BY 4.0.
+
+The new paper treats arbitrary within-batch overlap. The discovery-inversion and transfer papers already state which results use marginal counts and which require a joint score; their statements continue to hold in their declared experiments. The additive-cumulants note treats independent Poisson species, the capture–recapture manuscript treats its own detection designs, and the classical-data paper analyzes specified observations and calibrations. The research merge preserves the source and published GitHub PDF of each of these five manuscripts. Searches of Hexagon’s public catalog by title and contributor found no corresponding records for them as of this audit.
+
+The related Hexagon paper proves an entropy-constrained extremal result for the **expected missing mass** of singleton draws. The new paper characterizes **estimation risk** and confidence under co-detection. These are different functionals and experiments. [Entropy-constrained missing-mass paper](https://hexagonmath.org/abs/2611.00732v1)
