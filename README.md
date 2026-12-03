@@ -49,8 +49,8 @@ The assumptions depend on the experiment and target. Some richness and envelope 
 |---|---|---|
 | [Discovery-rate inversion](manuscripts/discovery_rate_inversion.tex) | [PDF](https://github.com/long-mathematics/partial-population-inference/raw/refs/heads/main/pdf/discovery_rate_inversion.pdf) | Sampling identities; moment recovery and simultaneous envelopes; Hill-order anomaly; integer realizability; joint calibration; tank inference. |
 | [Transfer and generation](manuscripts/transfer_generation.tex) | [PDF](https://github.com/long-mathematics/partial-population-inference/raw/refs/heads/main/pdf/transfer_generation.pdf) | Positive, signed, and dominated transfers; random-effort deficiency; fixed-size calibration and prediction; batch extraction. |
-| [Additive cumulants and fixed-sample computation](research/master_identity_and_deletion.tex) | [PDF](https://github.com/long-mathematics/partial-population-inference/raw/refs/heads/main/pdf/master_identity_and_deletion.pdf) | Integrability conditions; polynomial deletion algorithms; threshold costs; effort-optimized full-count calibration. |
-| [Capture–recapture](manuscripts/capture_recapture.tex) | [PDF](https://github.com/long-mathematics/partial-population-inference/raw/refs/heads/main/pdf/capture_recapture.pdf) | Classical estimators; exact recovery and transfers; fixed-size and sequential intervals; repeated captures; independent-history calibration. |
+| [Additive cumulants and fixed-sample computation](research/master_identity_and_deletion.tex) | [PDF](https://github.com/long-mathematics/partial-population-inference/raw/refs/heads/main/pdf/master_identity_and_deletion.pdf) | Historical working note. Its countable-species proof is incorporated into the discovery paper, and its computational results into the transfer paper. |
+| [Capture–recapture](manuscripts/capture_recapture.tex) | [PDF](https://github.com/long-mathematics/partial-population-inference/raw/refs/heads/main/pdf/capture_recapture.pdf) | Classical estimators; exact recovery and transfers; fixed-size and sequential intervals; repeated captures; independent-history calibration; sharp sensitivity bounds for heterogeneous detection odds. |
 | [Classical data: discovery, recapture, and serial numbers](manuscripts/classical_data.tex) | [PDF](https://github.com/long-mathematics/partial-population-inference/raw/refs/heads/main/pdf/classical_data.pdf) | Certified continuum endpoints; normal calibration choices; 64 paired comparison summaries; ecological and vocabulary data; sunfish removals; conflicting taxi frequencies; historical serial-data availability. |
 | [Overlapping batches](manuscripts/incidence_inference.tex) | [PDF](pdf/incidence_inference.pdf) | Exact risk, worst-case incidence geometry, fixed-sample confidence, future discovery paths and chronological inference. |
 
@@ -67,7 +67,7 @@ make check
 
 To run an individual verification suite, use `make check-discovery`, `make check-transfer`, `make check-new`, or `make check-capture`. The suites include exact rational certificates, symbolic identities, and numerical checks.
 
-To build all five PDFs, install a TeX distribution with `latexmk` and the packages declared in the sources, then run:
+To build all six PDFs, install a TeX distribution with `latexmk` and the packages declared in the sources, then run:
 
 ```sh
 make pdf

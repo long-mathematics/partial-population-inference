@@ -18,14 +18,14 @@
 \title{Capture--Recapture in a Sampling-Kernel Framework\\
 \large Exact recovery, estimator corrections, transfer, and calibration}
 \author{Christopher D. Long}
-\date{November 17, 2026\\Research draft, version 0.1}
+\date{December 3, 2026\\Manuscript version 0.2}
 \begin{document}\maketitle
 \begin{abstract}
 We develop the capture--recapture component of a partial-population inference
 framework. Fixed-size overlap sampling gives reciprocal-factorial recovery,
 an exact bias identity for Chapman, and an explicit classification of signed
 transfers when population size is unknown. Tail inversion yields exact
-confidence intervals with sharp one-sided monotonicity properties. Sampling
+confidence intervals with sharp one-sided monotonicity properties. Bounded detection odds give sharp sensitivity limits for the conditional overlap tails. Sampling
 with replacement yields Bailey's different correction. Repeated captures give weighted estimating equations and exact test
 martingales. Inverse sampling yields complete sufficient order statistics and
 connects directly to the German tank experiment. Independent capture histories
@@ -103,6 +103,17 @@ preserve unbiasedness. If the zero-overlap value is defined as $+\infty$,
 its expectation and squared-error risk are infinite whenever $N\ge a+b$.
 Any finite replacement at zero defines a different estimator, whose bias
 and risk must include that event.
+
+For design planning the zero-overlap risk can also be bounded from two moments.
+Write $u=ab/N$ and $v=(a)_2(b)_2/(N)_2$ for $N\ge2$.
+Cauchy--Schwarz applied to $J\ind\{J>0\}$ and the factorial identity give
+\[
+  \frac{u^2}{u+v}\le \PP_N(J>0)\le\min(1,u).
+\]
+For $N=1$ the overlap is certain. This design check uses the same elementary
+first- and second-moment implication used by Pagano to establish positive
+density in a different setting \cite[Corollary~1.3]{Pagano}.
+The hypergeometric kernel gives the exact probability whenever $N$ is specified.
 
 \begin{proposition}[Integer likelihood maximizers]\label{prop:mle}
 For observed $j>0$, the likelihood maximizers are $\lfloor ab/j\rfloor$
@@ -521,6 +532,42 @@ occasions. Their conditional overlap law is \eqref{eq:kernel}, with the
 nuisance probabilities canceled. Unequal catchabilities give weighted subsets
 instead, and that cancellation cannot be assumed.
 
+\paragraph{Sensitivity to unequal detection odds.}
+Fix the first marked set of size $a$. Suppose the second captures are
+independent Bernoulli variables conditional on this set, and condition on
+their total $b$. With positive finite odds $w_i=q_i/(1-q_i)$, the conditional
+weight of a subset $S$ is proportional to $\prod_{i\in S}w_i$.
+Suppose $\max_i w_i/\min_i w_i\le\Gamma$. Let $Q_\omega$ be Fisher's
+noncentral hypergeometric law with weights
+$\binom aj\binom{N-a}{b-j}\omega^j$. For every threshold $k$,
+\[
+ Q_{1/\Gamma}(J\ge k)\le\PP(J\ge k\mid b,\text{marked set})
+                  \le Q_\Gamma(J\ge k).
+\]
+Both bounds are attained. This is the binary-response odds sensitivity
+model of Rosenbaum \cite{Rosenbaum}. The following exchange proof was
+motivated by the comparison of conditional assignments in Guetz \cite{Guetz}.
+
+Indeed, a subset with overlap $j$ has $(b-j)(a-j)$ ways to exchange a
+selected unmarked label for an unselected marked label. A subset at $j+1$
+has $(j+1)(N-a-b+j+1)$ reverse exchanges. Each exchange multiplies weight
+by a factor between $1/\Gamma$ and $\Gamma$. Summing over the edges between
+these two levels bounds the adjacent mass ratio by the corresponding ratios
+for $Q_{1/\Gamma}$ and $Q_\Gamma$. On the common support the likelihood
+ratios are therefore monotone, which gives the tail inequalities by a single
+crossing of the two normalized mass functions. Taking marked odds $\Gamma$
+and unmarked odds one attains the upper law. Reversing the two odds attains
+the lower law. A singleton support gives equality throughout.
+
+For each candidate $N\ge a+b-j$, retain it if the lower tail of
+$Q_{1/\Gamma}$ at the observed $j$ and the upper tail of $Q_\Gamma$ there
+both exceed $\alpha/2$. Each rejection tail then has conditional probability
+at most $\alpha/2$. At fixed $\omega$, increasing $N$ multiplies the
+unnormalized weights on the old support by
+$(N+1-a)/(N+1-a-b+j)$. This ratio is decreasing in $j$, and any newly feasible
+value lies below the old support. Thus the two tests can be inverted by
+monotone search. The bound $\Gamma$ is a design assumption.
+
 \begin{proposition}[Known inclusion probabilities]\label{prop:HT}
 In any sampling design let $I_i$ indicate eventual inclusion and suppose
 $\rho_i=P(I_i=1)>0$ is known for every individual. Then the
@@ -707,17 +754,19 @@ A generalization of sampling without replacement from a finite universe.
 Efficiency of martingale methods in recapture studies.
 \emph{Biometrika} \textbf{81}(2) (1994), 305--315.
 \href{https://doi.org/10.1093/biomet/81.2.305}{doi:10.1093/biomet/81.2.305}.
-\bibitem{LongDiscovery} C. D. Long.
-\emph{Shape-Constrained Discovery-Rate Inversion}. Research draft, version 0.3,
-November 17, 2026. Repository: \texttt{manuscripts/discovery\_rate\_inversion.tex}.
-\bibitem{LongTransfer} C. D. Long.
-\emph{Certified Transfer and Generation in Partial-Population Inference}.
-Research draft, version 0.2, November 17, 2026.
-Repository: \texttt{manuscripts/transfer\_generation.tex}.
-\bibitem{LongCumulants} C. D. Long.
-\emph{Additive Cumulants and Computable Fixed-Sample Calibration}.
-Research note, version 0.2, November 17, 2026.
-Repository: \texttt{research/master\_identity\_and\_deletion.tex}.
+\bibitem{LongDiscovery} C. D. Long. \emph{Shape-Constrained Discovery-Rate Inversion}. \href{https://github.com/long-mathematics/partial-population-inference/blob/main/manuscripts/discovery_rate_inversion.tex}{Manuscript and revision history}, 2026.
+
+\bibitem{LongTransfer} C. D. Long. \emph{Certified Transfer and Generation in Partial-Population Inference}. \href{https://github.com/long-mathematics/partial-population-inference/blob/main/manuscripts/transfer_generation.tex}{Manuscript and revision history}, 2026.
+
+\bibitem{LongCumulants} C. D. Long. \emph{Additive Cumulants and Computable Fixed-Sample Calibration}. \href{https://github.com/long-mathematics/partial-population-inference/blob/main/research/master_identity_and_deletion.tex}{November working note}, 2026.
+\bibitem{Guetz} A. Guetz. \emph{Cycles of Luce Permutations Along a Temperature Path}.
+December 2, 2026. \href{https://learnedresponselabs.github.io/papers/luce_cycles_temperature_path.html}{Manuscript}, section on conditional matching lemmas (with attribution there to C. D. Long).
+\bibitem{Pagano} C. Pagano. \emph{The second moment of the 3-torsion in class groups of quadratic fields is bounded}. December 3, 2026.
+\href{https://github.com/google-deepmind/superhuman/tree/main/cohen_lenstra}{Google DeepMind preprint}.
+\bibitem{Rosenbaum} P. R. Rosenbaum. Sensitivity of two-sample permutation inferences in observational studies.
+\emph{J. Amer. Statist. Assoc.} \textbf{85} (1990), 493--498.
+\href{https://doi.org/10.1080/01621459.1990.10476226}{doi:10.1080/01621459.1990.10476226}.
+
 \bibitem{Perez2026} B. R. P\'erez-Salvador.
 Sequential capture--recapture method.
 \emph{Sequential Analysis} \textbf{45}(3) (2026), 417--437.

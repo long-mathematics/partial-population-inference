@@ -51,3 +51,11 @@ All four LaTeX papers are compiled with halt-on-error. The log checker rejects u
 ## Remaining scope
 
 The proofs cover the declared closed-population models and the fixed-catchability history model. They do not solve open-population estimation, tag loss or match error, arbitrary behavioral dependence, certified continuum projection, or the bounded-heterogeneity inverse-coupon research target. Exact arithmetic is intended for moderate designs and does not make the current implementation a large-scale statistical package.
+
+## Conditional sensitivity, December 3, 2026
+
+The capture paper now conditions on the observed marked set and the second catch size. Independent Bernoulli captures with individual odds bounded within a factor Γ give two sharp extremal Fisher noncentral hypergeometric laws. Exchanging a selected unmarked label with an unselected marked label bounds the ratio of adjacent overlap masses. Guetz's treatment of conditional matching motivated this argument. Rosenbaum gives the statistical antecedent for bounded-odds permutation sensitivity. [Guetz](https://learnedresponselabs.github.io/papers/luce_cycles_temperature_path.html) · [Rosenbaum](https://doi.org/10.1080/01621459.1990.10476226)
+
+Pagano's 3-torsion paper obtains positive density from first and second moments in Corollary 1.3. Applying the elementary Cauchy–Schwarz step to the first two factorial moments of the overlap gives a lower bound on the chance of at least one recapture. The exact hypergeometric law supplies a direct check. The average 5-torsion paper uses a parametrization of arithmetic objects and iterated Poisson summation. The sampling proofs require neither an arithmetic parametrization nor a lattice summation formula. [DeepMind manuscripts](https://github.com/google-deepmind/superhuman/tree/main/cohen_lenstra)
+
+The [exact verification](../verification/capture/check_sensitivity.py) enumerates labelled subsets under heterogeneous odds, including both extremal assignments, and checks the moment bound. In the Dahl trout data the 95% interval is 295–403 at equal odds and 260–573 at Γ = 2. Each calculation conditions on the marked set and second catch size. The data do not identify Γ.

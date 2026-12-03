@@ -9,7 +9,7 @@
 \usepackage[nameinlink,noabbrev]{cleveref}
 \usepackage{fancyhdr,aliascnt}
 \pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Certified transfer in partial-population inference}
-\fancyhead[R]{\small Research draft v0.2}\fancyfoot[C]{\thepage}
+\fancyhead[R]{\small Preprint v0.3}\fancyfoot[C]{\thepage}
 \setlength{\headheight}{14pt}\setlength{\emergencystretch}{2em}
 \setlist{nosep,leftmargin=*}
 \numberwithin{equation}{section}
@@ -32,13 +32,13 @@
 \title{\textbf{Certified Transfer and Generation\\in Partial-Population Inference}\\[5pt]
 \large Signed inverses, exact random-effort comparison,\\and calibrated discovery prediction}
 \author{Christopher D. Long}
-\date{November 17, 2026\\[3pt]\small Research draft, version 0.2}
+\date{December 3, 2026\\[3pt]\small Manuscript version 0.3}
 \hypersetup{pdftitle={Certified Transfer and Generation in Partial-Population Inference},pdfauthor={Christopher D. Long}}
 \begin{document}\maketitle
 \begin{abstract}
-We audit a finite transfer theorem and develop its measure-theoretic and statistical extensions. A normalized signed transfer preserves expectation identities; a positive transfer additionally transports decision rules and calibration. Bounded-pointwise continuity characterizes the countably additive kernels needed beyond finite experiments, and weighted domains permit integrable but unbounded inverses. Composition propagates variation amplification and approximation error. We classify scalar Poisson intensity transfers, binomial detection channels, binomial sample-size changes, and hypergeometric sample reductions, including a signed-versus-positive distinction between sampling with and without replacement. For unrestricted distributions on an infinite label space we prove an exact random-effort deficiency formula: the deficiency is the maximal positive difference between the target and source sample-count tails. A random-support construction supplies the matching lower bound. Dominated deletion kernels then transfer nonnegative calibration without an additive confidence-level penalty, at a cost in power. Combined with a pathwise novelty bound, this produces fixed-sample prediction regions from Poisson joint transforms. Their linear calibration relaxation has an exact moment dual and finite-atom optimizers. A bounded-batch extraction theorem gives the sharp factor $1/B$ within single-label selection rules. Sharpness is stated separately for experiment deficiency, operator norms, selection efficiency, and calibrated moment projection; no general claim of shortest intervals or target-specific minimax rates is made. All proofs are self-contained apart from explicitly identified classical comparison, moment, and minimax ingredients.
+We audit a finite transfer theorem and develop its measure-theoretic and statistical extensions. A normalized signed transfer preserves expectation identities; a positive transfer additionally transports decision rules and calibration. Bounded-pointwise continuity characterizes the countably additive kernels needed beyond finite experiments, and weighted domains permit integrable but unbounded inverses. Composition propagates variation amplification and approximation error. We classify scalar Poisson intensity transfers, binomial detection channels, binomial sample-size changes, and hypergeometric sample reductions, including a signed-versus-positive distinction between sampling with and without replacement. For unrestricted distributions on an infinite label space we prove an exact random-effort deficiency formula: the deficiency is the maximal positive difference between the target and source sample-count tails. A random-support construction supplies the matching lower bound. Dominated deletion kernels then transfer nonnegative calibration without an additive confidence-level penalty, at a cost in power. Combined with a pathwise novelty bound, this produces fixed-sample prediction regions from Poisson joint transforms. Coefficient extraction computes these deletion scores for ordinary draws. A common full-count score permits candidate-specific effort optimization. The linear calibration relaxation for prediction has an exact moment dual and finite-atom optimizers. A bounded-batch extraction theorem gives the sharp factor $1/B$ within single-label selection rules. Sharpness is stated separately for experiment deficiency, operator norms, selection efficiency, and calibrated moment projection; no general claim of shortest intervals or target-specific minimax rates is made. All proofs are self-contained apart from explicitly identified classical comparison, moment, and minimax ingredients.
 \end{abstract}
-\noindent\textbf{Companion.} This paper builds on the research manuscript \emph{Shape-Constrained Discovery-Rate Inversion}, version 0.3, November 17, 2026 \cite{LongI}. It is a separate manuscript, not a replacement or an assertion that the companion is published.\par\medskip
+\noindent\textbf{Companion.} The discovery envelopes and Poisson calibration used here are developed in \cite{LongI}. Appendix~\ref{app:computable} incorporates the fixed-sample algorithms from the November working note \cite{LongCumulants}.\par\medskip
 \noindent\textbf{Status.} Internally audited research draft. Exact finite checks and numerical corroboration accompany the proofs. Priority for the specialized results is not established by the literature search.
 \clearpage\begingroup\small\tableofcontents\endgroup\clearpage
 
@@ -705,21 +705,21 @@ is not established by an algebraic derivation alone.
 
 \appendix
 \section{Precise dependence on the companion manuscript}\label{app:crosswalk}
-The theorem references in this table were checked against discovery version 0.2 and remain unchanged in version 0.3 of \cite{LongI}. The latter adds capture--recapture cross-references and relocates the prior-work discussion without changing the cited theorem numbering. The recovered-source digests remain in repository provenance.
+The table uses the theorem numbering of the discovery companion, retained in manuscript version 0.4.
 \begin{center}\small
 \begin{tabular}{p{0.24\textwidth}p{0.66\textwidth}}
 \toprule
 Companion location & Use in this manuscript\\
 \midrule
-Theorem 3.1, p.\ 5 & Boolean interaction coordinates for deletion; the positive/signed classification here is proved explicitly.\\[3pt]
-Proposition 3.2, p.\ 5 & Exchangeable subsampling transfer and conditional Jensen; extended here to normal kernels and quantitative residuals.\\[3pt]
-Proposition 3.6, p.\ 9 & Exponential nonintegrability of full long-horizon Good--Toulmin; not overridden by a formal signed inverse.\\[3pt]
-Theorems 4.1--4.2, pp.\ 9--10 & Moment duality and deterministic recovery; distinguished here from comparison of full observation laws.\\[3pt]
-Theorem 5.3, p.\ 12 & Canonical two-moment envelopes; not automatically extremal after adding cumulant kernels or changing the target kernel.\\[3pt]
-Section 6, p.\ 17 & Integer realizability of population measures; remains an additional source of relaxed-versus-actual gaps.\\[3pt]
-Theorems 7.1--7.2, pp.\ 17--18 & Exact fingerprint and joint population--target calibration. The fixed-count formula here transfers these by domination and a pathwise target comparison.\\[3pt]
+Theorem 3.1 & Boolean interaction coordinates for deletion; the positive/signed classification here is proved explicitly.\\[3pt]
+Proposition 3.2 & Exchangeable subsampling transfer and conditional Jensen; extended here to normal kernels and quantitative residuals.\\[3pt]
+Proposition 3.6 & Exponential nonintegrability of full long-horizon Good--Toulmin; not overridden by a formal signed inverse.\\[3pt]
+Theorems 4.1--4.2 & Moment duality and deterministic recovery; distinguished here from comparison of full observation laws.\\[3pt]
+Theorem 5.3 & Canonical two-moment envelopes; not automatically extremal after adding cumulant kernels or changing the target kernel.\\[3pt]
+Section 6 & Integer realizability of population measures; remains an additional source of relaxed-versus-actual gaps.\\[3pt]
+Theorems 7.1--7.2 & Exact fingerprint and joint population--target calibration. The fixed-count formula here transfers these by domination and a pathwise target comparison.\\[3pt]
 Section 8 & Joint missing-mass and future-discovery kernels, error-transform restrictions, and stopping qualifications.\\[3pt]
-Proposition 10.1, p.\ 28 & Tank triangular inverse; its finite-range operator norm is added here.\\
+Proposition 10.1 & Tank triangular inverse; its finite-range operator norm is added here.\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -747,6 +747,205 @@ Historical position & Comparison, normal-kernel, Hausdorff-moment, marking, and 
 The verification directory contains two independent executable suites: the retained exact-arithmetic finite-transfer checks, and new exact or enumerated checks for the extensions. The latter cover finite count couplings, binomial/hypergeometric factorizations, signed cross-design inversion, the novelty sandwich, joint fixed-sample e-values, the finite-grid recovery dual, and batch extraction. The retained suite passed 2,182 exact checks; the extension suite passed 6,168 exact, symbolic, or numerical checks. These include 120 exactly optimal finite count couplings, 4,096 exhaustive novelty inequalities, 36 finite-law joint e-value enumerations, and four grid primal--dual comparisons. Each report states its arithmetic type; the retained counts are corroboration, not probabilistic validation of the theorems. The machine-readable report, rather than an unqualified count of examples, identifies the computations actually run.
 
 Finite checks are not a proof of the unrestricted deficiency theorem. Its random-support argument is given in full in \cref{thm:effort}. Numerical e-value checks are not a substitute for domination and joint-law proofs. Grid duality checks verify the finite optimization only; the continuum equality follows from \cref{thm:predictiondual}. The bundle includes a source-access audit recording primary references checked and access limitations.
+
+\section{Computable fixed-sample calibration}\label{app:computable}
+For a finite tilt vector extend $\lambda_j$ by zero at $j=0$ and beyond its last coordinate.
+Write $K_\lambda^t(\nu)=\int\kappa_\lambda^t\dd\nu$ for the fingerprint normalizer
+in Section~\ref{subsec:fixedpop}, and $K_{\lambda,\eta}^{t,u,Y}(\nu)$ for its joint
+future-novelty counterpart in Section~\ref{sec:prediction}.
+\subsection{Computing dominated deletion}
+Let $S_n$ consist of $n$ iid single-label draws, and let the positive
+observed counts be $X_1,\ldots,X_D$.
+For an indexed subset $I\subseteq[n]$, let $S_I$ denote its sub-sample.
+Set $\pi_t(k)=e^{-t}t^k/k!$.
+For one direction, \eqref{eq:Hpop} reads
+\begin{equation}\label{eq:H}
+ H_{\lambda,n}^t(S_n)=
+ \sum_{k=0}^n\frac{\pi_t(k)}{\binom nk}
+      \sum_{|I|=k} e^{\lambda^\top\Phi(S_I)}.
+\end{equation}
+The e-value at candidate $\nu$ is
+$H_{\lambda,n}^t(S_n)e^{-K_\lambda^t(\nu)}$.
+The retained Poisson weights must not be renormalized.
+
+\begin{proposition}[Polynomial deletion algorithm]\label{prop:poly}
+Define
+\[
+ P_\lambda(z)=\prod_{i=1}^D
+      \left(\sum_{j=0}^{X_i}\binom{X_i}{j}e^{\lambda_j}z^j\right).
+\]
+Then $[z^k]P_\lambda=\sum_{|I|=k}e^{\lambda^\top\Phi(S_I)}$.
+Sequential dense convolution computes all coefficients using
+$O(n^2)$ arithmetic operations and $O(n)$ storage.
+\end{proposition}
+\begin{proof}
+Selecting $j$ of the $X_i$ occurrences of species $i$ can be done in
+$\binom{X_i}{j}$ ways, and contributes $e^{\lambda_j}$ to the score.
+Multiplication sums independently over all species.
+If $s_i=\sum_{h<i}X_h$, the convolution work is bounded by a constant times
+$\sum_i(s_i+1)(X_i+1)=O(n^2)$, since $D\le n$ for $n>0$.
+The empty sample has polynomial one.
+\end{proof}
+This is an arithmetic complexity statement, not a bit complexity or
+rounding-error guarantee. The implementation uses log-domain convolution;
+exact rational weights $e^{\lambda_j}$ are available in the verifier.
+
+\subsection{Two-sided prediction and the lost-species coordinate}
+For $m$ future draws let $Y$ be the number of labels unseen in $S_n$
+but seen in the future sample. For the ordinary-draw case $B=1$,
+the pathwise novelty sandwich of Section~\ref{sec:prediction} gives the score
+\begin{equation}\label{eq:Hjoint}
+ H_{\lambda,\eta;n,m}^{t,u}(S_n)=
+ \sum_{k=0}^n\sum_{\ell=0}^m
+ \frac{\pi_t(k)\pi_u(\ell)}{\binom nk}
+ \sum_{|I|=k}\exp\!\left\{
+ \lambda^\top\Phi(S_I)-\eta_+(m-\ell)
+                         -\eta_-\min(d_I,\ell)\right\},
+\end{equation}
+where $d_I$ counts species observed in $S_n$ but absent from $S_I$,
+$\eta_+=\max(\eta,0)$, and $\eta_-=\max(-\eta,0)$.
+Multiplying by
+$\exp\{\eta y-K_{\lambda,\eta}^{t,u,Y}(\nu)\}$ gives a valid joint e-value.
+
+\begin{proposition}[Bivariate deletion algorithm]\label{prop:bivariate}
+Let
+\[
+ A_{k,r}=[z^kw^r]\prod_{i=1}^D
+ \left(w+\sum_{j=1}^{X_i}\binom{X_i}{j}e^{\lambda_j}z^j\right).
+\]
+Then $A_{k,r}=\sum_{|I|=k,d_I=r}e^{\lambda^\top\Phi(S_I)}$, and
+\[
+ H_{\lambda,\eta;n,m}^{t,u}
+ =\sum_{k,r}\frac{\pi_t(k)A_{k,r}}{\binom nk}
+       \sum_{\ell=0}^m\pi_u(\ell)
+       e^{-\eta_+(m-\ell)-\eta_-\min(r,\ell)}.
+\]
+Dense convolution uses $O(Dn^2)$ arithmetic operations and $O(nD)$
+storage, with an additional $O(mD)$ operations for the inner weights.
+When $\eta\ge0$, the correction is independent of $r$, so the
+univariate algorithm suffices, with an additional $O(m)$ operations.
+For $D=0$ the formula is interpreted directly.
+\end{proposition}
+\begin{proof}
+A species is lost precisely when its selected count is zero, which contributes
+the factor $w$. Otherwise it contributes its positive count and score.
+Coefficient extraction and the indicated finite sums give the identity.
+At each convolution stage there are at most $D+1$ lost-species coordinates;
+the preceding univariate work bound gives the stated bound.
+\end{proof}
+These formulas do not establish the same complexity for arbitrary overlapping
+features or dependent batches. Their inputs are ordinary single-label counts.
+
+\subsection{The statistical cost of retaining full counts}
+Write $E^P_\nu(S_n)=\sum_jw_j
+ e^{\lambda_j^\top\Phi(S_n)-K_{\lambda_j}^t(\nu)}$
+for the Poisson-calibrated formula evaluated at a fixed sample.
+It need not itself be an e-value under the fixed-size law.
+Let $E^D_\nu$ be its dominated-deletion counterpart.
+
+\begin{proposition}[Deterministic threshold comparison]\label{prop:cost}
+For a common effort $t$ and fixed nonnegative weights,
+\[
+ E^D_\nu(S_n)\ge\pi_t(n)E^P_\nu(S_n).
+\]
+Consequently,
+\[
+ \{E^D_\nu\le1/\alpha\}
+ \subseteq\{E^P_\nu\le1/(\alpha\pi_t(n))\}.
+\]
+At $t=n\ge1$, the additional log threshold is
+\[
+ -\log\pi_n(n)=n-n\log n+\log(n!)
+ =\tfrac12\log(2\pi n)+\frac1{12n}+O(n^{-3}).
+\]
+For joint prediction with common efforts $(t,u)$ the factor is
+$\pi_t(n)\pi_u(m)$, and the log costs add.
+\end{proposition}
+\begin{proof}
+Retain $k=n$ in \eqref{eq:H}. For prediction also retain $\ell=m$
+in \eqref{eq:Hjoint}; then $d_I=0$ and both sandwich corrections vanish.
+All omitted terms are nonnegative. Stirling's expansion gives the formula.
+\end{proof}
+Thus no confidence-level penalty does not mean no power cost.
+The comparison is a deterministic region inclusion relative to the stated
+formula with an enlarged threshold. It is not a universal comparison of
+power, interval width, or statistical efficiency across experiments.
+
+\subsection{Effort optimization for a common fixed-count score}
+The full-count term admits a useful optimization that the full deletion
+statistic does not automatically admit.
+
+\begin{theorem}[Common-score normalization]\label{thm:common}
+Let $V$ be a random vector under a fixed-count experiment with count
+vector $\boldsymbol n$. Suppose that for every effort
+$\boldsymbol t\in T$, a Poisson experiment has the same conditional law
+of $V$ given its count vector $\boldsymbol n$, and
+\[
+ \E_{\mu,\boldsymbol t}e^{\theta^\top V}
+       =e^{K_{\theta,\boldsymbol t}(\mu)},\qquad
+ c_{\boldsymbol t}=\Pp_{\boldsymbol t}\{
+                 \boldsymbol K=\boldsymbol n\}>0
+\]
+does not depend on the population. Here the vector $V$ can include
+realized targets as well as observed statistics.
+For each candidate measure define
+\[
+ B_\theta(\nu)=\inf_{\boldsymbol t\in T}
+       \{K_{\theta,\boldsymbol t}(\nu)-\log c_{\boldsymbol t}\}.
+\]
+Assume this is finite on the candidate class and measurable, and that
+$K_{\theta,\boldsymbol t}$ is affine in $\nu$. Then
+\[
+ e_\nu(V)=\exp\{\theta^\top V-B_\theta(\nu)\}
+\]
+is an e-value at the true population under the fixed-count experiment.
+Moreover $B_\theta$ is concave and $e_\nu$ is jointly convex in the
+candidate measure and any scalar target coordinates substituted into $V$.
+A fixed mixture over directions therefore yields a convex,
+single-level confidence region.
+On $\mathcal P([0,1])$, a finite nonempty effort grid with finite continuous
+kernels suffices for all the stated regularity conditions.
+\end{theorem}
+\begin{proof}
+Positivity and conditioning imply, for every $\boldsymbol t$,
+\[
+ c_{\boldsymbol t}\,
+ \E_{\mu,\boldsymbol n}e^{\theta^\top V}
+ \le e^{K_{\theta,\boldsymbol t}(\mu)}.
+\]
+The expectation on the left apart from $c_{\boldsymbol t}$ is the same
+for all efforts. Taking the infimum of its deterministic upper bounds yields
+$\E_{\mu,\boldsymbol n}e^{\theta^\top V}\le e^{B_\theta(\mu)}$.
+Dividing proves the e-value assertion. An infimum of affine functionals is
+concave. Hence $\theta^\top V-B_\theta(\nu)$ is convex in the candidate
+variables; exponentiation and fixed nonnegative mixtures preserve convexity.
+Markov's inequality proves coverage.
+\end{proof}
+
+For one window, $c_t=\pi_t(n)$ and $V=(\Phi,M_n)$ or simply $\Phi$.
+For two independent windows, $c_{t,u}=\pi_t(n)\pi_u(m)$ and
+$V=(\Phi,Y)$, with the joint novelty kernel above.
+Conditioning independent Poisson processes on their total counts gives the
+corresponding iid sample laws; this is exactly the hypothesis needed here.
+Optimization is candidate-dependent but does not select a data direction:
+the common score is fixed throughout.
+
+On a finite grid the optimized e-value is the maximum of the
+full-count e-values over that grid, yet remains valid because these e-values
+are deterministic multiples of the same random variable.
+Arbitrary maxima of e-values are not valid.
+In particular, maximizing $H_{\lambda,n}^t(S_n)e^{-K_\lambda^t(\nu)}$
+over $t$ changes the data score and is not justified by this proof.
+The optimized full-count and a fixed-effort full-deletion e-value may be
+combined using preassigned mixture weights. A maximum of those two objects
+has no such automatic justification.
+
+For $p=(0.5,0.3,0.2)$, $n=4$, and $\lambda=(2,-1)$, a declared grid
+$t=0.05,0.10,\ldots,10$ selects $t=5.55$. Compared with $t=n$,
+the log e-value increases by approximately $0.1368547442493213$ for every
+sample at this candidate population. This is a finite-grid calculation,
+not a claim that $5.55$ is the continuous optimum or that the resulting
+intervals are optimal.
 
 \begingroup\small
 \begin{thebibliography}{99}
@@ -803,16 +1002,11 @@ J.-G. Liu and R. L. Pego. On generating functions of Hausdorff moment sequences.
 The classical Hausdorff characterization in Section 1 is also stated in the revised author version
 \href{https://arxiv.org/abs/1401.8052v4}{arXiv:1401.8052v4} (2025).
 
-\bibitem{LongCapture}
-C. D. Long. \emph{Capture--Recapture in a Sampling-Kernel Framework:
-Exact recovery, estimator corrections, transfer, and calibration}.
-Research draft, version 0.1, November 17, 2026.
-Repository file \texttt{manuscripts/capture\_recapture.tex}.
+\bibitem{LongCapture} C. D. Long. \emph{Capture--Recapture in a Sampling-Kernel Framework}. \href{https://github.com/long-mathematics/partial-population-inference/blob/main/manuscripts/capture_recapture.tex}{Manuscript and revision history}, 2026.
 
-\bibitem{LongI}
-C. D. Long. \emph{Shape-Constrained Discovery-Rate Inversion: A sampling calculus, recovery geometry, and finite-sample statistical calibration}.
-Research manuscript, version 0.3, November 17, 2026.
-Repository file \texttt{manuscripts/discovery\_rate\_inversion.tex}.
+\bibitem{LongI} C. D. Long. \emph{Shape-Constrained Discovery-Rate Inversion}. \href{https://github.com/long-mathematics/partial-population-inference/blob/main/manuscripts/discovery_rate_inversion.tex}{Manuscript and revision history}, 2026.
+
+\bibitem{LongCumulants} C. D. Long. \emph{Additive Cumulants and Computable Fixed-Sample Calibration}. \href{https://github.com/long-mathematics/partial-population-inference/blob/main/research/master_identity_and_deletion.tex}{November working note}, 2026.
 
 \bibitem{LowZhou2007}
 M. G. Low and H. H. Zhou. A complement to Le Cam's theorem.

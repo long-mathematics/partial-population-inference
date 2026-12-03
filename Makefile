@@ -16,6 +16,7 @@ check-new:
 	PYTHONPATH=src $(PYTHON) verification/new/check_deletion.py
 check-capture:
 	PYTHONPATH=src $(PYTHON) verification/capture/check_capture_recapture.py
+	$(PYTHON) verification/capture/check_sensitivity.py
 check-projection:
 	PYTHONPATH=src $(PYTHON) verification/projection/check_projection.py
 	PYTHONPATH=src $(PYTHON) verification/projection/check_choices.py
