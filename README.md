@@ -12,6 +12,10 @@ coverage/width comparisons, source-version sensitivity, and known-removal
 capture inference. The [implementation audit](audit/EMPIRICAL.md) states the
 guarantees and limitations of each choice.
 
+## Incidence bridge research handoff
+
+[Transfer through batch-incidence bridges](research/incidence_bridge_transfer.md) gives the exact deletion kernel for overlapping observations, explains what incidence data must be retained, and specifies the next calibration and computation tasks. It connects this program to bounded-batch discovery without treating marginal feature counts as sufficient data.
+
 ## Classical estimators and applications
 
 | Estimator or method | Inferential target | Treatment in this repository |
