@@ -15,7 +15,7 @@
 \newcommand{\dd}{\,\mathrm d}\newcommand{\ind}{\mathbf1}
 \title{Partial-Population Inference on Classical Data:\\Discovery, Recapture, and Serial Numbers}
 \author{Christopher D. Long}
-\date{November 17, 2026\\Research draft, version 0.1}
+\date{December 3, 2026\\Manuscript version 0.2}
 \begin{document}\maketitle
 \begin{abstract}
 We implement certified outer projections of a fixed-design joint confidence
@@ -28,7 +28,7 @@ butterflies, Rothamsted moths, Preston birds, Shakespeare word frequencies, and
 Barro Colorado Island tree counts, and report capture--recapture estimates for
 Dahl trout, snowshoe hares, Edwards--Eberhardt cottontails, and fifteen textbook
 frequency series, including Carothers taxis. Truncated tables, sampling-design
-limitations, and conflicting source summaries are preserved explicitly. A
+limitations, and conflicting source summaries are preserved explicitly. Bounding second-occasion detection odds within a factor of two widens the trout interval from $[295,403]$ to $[260,573]$. A
 known-removal extension handles Gerking's sunfish experiment. A paired
 simulation compares coverage and width on four specified populations
 at two sample sizes. The certified intervals are conservative and only modestly
@@ -109,7 +109,7 @@ by the probability of the conditioning event. Multiplication by $e^{-h}$
 compensates for that division. The initial and future total counts are
 independent Poisson variables in the prediction construction. Bounded continuous
 $\kappa$ and $\nu_p([0,1])=1$ also justify the countable-population transform
-as in the companion cumulant paper.
+as in the common-score normalization in \cite{LongTransfer}.
 
 \subsection{Predetermined directions}
 The numerical implementation fixes
@@ -380,6 +380,16 @@ $(a+1)(b+1)/(J+1)-1=336.586$. Exact equal-tail inversion of the fixed-size
 hypergeometric law gives the integer 95\% interval $[295,403]$, conditional
 on the two sample sizes and the uniform closed-population model. Numerical
 proximity of the two point estimates is not a check of equal catchability.
+
+Allowing unequal catchability changes the interval appreciably. Suppose
+the ratio of the largest to the smallest second-occasion detection odds is
+at most two, with independent Bernoulli captures conditional on the marked set
+before fixing the total catch. Inverting the two extremal Fisher noncentral
+hypergeometric tails from \cite{LongCapture} at $0.025$ gives the exact
+conditional 95\% confidence set $[260,573]\cap\mathbb Z$. Equal odds recover
+$[295,403]$. The factor two is a sensitivity assumption about this design.
+The integer-weight calculation is reproduced by
+\texttt{verification/capture/check\_sensitivity.py}.
 
 Snowshoe hare histories from \texttt{Rcapture} have 68 observed animals and six
 occasions; cottontail histories from \texttt{RMark} have 76 observed animals
@@ -717,12 +727,7 @@ experiments, checks e-value expectations, rejects forged tables and endpoints,
 and forces solver failure. General validity rests on the displayed proof,
 not on a finite list of test populations.
 
-This version reconstructs the unfinished implementation from the published
-theory and preserved source records after the earlier Work-context recovery
-archive could not be downloaded. It does not claim byte-for-byte recovery of
-that unpublished implementation or reproduce its reported certificate count.
-The baseline four theory manuscripts are retained; this paper, its implementation,
-data manifest, and replay artifacts form a separately auditable addition.
+The implementation reconstructs the analysis from the theory manuscripts and preserved source records. The repository identifies the original data versions, transformations, simulation targets and certificates used in this study.
 
 \clearpage\appendix
 \section{Complete paired simulation summaries}
@@ -807,14 +812,14 @@ language for convex optimization. \emph{Journal of Machine Learning Research}
 17(83) (2016), 1--5. \url{https://www.jmlr.org/papers/v17/15-408.html}.
 \bibitem{Clarabel} Clarabel developers. Clarabel documentation, exponential-cone
 solver. \url{https://clarabel.org/stable/}. Accessed November 17, 2026.
-\bibitem{LongDiscovery} C. D. Long. Discovery-rate inversion. Companion
-research draft, version 0.2 (2026), project repository.
-\bibitem{LongTransfer} C. D. Long. Transfer and generation. Companion
-research draft (2026), project repository.
-\bibitem{LongCumulants} C. D. Long. Additive cumulants and fixed-sample
-computation. Companion research draft (2026), project repository.
-\bibitem{LongCapture} C. D. Long. Capture--recapture in a sampling-kernel
-framework. Companion research draft, version 0.1 (2026), project repository.
+\bibitem{LongDiscovery} C. D. Long. \emph{Shape-Constrained Discovery-Rate Inversion}. \href{https://github.com/long-mathematics/partial-population-inference/blob/main/manuscripts/discovery_rate_inversion.tex}{Manuscript and revision history}, 2026.
+
+\bibitem{LongTransfer} C. D. Long. \emph{Certified Transfer and Generation in Partial-Population Inference}. \href{https://github.com/long-mathematics/partial-population-inference/blob/main/manuscripts/transfer_generation.tex}{Manuscript and revision history}, 2026.
+
+\bibitem{LongCumulants} C. D. Long. \emph{Additive Cumulants and Computable Fixed-Sample Calibration}. \href{https://github.com/long-mathematics/partial-population-inference/blob/main/research/master_identity_and_deletion.tex}{November working note}, 2026.
+
+\bibitem{LongCapture} C. D. Long. \emph{Capture--Recapture in a Sampling-Kernel Framework}. \href{https://github.com/long-mathematics/partial-population-inference/blob/main/manuscripts/capture_recapture.tex}{Manuscript and revision history}, 2026.
+
 \bibitem{McCrea2014} R. S. McCrea and B. J. T. Morgan. \emph{Analysis of
 Capture--Recapture Data}. Chapman \& Hall/CRC, 2014. Table 3.1 companion workbook,
 \url{https://www.capturerecapture.co.uk/datasets.html}.

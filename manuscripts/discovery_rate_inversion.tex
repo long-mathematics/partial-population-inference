@@ -14,7 +14,7 @@
 \usepackage{fancyhdr,aliascnt}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small Shape-constrained discovery-rate inversion}
-\fancyhead[R]{\small Revised draft v0.3}
+\fancyhead[R]{\small Preprint v0.4}
 \fancyfoot[C]{\thepage}
 \setlength{\headheight}{14pt}
 \setlength{\emergencystretch}{2em}
@@ -65,11 +65,11 @@
 \title{\textbf{Shape-Constrained Discovery-Rate Inversion}\\[5pt]
 \large A sampling calculus, recovery geometry,\\and finite-sample statistical calibration}
 \author{Christopher D. Long}
-\date{November 17, 2026\\[3pt]\small Revised research draft, version 0.3}
+\date{December 3, 2026\\[3pt]\small Manuscript version 0.4}
 \begin{document}
 \maketitle
 \begin{abstract}
-Partial-population inference includes unseen-species prediction, missing-mass estimation, diversity estimation, capture--recapture, and ordered-support estimation. We organize these problems through sampling operations, target-directed recovery, and statistical calibration. A feature-incidence calculus treats coverage counts and maxima together: thinning generates a polynomial whose expansions at zero and one encode collisions and occupancy frequencies, while Poissonization converts discovery differences into derivatives. Convex moment geometry yields sharp relaxed bounds and contact certificates. Two canonical measures bound an entire discovery-rate curve from normalization, a rate, and its derivative; even derivative blocks give higher-order envelopes. We characterize the exceptional Hill orders by two one-dimensional families and distinguish relaxed measures from integer-realizable populations. Joint per-species cumulants give convex regions for a population measure and a realized or future random target at a single confidence level. Direct prediction of future discoveries remains exponentially calibratable even when the full Good--Toulmin error is not; variance, fourth-moment, and truncation alternatives are given. A perspective transformation makes projected Chernoff optimization a minimax equality on compact convex classes. Exact optimality is asserted only for specified models and criteria, including a support-clipped finite tank interval rule with a rational primal--dual certificate. Classical components are attributed, and the stated specializations are proved without claiming a universal estimator compiler or general statistical minimax theorem.
+Partial-population inference includes unseen-species prediction, missing-mass estimation, diversity estimation, capture--recapture, and ordered-support estimation. We organize these problems through sampling operations, target-directed recovery, and statistical calibration. A feature-incidence calculus treats coverage counts and maxima together: thinning generates a polynomial whose expansions at zero and one encode collisions and occupancy frequencies, while Poissonization converts discovery differences into derivatives. Convex moment geometry yields sharp relaxed bounds and contact certificates. Two canonical measures bound an entire discovery-rate curve from normalization, a rate, and its derivative; even derivative blocks give higher-order envelopes. We characterize the exceptional Hill orders by two one-dimensional families and distinguish relaxed measures from integer-realizable populations. Explicit summability conditions justify differentiation for countably many species. Joint per-species cumulants give convex regions for a population measure and a realized or future random target at a single confidence level. Direct prediction of future discoveries remains exponentially calibratable even when the full Good--Toulmin error is not; variance, fourth-moment, and truncation alternatives are given. A perspective transformation makes projected Chernoff optimization a minimax equality on compact convex classes. Exact optimality is asserted only for specified models and criteria, including a support-clipped finite tank interval rule with a rational primal--dual certificate. Classical components are attributed, and the stated specializations are proved without claiming a universal estimator compiler or general statistical minimax theorem.
 \end{abstract}
 \noindent\textbf{Keywords.} Species sampling; thinning; moment problems; Chebyshev systems; missing mass; confidence regions; population realizability; optimal recovery.
 \medskip
@@ -1240,7 +1240,7 @@ For a specified sampling model, the calculus yields observable kernels and, wher
 
 This construction unifies and explains several estimator families without asserting that their sampling experiments are equivalent. It also generates further targets: arbitrary finite multisurvey patterns give kernels, and their approximation, moment, or error-transform problems can be studied by the same machinery. The general sampling and duality ingredients are classical. The value of the present synthesis lies in explicit interfaces, specializations, and the ability to check where an inference ceases to be justified.
 
-The next central target is a certified transfer-and-generation theorem: distinguish positive simulation kernels from signed expectation transfers and approximate experiment reductions, then determine which moment certificates, risks, and calibration guarantees each preserves. The elementary transfer in \cref{prop:transfer} is an input, not a proof of such a general classification. In particular, signed algebraic inversion cannot automatically transfer nonnegative e-values or stopping-time validity.
+The transfer companion \cite{LongTransfer} now gives the exact comparison of random-effort experiments and a dominated-deletion construction for fixed samples. Its calibration results require positive kernels or explicit joint comparisons for random targets.
 
 Several tasks remain. We have not classified all feature families admitting a low-dimensional recovery geometry, solved arbitrary integer-constrained moment problems, constructed a general minimax estimator over all actual populations, or established uniform prediction-error bands over every future horizon. The bounded-batch CLT program is separate and is not imported here as a proved uncertainty-estimation theorem. New-rate-optimality or priority claims require comparison with the cited literature and independent review.
 
@@ -1369,14 +1369,101 @@ The original exponential calibrations were conservative in the 24 enumerated cas
 
 The two-node solver uses double precision and tolerance-based boundary recognition. It is intended for moderately scaled inputs, not near-singular moment data or arbitrarily large $tb$. Production certification would require interval arithmetic, carefully bracketed roots, and continuum inequality certificates. No external dataset or simulation is used to justify a theorem.
 
+\section{Countable populations and differentiation of the transform}\label{app:summability}
+The following argument from the November working note \cite{LongCumulants}
+gives sufficient conditions for exchanging population summation and cumulant
+differentiation in Sections~7 and~8. Write $\mu_p=\sum_i p_i\delta_{p_i}$.
+Let $W_i$ be independent with law $Q_{p_i}$ and let
+$\phi(x,W)\in\R^h$ be measurable. Any assertion below involving a kernel on
+a relaxed class additionally assumes that its integral there is defined;
+the theorem itself concerns the actual measure $\mu_p$.
+
+\begin{theorem}[Additive cumulant identity]\label{thm:master}
+Write $\phi_i=\phi(p_i,W_i)$. For finitely many species, assume the
+moment generating functions in the following display are finite.
+For countably many species, sufficient conditions at a specified
+$\theta\in\R^h$ are
+\[
+ \sum_i\E\|\phi_i\|<\infty,\qquad
+ \E\exp\!\left(\sum_i|\theta^\top\phi_i|\right)<\infty.
+\]
+Then $Z=\sum_i\phi_i$ exists absolutely almost surely and
+\begin{equation}\label{eq:master}
+ \log\E e^{\theta^\top Z}
+ =\sum_i\log\E_{p_i}e^{\theta^\top\phi(p_i,W)}
+ =\int x^{-1}\log\E_x e^{\theta^\top\phi(x,W)}\,\dd\mu_p(x),
+\end{equation}
+where the log series is absolutely convergent.
+If, for some $\epsilon>0$,
+\[
+ \E\exp\!\left(\epsilon\sum_i\|\phi_i\|\right)<\infty,
+\]
+then the identity holds in a neighborhood of zero, and every joint cumulant
+is obtained by differentiating the kernel and integrating:
+\[
+ \operatorname{cum}(Z_{j_1},\ldots,Z_{j_r})
+ =\int x^{-1}\operatorname{cum}_x
+       (\phi_{j_1}(x,W),\ldots,\phi_{j_r}(x,W))\,\dd\mu_p(x).
+\]
+These are sufficient, not necessary, conditions.
+\end{theorem}
+\begin{proof}
+Absolute summability follows from Tonelli. For finite partial sums,
+independence gives the product identity. Their exponentials are dominated by
+the assumed integrable exponential, so dominated convergence identifies its
+limit with the moment generating function of $Z$.
+Put $V_i=\theta^\top\phi_i$. Jensen and monotonicity give
+\[
+ -\E|V_i|\le \log\E e^{V_i}\le \log\E e^{|V_i|}.
+\]
+The sums of the right-hand bounds are bounded by
+$\log\E e^{\sum_i|V_i|}$, using independence and monotone convergence.
+This proves absolute convergence of the log series. Its integral form is the
+definition of $\mu_p$.
+
+For differentiation, exponential domination gives summability of
+$\E(e^{c\|\phi_i\|}-1)$ for every $0<c\le\epsilon$, since
+$\sum_i(e^{c\|\phi_i\|}-1)\le e^{c\sum_i\|\phi_i\|}-1$.
+On a sufficiently small complex polydisc about zero, the individual moment
+generating functions therefore differ from one by a summable sequence,
+uniformly. Discarding finitely many factors if necessary makes these
+differences less than $1/2$, so their analytic logarithms converge normally.
+The remaining finite factors have nonzero moment generating functions in a
+possibly smaller neighborhood of zero. Termwise differentiation is now valid.
+\end{proof}
+
+For finitely many fingerprint coordinates, missing mass
+$M_t=\sum_i p_i\ind\{X_i=0\}$, and future novelty
+$Y=\sum_i\ind\{X_i=0,X_i'>0\}$ at independent effort $u$,
+the sum of the per-species norms is bounded by a constant times
+$1+K+L$, where $K=\sum_iX_i\sim\Pois(t)$ and
+$L=\sum_iX_i'\sim\Pois(u)$. Thus the neighborhood condition holds
+without a minimum probability.
+Here $b_r^t(x)=e^{-tx}(tx)^r/r!$ and $\lambda_r$ is zero outside a finite set of positive indices. The joint kernels are
+\begin{align*}
+ \kappa_{\lambda,\eta}^{t,M}(x)
+ &=x^{-1}\log\!\left(1+\sum_r b_r^t(x)(e^{\lambda_r}-1)
+                 +e^{-tx}(e^{\eta x}-1)\right),\\
+ \kappa_{\lambda,\eta}^{t,u,Y}(x)
+ &=x^{-1}\log\!\left(1+\sum_r b_r^t(x)(e^{\lambda_r}-1)
+                 +e^{-tx}(1-e^{-ux})(e^\eta-1)\right).
+\end{align*}
+Their zero-rate limits are respectively
+$t(e^{\lambda_1}-1)+\eta$ and
+$t(e^{\lambda_1}-1)+u(e^\eta-1)$.
+Means, covariances, affine prediction risks, and higher cumulants now follow
+by differentiation. Untruncated long-horizon Good--Toulmin coefficients
+do not satisfy the required exponential integrability in general.
+The separate moment and truncation arguments remain necessary.
+
 \begingroup\small
 \begin{thebibliography}{99}
 \setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
-\bibitem{LongCapture}
-C. D. Long. \emph{Capture--Recapture in a Sampling-Kernel Framework:
-Exact recovery, estimator corrections, transfer, and calibration}.
-Research draft, version 0.1, November 17, 2026.
-Repository file \texttt{manuscripts/capture\_recapture.tex}.
+\bibitem{LongCapture} C. D. Long. \emph{Capture--Recapture in a Sampling-Kernel Framework}. \href{https://github.com/long-mathematics/partial-population-inference/blob/main/manuscripts/capture_recapture.tex}{Manuscript and revision history}, 2026.
+
+\bibitem{LongTransfer} C. D. Long. \emph{Certified Transfer and Generation in Partial-Population Inference}. \href{https://github.com/long-mathematics/partial-population-inference/blob/main/manuscripts/transfer_generation.tex}{Manuscript and revision history}, 2026.
+
+\bibitem{LongCumulants} C. D. Long. \emph{Additive Cumulants and Computable Fixed-Sample Calibration}. \href{https://github.com/long-mathematics/partial-population-inference/blob/main/research/master_identity_and_deletion.tex}{November working note}, 2026.
 
 \bibitem{ChaoCapture1987}
 A. Chao. Estimating the population size for capture--recapture data with unequal catchability.
