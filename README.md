@@ -109,3 +109,5 @@ Christopher D. Long. Please cite the relevant manuscript and its version; reposi
 [November inverse coupon intervals](research/inverse-coupon-intervals/proof.md) and [multiarea Good–Toulmin derivations and finite verifier](research/multiarea-good-toulmin/).
 
 [Discovery moments, probability classes and their Hankel determinant](research/discovery-moments/).
+
+[November research source archives and their verification commands](archive/2026-11-originals/).
