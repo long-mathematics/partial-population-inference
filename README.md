@@ -105,3 +105,5 @@ suites can still use the smaller `requirements.txt` installation.
 ## Author and citation
 
 Christopher D. Long. Please cite the relevant manuscript and its version; repository citation metadata is in [CITATION.cff](CITATION.cff). Original code and text are released under the [MIT license](LICENSE). Third-party data retain their [source terms](data/README.md).
+
+[November inverse coupon intervals](research/inverse-coupon-intervals/proof.md) and [multiarea Good–Toulmin derivations and finite verifier](research/multiarea-good-toulmin/).
