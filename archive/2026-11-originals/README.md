@@ -8,3 +8,5 @@ These original packages preserve the historical manuscripts and the exact versio
 
 After extraction, run `python run_checks.py` from `discovery_inversion_v02`.
 
+
+[Precursor manuscripts and research code](../2026-11-precursors/).
