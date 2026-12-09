@@ -111,3 +111,5 @@ Christopher D. Long. Please cite the relevant manuscript and its version; reposi
 [Discovery moments, probability classes and their Hankel determinant](research/discovery-moments/).
 
 [November research source archives and their verification commands](archive/2026-11-originals/).
+
+[October 2026 research sources and verification code](research/2026-10/README.md).
