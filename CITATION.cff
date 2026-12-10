@@ -16,4 +16,15 @@ keywords:
   - population estimation
   - capture-recapture
   - sequential inference
+  - Good-Toulmin estimation
+  - minimax prediction
 repository-code: "https://github.com/long-mathematics/partial-population-inference"
+references:
+  - type: unpublished
+    authors:
+      - family-names: Long
+        given-names: Christopher D.
+    title: "The exact logarithmic minimax rate for long-extrapolation species prediction"
+    version: "0.1"
+    date-released: 2026-12-09
+    url: "https://github.com/long-mathematics/partial-population-inference/blob/main/manuscripts/unseen_species_minimax.tex"

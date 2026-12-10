@@ -1,7 +1,9 @@
 PYTHON ?= python
 LATEXMK ?= latexmk
-.PHONY: check check-discovery check-transfer check-new check-capture check-projection check-empirical check-pdfs check-incidence pdf publish-pdfs
-check: check-discovery check-transfer check-new check-capture check-projection check-empirical check-pdfs check-incidence
+.PHONY: check check-discovery check-transfer check-new check-capture check-projection check-empirical check-pdfs check-incidence check-minimax pdf publish-pdfs
+check: check-discovery check-transfer check-new check-capture check-projection check-empirical check-pdfs check-incidence check-minimax
+check-minimax:
+	$(PYTHON) verification/unseen_species_minimax/audit.py --check
 check-incidence:
 	PYTHONPATH=src $(PYTHON) verification/incidence/check_kernels.py
 	PYTHONPATH=src $(PYTHON) verification/verify_incidence_risk.py
@@ -33,6 +35,7 @@ pdf:
 	$(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error -outdir=build manuscripts/capture_recapture.tex
 	$(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error -outdir=build manuscripts/classical_data.tex
 	$(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error -outdir=build manuscripts/incidence_inference.tex
+	$(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error -outdir=build manuscripts/unseen_species_minimax.tex
 	$(PYTHON) scripts/check_latex_logs.py
 publish-pdfs: pdf
 	$(PYTHON) scripts/pdfs.py --publish

@@ -12,6 +12,29 @@ coverage/width comparisons, source-version sensitivity, and known-removal
 capture inference. The [implementation audit](audit/EMPIRICAL.md) states the
 guarantees and limitations of each choice.
 
+## Sharp minimax species prediction
+
+Given $n$ iid observations from an arbitrary unknown discrete distribution,
+the minimax squared error for predicting the number of new species in
+$m=\lfloor tn\rfloor$ additional observations satisfies
+
+```math
+R_{n,\lfloor tn\rfloor}\asymp_t
+\frac{n^{2t/(t+1)}}{(\log n)^{(3t+1)/(t+1)}},
+\qquad t>1\text{ fixed}.
+```
+
+The [minimax manuscript](manuscripts/unseen_species_minimax.tex)
+([PDF](pdf/unseen_species_minimax.pdf)) proves matching bounds over all discrete
+distributions and all estimators. A weighted analytic continuation estimator
+attains the upper bound; indistinguishable intensity priors give the lower
+bound. The theorem covers exact fixed sample sizes and the Poissonized model,
+with constants uniform on compact subsets of $t\in(1,\infty)$.
+The leading asymptotic minimax constant remains undetermined.
+
+[Numerical checks and reproduction instructions](verification/unseen_species_minimax/)
+are available through `make check-minimax`.
+
 ## Overlapping batches
 
 The [incidence companion](manuscripts/incidence_inference.tex) derives an unbiased risk estimate for Poisson Good–Turing from shared observation histories, identifies the worst overlap at a fixed type budget, and gives a count-corrected estimator. It also gives a finite-sample interval for the expected number of new features in the next iid batch and a separate upper limit for the probability of any discovery. The [audit and usage examples](audit/INCIDENCE.md) describe which procedures need whole-batch histories, the known batch cap and the sampling design. The [original bridge handoff](research/incidence_bridge_transfer.md) records the starting point.
@@ -21,7 +44,7 @@ The [incidence companion](manuscripts/incidence_inference.tex) derives an unbias
 | Estimator or method | Inferential target | Treatment in this repository |
 |---|---|---|
 | **Good–Turing** | Missing mass and discovery rate | Singleton identities, the fixed-sample size shift, and the exact Poissonized relation; joint calibration for realized missing mass. |
-| **Good–Toulmin** | New species in a future sample | Discovery-curve extrapolation, prediction-error moments, and long-horizon instability and repairs. |
+| **Good–Toulmin** | New species in a future sample | Discovery-curve extrapolation, prediction-error moments, and the exact logarithmic minimax rate for every fixed future ratio greater than one. |
 | **Chao-type richness bounds** | Unseen species and total richness | The underlying population moment inequality and sharper moment-based recovery bounds. The observed-count ratio alone is not a confidence bound. |
 | **German tank estimator** | Population size from sampled serial numbers | The classical minimum-variance unbiased estimator, general triangular inversion, exact upper confidence limits, and a finite decision game. |
 | **Lincoln–Petersen** | Population size from two capture samples and their overlap | Exact overlap moments, reciprocal-factorial recovery, integer likelihood maximizers, and exact confidence limits. |
@@ -53,6 +76,7 @@ The [Hexagon publication records](audit/HEXAGON.md) list each submitted version,
 | [Capture–recapture](manuscripts/capture_recapture.tex) | [PDF](https://github.com/long-mathematics/partial-population-inference/raw/refs/heads/main/pdf/capture_recapture.pdf) | Classical estimators; exact recovery and transfers; fixed-size and sequential intervals; repeated captures; independent-history calibration; sharp sensitivity bounds for heterogeneous detection odds. |
 | [Classical data: discovery, recapture, and serial numbers](manuscripts/classical_data.tex) | [PDF](https://github.com/long-mathematics/partial-population-inference/raw/refs/heads/main/pdf/classical_data.pdf) | Certified continuum endpoints; normal calibration choices; 64 paired comparison summaries; ecological and vocabulary data; sunfish removals; conflicting taxi frequencies; historical serial-data availability. |
 | [Overlapping batches](manuscripts/incidence_inference.tex) | [PDF](pdf/incidence_inference.pdf) | Exact risk, worst-case incidence geometry, fixed-sample confidence, future discovery paths and chronological inference. |
+| [Exact logarithmic minimax rate for species prediction](manuscripts/unseen_species_minimax.tex) | [PDF](pdf/unseen_species_minimax.pdf) | Matching unrestricted minimax bounds; explicit weighted continuation estimator; fixed-sample and Poisson models. |
 
 Each paper develops the mathematics first and places its detailed comparison with prior work near the end, with brief citations at the points of use. See also the [literature audit](audit/LITERATURE.md), [mathematical and computational audit](audit/AUDIT.md), and [source provenance](provenance/SOURCES.md).
 
@@ -65,15 +89,15 @@ python -m pip install -r requirements-empirical.txt
 make check
 ```
 
-To run an individual verification suite, use `make check-discovery`, `make check-transfer`, `make check-new`, or `make check-capture`. The suites include exact rational certificates, symbolic identities, and numerical checks.
+To run an individual verification suite, use `make check-discovery`, `make check-transfer`, `make check-new`, `make check-capture`, or `make check-minimax`. The suites include exact rational certificates, symbolic identities, and numerical checks.
 
-To build all six PDFs, install a TeX distribution with `latexmk` and the packages declared in the sources, then run:
+To build all seven PDFs, install a TeX distribution with `latexmk` and the packages declared in the sources, then run:
 
 ```sh
 make pdf
 ```
 
-PDFs are written to `build/`, and the build checks the logs for errors, unresolved references, and layout warnings. Run `make publish-pdfs` to refresh the downloadable copies in [pdf/](pdf/README.md). CI checks their source and dependency hashes and independently rebuilds all six papers; it also retains PDFs as build artifacts.
+PDFs are written to `build/`, and the build checks the logs for errors, unresolved references, and layout warnings. Run `make publish-pdfs` to refresh the downloadable copies in [pdf/](pdf/README.md). CI checks their source and dependency hashes and independently rebuilds all seven papers; it also retains PDFs as build artifacts.
 
 [src/partial_population/deletion.py](src/partial_population/deletion.py) implements log-domain population and prediction deletion scores and common-score effort optimization. The population polynomial takes O(n²) arithmetic operations and O(n) storage.
 

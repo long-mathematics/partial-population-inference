@@ -57,6 +57,16 @@
       "pdf": "pdf/incidence_inference.pdf",
       "pdf_sha256": "fe09034e4ac544c0bb7f8089a73f904ad35c8b13059fc25cb4e253bf7c5b2f5b",
       "dependencies": {}
+    },
+    {
+      "source": "manuscripts/unseen_species_minimax.tex",
+      "source_sha256": "365e73e671921177054eff64fdc63230836ba43f021c67def0a057a4855b0c01",
+      "pdf": "pdf/unseen_species_minimax.pdf",
+      "pdf_sha256": "65b7f632622109f8eb04a84c0bc7a23fc014efb78f439fb2c1957b5abd8af826",
+      "dependencies": {
+        "verification/unseen_species_minimax/audit.py": "626300b56e6108f65c98d97fe76a71642b94b7caf86eb2bb482d58d6dc4de473",
+        "verification/unseen_species_minimax/reference.json": "2057c9065e09cb434d361df42423a5b28185e0cbda07853d476f61853627b4d1"
+      }
     }
   ]
 }

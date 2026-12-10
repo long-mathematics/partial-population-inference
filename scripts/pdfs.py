@@ -13,9 +13,13 @@ SOURCES=(
     'manuscripts/capture_recapture.tex',
     'manuscripts/classical_data.tex',
     'manuscripts/incidence_inference.tex',
+    'manuscripts/unseen_species_minimax.tex',
 )
 
 def dependencies(source):
+    if source=='manuscripts/unseen_species_minimax.tex':
+        return ['verification/unseen_species_minimax/audit.py',
+                'verification/unseen_species_minimax/reference.json']
     if source!='manuscripts/classical_data.tex':return []
     return sorted(str(p.relative_to(ROOT)) for p in (ROOT/'manuscripts/generated').glob('*'))+[
         'verification/empirical/classical_results.json','verification/empirical/coverage_width.json',
