@@ -149,3 +149,31 @@ separate assessment of truncation and quadrature accuracy.
 Importing `audit.py` performs no audit or file writes. Its high-precision
 calculations use a scoped mpmath context, leaving the caller's precision
 unchanged.
+
+## Leading-constant calculations
+
+`leading_constants.py` evaluates the explicit lower and upper constants in
+the manuscript. Its four lower-bound examples use fixed rational transform
+and baseline parameters; its upper values use the harmonic-measure formula
+for optimized continuation weights. These constants bound the normalized
+liminf and limsup. They do not identify an unrestricted minimax limit.
+
+```sh
+python verification/unseen_species_minimax/leading_constants.py --check
+python verification/unseen_species_minimax/leading_constants.py --check --digits 80
+```
+
+The audit independently compares the information integral with its
+complementary-error-function identity, checks the Gaussian two-point Bayes
+risk using two different integrals, and checks both harmonic-measure masses
+against their exact values. It also evaluates the explicit profile-selection
+constant and checks its strict Jensen improvement over the fixed-weight bound.
+It uses scoped `mpmath` precision and has no import
+side effects. Normal operation prints results; only an explicit `--output`
+path writes a file. The committed results are in
+[`leading_constants_reference.json`](leading_constants_reference.json).
+
+The calculations are high-precision numerical checks, not interval
+certificates. The manuscript's inequalities are specified by exact formulas
+and proved analytically. Both this audit and the original contour checks run
+through `make check-minimax`.

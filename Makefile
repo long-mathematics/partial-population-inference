@@ -4,6 +4,7 @@ LATEXMK ?= latexmk
 check: check-discovery check-transfer check-new check-capture check-projection check-empirical check-pdfs check-incidence check-minimax
 check-minimax:
 	$(PYTHON) verification/unseen_species_minimax/audit.py --check
+	$(PYTHON) verification/unseen_species_minimax/leading_constants.py --check
 check-incidence:
 	PYTHONPATH=src $(PYTHON) verification/incidence/check_kernels.py
 	PYTHONPATH=src $(PYTHON) verification/verify_incidence_risk.py

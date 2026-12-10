@@ -30,7 +30,24 @@ distributions and all estimators. A weighted analytic continuation estimator
 attains the upper bound; indistinguishable intensity priors give the lower
 bound. The theorem covers exact fixed sample sizes and the Poissonized model,
 with constants uniform on compact subsets of $t\in(1,\infty)$.
-The leading asymptotic minimax constant remains undetermined.
+The fixed-sample and Poissonized risks agree to relative error tending to
+zero. Explicit Gaussian limit experiments give lower bounds for the leading
+constant, and harmonic-measure optimization determines the best constant
+within a regular family of weighted continuation estimators. For risk divided
+by the rate displayed above, the proved bounds have these approximate values:
+
+| Future ratio $t$ | Lower bound on the liminf | Upper bound on the limsup |
+|---|---:|---:|
+| $3/2$ | 5.7141 | 130.0042 |
+| $2$ | 4.3923 | 86.6149 |
+| $3$ | 3.7427 | 152.4211 |
+| $5$ | 3.9531 | 735.1241 |
+
+The defining integral expressions are exact; the displayed decimals are
+numerical approximations. Selecting a continuation weight from an estimated
+intensity profile strictly improves the fixed-weight upper constant; the
+optimized profile bound gives the upper values displayed above. Existence and value
+of the unrestricted leading minimax constant remain undetermined.
 
 [Numerical checks and reproduction instructions](verification/unseen_species_minimax/)
 are available through `make check-minimax`.

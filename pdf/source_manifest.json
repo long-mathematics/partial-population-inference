@@ -60,12 +60,14 @@
     },
     {
       "source": "manuscripts/unseen_species_minimax.tex",
-      "source_sha256": "365e73e671921177054eff64fdc63230836ba43f021c67def0a057a4855b0c01",
+      "source_sha256": "1828fadb12b80ce500b6c41976e954b9d74ea4080ffe933c8969082d72a1937f",
       "pdf": "pdf/unseen_species_minimax.pdf",
-      "pdf_sha256": "65b7f632622109f8eb04a84c0bc7a23fc014efb78f439fb2c1957b5abd8af826",
+      "pdf_sha256": "95ec50e7676c99489af7709c96778d06c3c64ba7a87ef89359dc860d1a9c81d1",
       "dependencies": {
         "verification/unseen_species_minimax/audit.py": "626300b56e6108f65c98d97fe76a71642b94b7caf86eb2bb482d58d6dc4de473",
-        "verification/unseen_species_minimax/reference.json": "2057c9065e09cb434d361df42423a5b28185e0cbda07853d476f61853627b4d1"
+        "verification/unseen_species_minimax/reference.json": "2057c9065e09cb434d361df42423a5b28185e0cbda07853d476f61853627b4d1",
+        "verification/unseen_species_minimax/leading_constants.py": "2d493936476f592225048a0e0dc2c3809fa272ab17cafdbfd1caafd10e4b8510",
+        "verification/unseen_species_minimax/leading_constants_reference.json": "4d0b5c839bae6f6f206f9ab5e2a16ddd1951075eefebdd2f9dd9c4abb8b8256d"
       }
     }
   ]

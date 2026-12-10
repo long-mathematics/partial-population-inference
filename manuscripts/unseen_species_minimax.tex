@@ -34,7 +34,7 @@
 \newcommand{\norm}[1]{\left\lVert#1\right\rVert}
 \title{\textbf{The exact logarithmic minimax rate\\for long-extrapolation species prediction}}
 \author{Christopher D. Long}
-\date{December 9, 2026\\Research draft, version 0.1}
+\date{December 9, 2026\\Research draft, version 0.2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -57,7 +57,12 @@ matching separation. Direct couplings establish the result for exactly
 normalized distributions and exactly fixed sample sizes. The constants
 are uniform for \(t\) in compact subsets of \((1,\infty)\). The result
 determines the logarithmic exponent and the minimax rate up to constant
-factors; it does not determine an asymptotic leading constant.
+factors. We additionally prove first-order equivalence of fixed and
+Poisson sampling risks, explicit Gaussian-experiment lower constants,
+and the optimal leading constant within a regular continuation-estimator
+family. Selection using an estimated intensity profile strictly improves
+that fixed-weight optimum, with an explicit optimized profile bound. The unrestricted leading minimax constant
+remains undetermined.
 \end{abstract}
 
 \section{Model and theorem}
@@ -898,8 +903,119 @@ Consequently,
 R^{\mathrm{Poi}}(n,tn)
 \asymp_t n^{2t/(t+1)}(\log n)^{-3+2/(t+1)}.
 \end{equation}
-This proves equality of the two models' rate orders, not equality of
-their leading minimax constants.
+This proves equality of the two models' rate orders. The following
+argument strengthens the comparison to relative error tending to zero.
+
+\subsection{Equality of the two risks to first order}\label{sec:lc-models}
+
+The equality of rate orders can be sharpened without assuming that a
+leading constant exists. Write \(R^{\rm Poi}(a,b)\) for the Poisson
+prediction risk at initial and future exposures \(a,b>0\), and put
+\(f(x)=\sqrt{x^2+x}\) for \(x\ge0\).
+
+\begin{lemma}\label{lem:lc-ray}
+For \(0<\eta\le1\),
+\[
+ R^{\rm Poi}(a,b)\le R^{\rm Poi}(a/\eta,b/\eta).
+\]
+Furthermore, if \(t=b/a\) and \(h\ge0\),
+\begin{align}
+0\le\sqrt{R^{\rm Poi}(a+h,b+th)}-\sqrt{R^{\rm Poi}(a,b)}
+ &\le f((1+t)h),\label{eq:lc-ray-cont}\\
+\left|\sqrt{R^{\rm Poi}(a,b')}-\sqrt{R^{\rm Poi}(a,b)}\right|
+ &\le f(|b'-b|).\label{eq:lc-future-cont}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Relabel the original countable alphabet to reserve a known extra label
+\(*\). Embed an arbitrary law \(p\) into
+\(q=\eta p+(1-\eta)\delta_*\). At exposures \(a/\eta,b/\eta\),
+the original labels have exactly the initial and future counts of the
+\((a,b)\) experiment. Independently, the extra label has initial count
+\(Z\sim\Poi(a(\eta^{-1}-1))\) and future count with mean
+\(b(\eta^{-1}-1)\). Its discovery indicator \(V\) has conditional
+mean
+\[
+ h_*(Z)=\ind_{\{Z=0\}}(1-e^{-b(\eta^{-1}-1)}).
+\]
+Simulate \(Z\), apply an estimator \(T\) for the enlarged experiment,
+and subtract \(h_*(Z)\). If \(U\) is the original target, conditional
+centering and independence of the extra future count give
+\[
+ \E(T-U-V)^2
+ =\E(T-h_*(Z)-U)^2+\E\Var(V\mid Z).
+\]
+Average over the simulated count to remove randomization. Taking the
+infimum and supremum proves ray monotonicity.
+
+For the upper bound in \eqref{eq:lc-ray-cont}, use one unit-rate
+Poisson process of iid labels. Randomly split the observed interval
+\([0,a+h]\) at \(a\), apply an almost-minimax estimator \(T\) to
+the first part, and subtract the observed number \(B\) of discoveries
+in \((a,a+h]\). Writing \(D(u)\) for the number of distinct labels
+by time \(u\), the old and new targets satisfy exactly
+\[
+ U'=U-B+C,\qquad
+ C=D(a+b+(1+t)h)-D(a+b).
+\]
+The variable \(C\) is bounded by a Poisson count with mean
+\((1+t)h\); Minkowski's inequality proves the bound. The same
+coupling with initial exposure fixed proves
+\eqref{eq:lc-future-cont} in both directions.
+\end{proof}
+
+\begin{theorem}\label{thm:lc-model-equivalence}
+Uniformly when \(m/n\) belongs to a fixed compact subset of
+\((1,\infty)\),
+\begin{equation}\label{eq:lc-root-models}
+ \left|\sqrt{R_{n,m}}-\sqrt{R^{\rm Poi}(n,m)}\right|
+ =O\bigl(\sqrt{n\log n}\bigr).
+\end{equation}
+Consequently, for every fixed \(t>1\),
+\begin{equation}\label{eq:lc-model-ratio}
+ \frac{R_{n,\lfloor tn\rfloor}}
+ {R^{\rm Poi}(n,\lfloor tn\rfloor)}\longrightarrow1.
+\end{equation}
+Their normalized liminf and limsup are therefore identical, whether or
+not the normalized risks converge.
+\end{theorem}
+
+\begin{proof}
+Put \(h=\sqrt{C n\log n}\), with \(C\) sufficiently large.
+The coupling from Section~\ref{sec:uppertransfer} gives
+\begin{equation}\label{eq:lc-fixed-sandwich}
+ \sqrt{R_{n,m}}
+ \le\sqrt{R^{\rm Poi}(n-h,m+h)}+\sqrt{n+m}
+       +m\sqrt{\Pp\{\Poi(n-h)>n\}}.
+\end{equation}
+For the converse, observe \(N\sim\Poi(n+h)\) labels. On
+\(N\ge n\), apply a fixed-sample predictor to the first \(n\)
+labels and subtract \(D_N-D_n\); on failure return zero. Introduce
+an independent \(M\sim\Poi(m-h)\) for analysis. The target
+discrepancy is bounded by \(|N+M-(n+m)|\), whose squared
+expectation is \(n+m\). On failure the target is at most \(M\),
+independent of \(N\). Hence
+\begin{align}
+ \sqrt{R^{\rm Poi}(n+h,m-h)}
+ &\le\sqrt{R_{n,m}}+\sqrt{n+m}\notag\\
+ &\quad+\sqrt{\bigl((m-h)^2+m-h\bigr)
+                    \Pp\{\Poi(n+h)<n\}}.
+ \label{eq:lc-poisson-sandwich}
+\end{align}
+Chernoff bounds make both failure terms negligible. Lemma~\ref{lem:lc-ray}
+compares either shifted Poisson risk with \(R^{\rm Poi}(n,m)\),
+with root-risk difference \(O(h+\sqrt h)\); this proves
+\eqref{eq:lc-root-models}. Finally, with \(s=1+t\),
+\[
+ a_n=n^{1-1/s}(\log n)^{-3/2+1/s},\qquad
+ \frac{\sqrt{n\log n}}{a_n}
+ =n^{-1/2+1/s}(\log n)^{2-1/s}\longrightarrow0.
+\]
+The established lower rate bounds both root risks below by a positive
+multiple of \(a_n\), giving \eqref{eq:lc-model-ratio}.
+\end{proof}
+
 
 \subsection{Prediction and estimation of the mean}
 
@@ -954,6 +1070,1628 @@ the formula is invalid: the comparisons that discard \(O(n)\) risk
 terms require \(t>1\) fixed. Constants in the analytic estimates can
 deteriorate outside compact subsets of this range.
 
+\section{An explicit Gaussian lower bound for a possible leading constant}
+\label{sec:lc-lower}
+
+Fix \(s=1+t>2\), and write
+\[
+ a_n=n^{1-1/s}(\log n)^{-3/2+1/s}.
+\]
+For \(A>0\), let
+\[
+ m(A)=\inf_{\delta}\sup_{|\theta|\le A}
+       \E_\theta[(\delta(Y)-\theta)^2],
+ \qquad Y\sim N(\theta,1),
+ \qquad
+ \mathcal B_s=\sup_{A>0}A^{-2+4/s}m(A).
+\]
+Fix three parameters \(a>g>0\) and \(b>0\), and put \(\delta=a-g\).
+Define
+\begin{align}
+ J_b(a,g)
+ &=\frac{e^{(2a+g)/4}}{\pi}\int_{\R}
+       \frac{1+x^2}{[b^2x^2+(b+2)^2]^2}
+       e^{-(2a-g)x^2/4}\dd x,\label{eq:lc-J}\\
+ y_{\delta,b}
+ &=\frac{2}{3b^2+4\delta+
+                 \sqrt{(3b^2+4\delta)^2+16\delta b^2}},
+ \qquad
+ M_b(\delta)
+ =\frac{y_{\delta,b}^{1/4}e^{-\delta y_{\delta,b}}}
+             {1+b^2y_{\delta,b}},\label{eq:lc-M}\\
+ \eta_*(a,g,b)&=\frac{g^2\sqrt\pi}{2M_b(\delta)}.
+ \label{eq:lc-eta}
+\end{align}
+
+\begin{theorem}\label{thm:lc-gaussian-lower}
+For every fixed \(t>1\), \(a>g>0\), and \(b>0\), with \(s=1+t\),
+\begin{equation}\label{eq:lc-liminf}
+ \liminf_{n\to\infty}\frac{R_{n,\lfloor tn\rfloor}}{a_n^2}
+ \ge K_s(a,g,b)\mathcal B_s>0,
+\end{equation}
+where
+\begin{equation}\label{eq:lc-parameter-prefactor}
+ K_s(a,g,b)
+ =\frac{g^{4-4/s}\pi^{1-2/s}e^{2a/s^2}}
+ {(b+s)^4J_b(a,g)^{2/s}M_b(a-g)^{2-4/s}}.
+\end{equation}
+The right-hand side remains a valid lower bound when \(\mathcal B_s\)
+is replaced by the elementary expression
+\begin{equation}\label{eq:lc-elementary}
+ z_s^{2/s}\frac{e^{-z_s/2}}{\sqrt{1+z_s}},
+ \qquad z_s=-1+\frac2s+\sqrt{1+\frac4{s^2}}.
+\end{equation}
+This theorem does not assert existence of the normalized-risk limit
+or equality in \eqref{eq:lc-liminf}.
+\end{theorem}
+
+The supremum of these bounds over all fixed triples \(a>g>0,b>0\)
+is valid as well. No global optimality of the parameter family is
+claimed. For the original choice \((a,g,b)=(1,1/2,1)\),
+\[
+ J_1(1,1/2)=0.032881752680870575\ldots,\qquad
+ \eta_*(1,1/2,1)=0.439117516122044817\ldots.
+\]
+Its prefactor is
+\[
+ \frac{4e^{2/s^2}}{(1+s)^4}
+ (16J_1(1,1/2))^{-2/s}
+ \eta_*(1,1/2,1)^{2-4/s}.
+\]
+
+\subsection{The largest admissible amplitude for an exponential baseline}
+
+For sufficiently large \(c\), set \(\alpha=a/c\) and
+\[
+ f_c(z)=(b-z)^{-2}\exp\{c/(z-\alpha)\}.
+\]
+Let \(G_c\) be its real inverse Laplace density, supported on
+\([0,\infty)\). It is defined by absolutely convergent inverse Fourier
+integration on any line \(0<\Re z<\alpha\). Shifting that line to the
+left proves that \(G_c\) vanishes on \((-\infty,0)\); Fourier
+inversion and analytic continuation give
+\(\int_0^\infty e^{zx}G_c(x)\dd x=f_c(z)\) for \(\Re z<\alpha\).
+The integrability needed for these statements also follows from the
+contour bounds below.
+
+\begin{lemma}\label{lem:lc-envelope}
+Put
+\[
+ H_{\delta,b}(y)=\frac{y^{1/4}e^{-\delta y}}
+                       {\sqrt\pi(1+b^2y)},\qquad y>0.
+\]
+Then
+\begin{equation}\label{eq:lc-envelope-limit}
+ \sup_{x\ge0}\sqrt c\,e^{gx/c}|G_c(x)|
+ \longrightarrow\max_{y>0}H_{\delta,b}(y)
+ =\frac{M_b(\delta)}{\sqrt\pi}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Shift the contour to \(d=g/c\), and put \(h=(a-g)/c=\delta/c\).
+Then
+\begin{align}
+ e^{dx}G_c(x)
+ &=\frac1{2\pi}\int_{\R}
+           A_c(\omega)e^{i\phi_{c,x}(\omega)}\dd\omega,
+ \label{eq:lc-contour}\\
+ A_c(\omega)
+ &=\frac{e^{-\delta/(\omega^2+h^2)}}{(b-d-i\omega)^2},
+ \qquad
+ \phi_{c,x}(\omega)=-x\omega-\frac{c\omega}{\omega^2+h^2}.
+ \notag
+\end{align}
+For every fixed \(0<v<a\), the same representation on the line \(v/c\)
+gives
+\begin{equation}\label{eq:lc-shifted-envelope}
+ |G_c(x)|\le C_{a,b,v}c^{-1/2}e^{-vx/c},\qquad x\ge0.
+\end{equation}
+Here is a direct verification. Write \(h_v=(a-v)/c\).
+On a dyadic interval \([r,2r]\), \(r\ge2h_v\), the absolute phase
+curvature is at least \(c/(32r^3)\). The amplitude's supremum plus
+total variation is at most
+\[
+ C_{a,b,v}\frac{1+r^{-2}}{1+r^2}e^{-\kappa_{a,v}/r^2}.
+\]
+The second-derivative oscillatory-integral bound is summable over
+these intervals: it is exponentially small for small \(r\), and
+\(O_{a,b,v}(c^{-1/2}r^{-1/2})\) for \(r\ge1\).
+The central interval \(|\omega|\le2h_v\) is exponentially small
+in \(c^2\). Adding both signs proves
+\eqref{eq:lc-shifted-envelope}.
+
+For the sharp asymptotic, define
+\[
+ A_{\delta,b}(\omega)=(b-i\omega)^{-2}e^{-\delta/\omega^2},
+ \qquad A_{\delta,b}(0)=0.
+\]
+Uniformly for all \(y\ge0\),
+\begin{equation}\label{eq:lc-fixed-amplitude}
+ \sqrt c\,e^{gy}G_c(cy)
+ =\frac{\sqrt c}{2\pi}\int_{\R}
+ A_{\delta,b}(\omega)e^{-ic(y\omega+1/\omega)}\dd\omega
+ +O(c^{-1/2}).
+\end{equation}
+To prove this, exclude first \(|\omega|\le2h\), on which both
+integrands are exponentially small in \(c^2\).
+On the complement, the rational factors differ in \(L^1\)
+by \(O(d)\), and the real exponential factors have an integrable
+difference bounded by
+\(C h^2|\omega|^{-4}e^{-\kappa/\omega^2}/(1+\omega^2)\).
+The phase correction is at most \(ch^2/|\omega|^3\); multiplication
+by the exponentially vanishing amplitude gives \(L^1\) error
+\(O(ch^2)\). Thus the entire integrand error is \(O(c^{-1})\)
+in \(L^1\), independently of \(y\), which proves
+\eqref{eq:lc-fixed-amplitude}.
+
+On each compact subinterval of \(0<y<\infty\), the stationary
+points are \(\omega=\pm y^{-1/2}\). Uniform stationary phase gives
+\begin{equation}\label{eq:lc-stationary-phase}
+ \sqrt c\,e^{gy}G_c(cy)
+ =H_{\delta,b}(y)
+  \cos\left(2c\sqrt y+\frac\pi4
+          -2\arctan\frac1{b\sqrt y}\right)+o(1).
+\end{equation}
+Uniformity follows by cutoffs around the two nondegenerate saddles.
+The amplitude is flat at zero and has integrable derivatives at
+infinity, so integration by parts outside the saddle neighborhoods
+is uniform on these compact sets.
+
+It remains to control escaping saddles. Fix \(R\ge1\).
+If \(0\le y\le6/(25R^2)\), then on \([2h,R]\)
+\[
+ |\phi'_{c,cy}(\omega)|
+ =c\left|\frac{\omega^2-h^2}{(\omega^2+h^2)^2}-y\right|
+ \ge\frac{6c}{25R^2}.
+\]
+The derivative is monotone and the amplitude has uniformly bounded
+total variation. Thus the first-derivative estimate gives
+\(O(R^2/c)\) on this interval and on its negative counterpart.
+The central interval is exponentially small.
+The dyadic second-derivative estimate over \(|\omega|\ge R\)
+sums to \(O(c^{-1/2}R^{-1/2})\). Hence
+\[
+ \limsup_{c\to\infty}
+ \sup_{0\le y\le6/(25R^2)}
+ \sqrt c\,e^{gy}|G_c(cy)|\le C R^{-1/2}.
+\]
+Letting \(R\) increase proves uniform negligibility near \(y=0\).
+For large \(y\), take \(v=(a+g)/2\) in
+\eqref{eq:lc-shifted-envelope}; the weighted envelope is then at
+most \(C e^{-\delta y/2}\).
+
+These two tail bounds and \eqref{eq:lc-stationary-phase} prove the
+upper limit in \eqref{eq:lc-envelope-limit}.
+For the reverse inequality, choose
+\(y_c=y_{\delta,b}+O(c^{-1})\) so that the phase in
+\eqref{eq:lc-stationary-phase} is an integer multiple of \(\pi\).
+Such a choice exists because its derivative is
+\(c/\sqrt y+O(1)\) near the positive maximizer.
+Finally,
+\[
+ \frac{\dd}{\dd y}\log H_{\delta,b}(y)
+ =\frac1{4y}-\frac{b^2}{1+b^2y}-\delta,
+\]
+whose unique positive zero is \(y_{\delta,b}\) in
+\eqref{eq:lc-M}.
+\end{proof}
+
+For \(\gamma=g/c\), \(\lambda=g/(2c)\), define
+\[
+ \pi_{0,c}=(1-\lambda)\delta_0+
+             \lambda\gamma e^{-\gamma x}\ind_{x>0}\dd x,
+ \qquad
+ \tau_c=f_c(0)=b^{-2}e^{-c^2/a}.
+\]
+For fixed \(0<\eta<\eta_*(a,g,b)\) and \(|u|\le\eta\), put
+\begin{equation}\label{eq:lc-priors}
+ \pi_{u,c}=(1-u c^{-3/2}\tau_c)\pi_{0,c}
+                  +u c^{-3/2}G_c(x)\dd x.
+\end{equation}
+The baseline density is \(g^2(2c^2)^{-1}e^{-gx/c}\).
+Lemma~\ref{lem:lc-envelope} and
+\(2\eta M_b(\delta)<g^2\sqrt\pi\) prove positivity for all
+sufficiently large \(c\), uniformly in \(u\).
+Total mass is one, and
+\begin{equation}\label{eq:lc-prior-moments}
+ \E_{\pi_{u,c}}X
+ =\frac12+
+ u c^{-3/2}\tau_c(2/b-c^3/a^2-1/2)
+ =\frac12+O(c^{3/2}e^{-c^2/a}),
+ \qquad \E_{\pi_{u,c}}X^2=O(c).
+\end{equation}
+The second-moment estimate also follows by domination by a fixed
+multiple of the baseline density. All bounds are uniform on the
+fixed parameter interval.
+
+\subsection{The information constant and the Gaussian experiment}
+
+Let \(q_{u,c}\) be the law of a Poisson variable whose mean has
+law \(\pi_{u,c}\). Set
+\[
+ g_{c,j}=\int_0^\infty e^{-x}\frac{x^j}{j!}G_c(x)\dd x,
+ \qquad
+ \ell_c(j)=c^{-3/2}
+       \left(\frac{g_{c,j}}{q_{0,c}(j)}-\tau_c\right).
+\]
+Then
+\begin{equation}\label{eq:lc-linear-score}
+ q_{u,c}(j)=q_{0,c}(j)(1+u\ell_c(j)),\qquad
+ \E_{q_{0,c}}\ell_c=0.
+\end{equation}
+
+\begin{lemma}\label{lem:lc-information}
+As \(c\to\infty\),
+\begin{equation}\label{eq:lc-information}
+ \E_{q_{0,c}}\ell_c^2
+ =\frac{2J_b(a,g)}{g^2}c^{-1}e^{-c}(1+o(1)),
+ \qquad
+ \|\ell_c\|_\infty=O(\sqrt c\,e^{-c/2}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The generating function is
+\[
+ Q_c(z)=\sum_{j\ge0}g_{c,j}z^j
+       =\frac1{(b+1-z)^2}
+         \exp\left\{\frac c{z-1-a/c}\right\}.
+\]
+For \(r_c=\sqrt{1+\gamma}\), Parseval gives
+\[
+ S_c:=\sum_{j\ge0}g_{c,j}^2(1+\gamma)^j
+ =\frac1{2\pi}\int_0^{2\pi}|Q_c(r_ce^{i\theta})|^2\dd\theta.
+\]
+For each \(\theta\ne0\), put \(x=\cot(\theta/2)\).
+Direct expansion gives
+\[
+ c+2c\RePart\frac1{r_ce^{i\theta}-1-a/c}
+ \longrightarrow\frac{2a+g-(2a-g)x^2}{4}.
+\]
+The expression on the left is at most \((2a+g)/4\),
+uniformly in \(\theta\) and sufficiently large \(c\).
+Indeed, its maximum is at \(\theta=\pi\), and
+\(r_c\le1+g/(2c)\). The rational factor is uniformly bounded.
+Since
+\[
+ |b+1-e^{i\theta}|^2
+ =\frac{b^2x^2+(b+2)^2}{1+x^2},
+\]
+dominated convergence and \(x=\cot(\theta/2)\) give
+\(e^cS_c\to J_b(a,g)\).
+
+For \(j\ge1\),
+\(q_{0,c}(j)=\lambda\gamma/(1+\gamma)^{j+1}\).
+The zero cell is negligible because
+\(g_{c,0}=(b+1)^{-2}e^{-c/(1+a/c)}\), whence
+\(e^c g_{c,0}^2\to0\). The mass-correction term \(\tau_c\)
+is negligible as well. As \(\lambda\gamma=g^2/(2c^2)\),
+this proves the first assertion.
+
+For the second assertion, Cauchy's coefficient bound on
+\(|z|=1+\gamma\) gives
+\[
+ |g_{c,j}|\le C e^{-c/2}(1+\gamma)^{-j}.
+\]
+The circle is strictly inside the singularity at \(1+a/c\),
+because \(g<a\); it is inside \(b+1\) for all sufficiently
+large \(c\). Division by the geometric lower bound for
+\(q_{0,c}(j)\), including at zero, proves the claim.
+\end{proof}
+
+Fix a real offset \(d\), and set
+\[
+ c_n=\log n-\log\log n+d,
+ \qquad
+ k_n=\left\lceil2\bigl(n+\sqrt n(\log n)^2\bigr)\right\rceil.
+\]
+In the experiment of \(k_n\) independent observations from
+\(q_{u,c_n}\), Lemma~\ref{lem:lc-information} gives
+\[
+ k_n\E_0\ell_{c_n}^2\longrightarrow
+ I(d):=\frac{4J_b(a,g)}{g^2}e^{-d},
+ \qquad
+ \|\ell_{c_n}\|_\infty=O(\log n/\sqrt n)\longrightarrow0.
+\]
+Under the baseline law,
+\[
+ \Delta_n:=\sum_{i=1}^{k_n}\ell_{c_n}(X_i)
+ \Rightarrow N(0,I(d)),
+ \qquad
+ \sum_i\ell_{c_n}(X_i)^2\longrightarrow I(d)
+ \quad\hbox{in probability}.
+\]
+The uniform infinitesimal-score bound gives the central limit
+theorem. The second convergence follows because its variance is
+at most
+\(k_n\|\ell_{c_n}\|_\infty^2\E_0\ell_{c_n}^2=o(1)\).
+Taylor expansion in \eqref{eq:lc-linear-score}, uniformly
+over bounded \(u\), gives
+\begin{equation}\label{eq:lc-LAN}
+ \log\frac{\dd q_{u,c_n}^{\otimes k_n}}
+                {\dd q_{0,c_n}^{\otimes k_n}}
+ =u\Delta_n-\frac12u^2I(d)+o_{\Pp_0}(1).
+\end{equation}
+The remainder is bounded by a constant times
+\(\|\ell_{c_n}\|_\infty\sum_i\ell_{c_n}(X_i)^2\).
+The likelihood ratios also have bounded second moments:
+\[
+ \E_0L_{n,u}^2
+ =(1+u^2\E_0\ell_{c_n}^2)^{k_n}
+ \le e^{u^2I(d)+o(1)}.
+\]
+It follows that every fixed finite prior on \([-\eta,\eta]\)
+has convergent bounded-loss Bayes risk, with limiting experiment
+\(Y\sim N(u,1/I(d))\). Joint likelihood-ratio convergence and
+the displayed uniform-integrability bound prove this directly.
+No equivalence theorem for the unrestricted species model is
+asserted.
+
+\subsection{Exact normalization and bounded-loss transfer}
+
+Let \(\xi_1,\ldots,\xi_{k_n}\) be independent with law
+\(\pi_{u,c_n}\), and put \(S=\sum_i\xi_i\).
+Set \(p_i=\xi_i/S\) when \(S>0\); on \(S=0\), use a fixed
+point mass on the known list of \(k_n\) labels.
+This is a prior on exactly normalized probability distributions.
+The list may be disclosed to the statistician.
+
+Conditional on the intensities, draw independent
+\(N_i\sim\Poi(\xi_i)\), and put \(Z=\sum_iN_i\).
+Randomly order the labels represented by these counts.
+Retain the first \(n\) when \(Z\ge n\), and use a fixed tuple
+otherwise. This is a parameter-independent Markov kernel from
+the product Poisson-mixture experiment.
+Equation~\eqref{eq:lc-prior-moments} gives, uniformly in \(u\),
+\[
+ \E_uZ=n+\sqrt n(\log n)^2+O(1),\qquad
+ \Var_uZ=O(n\log n),\qquad
+ \Pp_u\{Z<n\}=O((\log n)^{-3})=o(1).
+\]
+Given the intensities and \(Z\ge n\), the retained labels have
+law \(p^{\otimes n}\). Coupling with an infinite iid sequence
+conditional on the intensities shows that the resulting data
+law is within \(o(1)\) total variation of the exact fixed-sample
+prior experiment.
+
+Let \(m=\lfloor tn\rfloor\), \(L=n+m\), and define
+\[
+ V=k_n-D_L,\qquad H_s=\sum_{i=1}^{k_n}e^{-s\xi_i},
+ \qquad
+ v_{0,n}=k_n\int e^{-sx}\pi_{0,c_n}(\dd x).
+\]
+Prediction of \(U_{n,m}\) is equivalent to prediction of \(V\),
+because \(V=k_n-D_n-U_{n,m}\).
+For every probability vector and integer \(L\ge1\),
+\(\sum_i|e^{-Lp_i}-(1-p_i)^L|\le2\).
+Also, if \(S>0\),
+\(\sum_i|e^{-Lp_i}-e^{-sSp_i}|\le|L-sS|\).
+For \(S=0\), the difference between the conditional vacancy
+mean and \(H_s\) is one. Thus
+\[
+ |\E[V\mid\xi]-H_s|\le2+|L-sS|.
+\]
+Missing-label indicators have nonpositive covariances, so
+\(\Var(V\mid\xi)\le k_n\); independence gives
+\(\Var H_s\le k_n\).
+Consequently,
+\begin{equation}\label{eq:lc-target-concentration}
+ \sup_{|u|\le\eta}\E_u[(V-\E_uH_s)^2]
+ =O(n(\log n)^4)=o(a_n^2).
+\end{equation}
+Moreover, \(\E_uH_s\) is affine in \(u\), and uniformly on
+the parameter interval,
+\begin{equation}\label{eq:lc-target-slope}
+ \frac{\E_uH_s-v_{0,n}}{a_n}\longrightarrow uD_s(d),
+ \qquad
+ D_s(d)=\frac{2e^{a/s^2}}{(b+s)^2}e^{-d/s}.
+\end{equation}
+Indeed, \(f_c(-s)=(b+s)^{-2}e^{-c/(s+a/c)}\) and
+\(-c/(s+a/c)=-c/s+a/s^2+o(1)\); the mass-correction term
+is negligible.
+
+The order of bounded-loss reduction is important.
+Given any vacancy predictor, center it at \(v_{0,n}\), divide
+by \(a_n\), and project the result onto a fixed compact interval
+containing all \(uD_s(d)\) and, eventually, all finite-sample
+deterministic targets in \eqref{eq:lc-target-slope}.
+Projection decreases squared error for these targets.
+Equation~\eqref{eq:lc-target-concentration} bounds the resulting
+root risk for the deterministic target by the original
+normalized prediction root risk plus \(o(1)\).
+The projected loss is bounded, so the \(o(1)\)
+total-variation discrepancy changes Bayes risk by \(o(1)\),
+without a growing factor such as \(k_n^2/a_n^2\).
+
+Apply this reduction to each fixed finite prior on
+\([-\eta,\eta]\), and use \eqref{eq:lc-LAN}.
+Supremizing over those priors yields
+\begin{equation}\label{eq:lc-offset-bound}
+ \liminf_n\frac{R_{n,\lfloor tn\rfloor}}{a_n^2}
+ \ge D_s(d)^2\,\mathfrak r(\eta,I(d)),
+\end{equation}
+where \(\mathfrak r(\eta,I)\) is minimax squared error for
+\(u\in[-\eta,\eta]\) observed in \(N(u,1/I)\).
+Finite priors suffice: after projecting decisions to the
+compact parameter interval, Gaussian Bayes risks are continuous
+under weak approximation of priors, and the compact minimax
+theorem applies.
+
+\subsection{Optimizing the offset and an elementary bound}
+
+Since \(\mathfrak r(\eta,I)=m(\eta\sqrt I)/I\), substitute
+\[
+ A=\eta\sqrt{4J_b(a,g)/g^2}\,e^{-d/2}
+\]
+in \eqref{eq:lc-offset-bound}, and optimize over fixed
+\(d\in\R\). This proves
+\[
+ \liminf_n\frac{R_{n,\lfloor tn\rfloor}}{a_n^2}
+ \ge
+ \frac{4e^{2a/s^2}}{(b+s)^4}
+ \left(\frac{4J_b(a,g)}{g^2}\right)^{-2/s}
+ \eta^{2-4/s}\mathcal B_s .
+\]
+Letting \(\eta\uparrow\eta_*(a,g,b)\) and simplifying
+gives \eqref{eq:lc-liminf}.
+The quantity \(\mathcal B_s\) is finite and positive.
+Indeed, \(m(A)\le\min(A^2,1)\), so its defining objective
+tends to zero as \(A\downarrow0\) and as \(A\to\infty\).
+
+The equally weighted prior on \(\{-A,A\}\) gives
+\[
+ m(A)\ge b(A):=A^2e^{-A^2/2}\E[\operatorname{sech}(AZ)],
+ \qquad Z\sim N(0,1).
+\]
+This is its exact Bayes risk, obtained from the posterior
+mean \(A\tanh(AY)\).
+Since \(\cosh x\le e^{x^2/2}\),
+\[
+ \mathcal B_s\ge\sup_{A>0}
+ \frac{A^{4/s}e^{-A^2/2}}{\sqrt{1+A^2}}.
+\]
+Differentiation in \(z=A^2\) gives the maximizer \(z_s\)
+in \eqref{eq:lc-elementary}.
+This completes the proof of Theorem~\ref{thm:lc-gaussian-lower}.
+
+
+For a simple numerical illustration, fix \(A=1\). Then, for every \(s>2\),
+\[
+ \mathcal B_s\ge e^{-1/2}\E[\operatorname{sech}(Z)]
+ =0.4495995092066728297\ldots,\qquad Z\sim N(0,1).
+\]
+Table~\ref{tab:lc-fixed-triples} evaluates the resulting exact-integral
+bounds at fixed rational triples. No numerical optimization is needed
+to specify these bounds.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{cccc}
+\toprule
+\(t\) & \((a,g,b)\) & \(K_{1+t}(a,g,b)\) &
+\(K_{1+t}(a,g,b)e^{-1/2}\E[\operatorname{sech}(Z)]\)\\
+\midrule
+\(3/2\) & \((12,10,2)\) & \(12.70940767\) & \(5.71414345\)\\
+\(2\) & \((45/4,11,3)\) & \(9.76939901\) & \(4.39231700\)\\
+\(3\) & \((53/4,13,3)\) & \(8.32447859\) & \(3.74268149\)\\
+\(5\) & \((73/4,18,4)\) & \(8.79253973\) & \(3.95312155\)\\
+\bottomrule
+\end{tabular}
+\caption{Approximate values of rigorous integral lower bounds on
+\(\liminf R_{n,\lfloor tn\rfloor}/a_n^2\).
+The decimal evaluations are numerical approximations, not interval
+certificates; the defining integral expressions are exact.}
+\label{tab:lc-fixed-triples}
+\end{table}
+
+\begin{remark}\label{rem:lc-scope}
+The amplitude \(\eta_*(a,g,b)\) is optimal only for the
+specified signed perturbation and exponential baseline.
+The theorem optimizes the scalar Gaussian decision problem
+and the smoothing offset; it does not optimize all positive
+baseline measures, all perturbations, or all local experiments.
+A matching unrestricted upper constant and existence of the
+normalized minimax-risk limit remain unresolved.
+\end{remark}
+
+
+\section{An explicit attainable asymptotic constant}\label{sec:uc-upper}
+
+The continuation construction gives an explicit upper bound for the
+leading minimax constant, even without assuming that this constant
+exists.  Put
+\[
+  s=1+t>2,\qquad \alpha=1-\frac2s,\qquad \beta=\frac2s,
+  \qquad A_n(s)=n^{2-\beta}(\log n)^{-3+\beta}.
+\]
+For a pole parameter \(\kappa>0\), use the rational weight
+\[
+ r_\kappa(z)=\frac{z+2}{(\kappa-z)^2},\qquad
+ K_{s,\kappa}=\frac{s^4(s+\kappa)^4}{\pi(s-2)^2}.
+\]
+Define the continuous nonnegative functions
+\begin{align}
+ b_{s,\kappa}(v)
+ &=K_{s,\kappa}
+ \frac{\sqrt v(4v+1)}{(\kappa^2v+1)^2(s^2v+1)},
+ \qquad v>0,\label{eq:uc-b}\\
+ q_{s,\kappa}(v)
+ &=\begin{cases}
+ 0,&0<v\le1/4,\\[2pt]
+ \displaystyle K_{s,\kappa}
+ \frac{v^2\sqrt{4v-1}}
+ {(\kappa^2v+\kappa+1)^2(s^2v-s+1)},&v>1/4.
+ \end{cases}\label{eq:uc-q}
+\end{align}
+Both functions vanish at zero and infinity.  For \(d\in\R\), set
+\begin{equation}\label{eq:uc-constant}
+ C_{\rm rat}(s,\kappa,d)
+ =\max_{v>0}\{e^{-\beta d}b_{s,\kappa}(v)
+                      +e^{\alpha d}q_{s,\kappa}(v)\}.
+\end{equation}
+The maximum exists and is finite and positive.
+
+\begin{theorem}\label{thm:uc-rational}
+For every \(s>2\),
+\begin{equation}\label{eq:uc-minimax}
+ \limsup_{n\to\infty}\frac{R_{n,\lfloor(s-1)n\rfloor}}{A_n(s)}
+ \le \inf_{\kappa>0,\ d\in\R}C_{\rm rat}(s,\kappa,d).
+\end{equation}
+More precisely, in the Poisson model the unmodified continuation
+estimator with weight \(r_\kappa\), continuation parameter
+\(c=\log n-\log\log n+d\), and the low-range smoothed
+Good--Toulmin estimator has worst-case risk divided by \(A_n(s)\)
+converging to \(C_{\rm rat}(s,\kappa,d)\).
+All asserted asymptotics before optimization are locally uniform in
+\((s,\kappa,d)\in(2,\infty)\times(0,\infty)\times\R\).
+\end{theorem}
+
+The second assertion describes one specified family of estimators. It
+does not identify its optimal constant with the unrestricted minimax
+constant. In particular, the distributions that maximize the risk of
+this linear estimator need not be least favorable for other estimators.
+
+\subsection{The stationary-phase kernels}
+
+The estimates below also give the proof of the theorem.  Fix
+\(a_0=2+(s-2)/4\).  For \(a\in[a_0,s]\), let
+\begin{align*}
+ K_{c,a}(\lambda)
+ &=\frac1{2\pi}\int_\R
+     \frac{r_\kappa(iy)}{a+iy}
+       e^{i(\lambda y+c/y)}\dd y,\\
+ D_J(c,a)
+ &=\frac1{2\pi}\int_0^{2\pi}
+     \frac{r_\kappa(e^{i\vartheta}-1)}{a+e^{i\vartheta}-1}
+       e^{i[J\vartheta+(c/2)\cot(\vartheta/2)]}\dd\vartheta,
+       \qquad J\ge1.
+\end{align*}
+Thus \(D_J=e^{-c/2}A_{J-1}\) in the notation of the continuation
+formula.  The same dyadic estimates used for the original rational
+weight give, uniformly in \(\lambda\ge0\), \(J\ge1\), and
+\(a\in[a_0,s]\),
+\begin{equation}\label{eq:uc-global-bounds}
+ |K_{c,a}(\lambda)|+|\partial_aK_{c,a}(\lambda)|\le Cc^{-1/2},
+ \qquad
+ |D_J(c,a)|+|\partial_aD_J(c,a)|\le CJ^{-1/2}.
+\end{equation}
+Indeed, moving the exterior pole from \(1\) to \(\kappa>0\)
+does not change either the linear zero at \(-2\) or the decay at
+infinity.
+
+Write \(r_s=r_\kappa(-s)\), and define
+\[
+ B_c(\lambda)=\frac{s^2}{r_s}\sqrt c\,K_{c,s}(\lambda),
+ \qquad
+ Q_c(\lambda)=\frac{s^4}{r_s^2}\,
+ \frac{\E_{N\sim\operatorname{Poi}(\lambda)}[N^2D_N(c,s)^2]}{\lambda},
+\]
+where the summand at \(N=0\) is zero and the quotient has its
+continuous value at \(\lambda=0\).
+
+\begin{lemma}\label{lem:uc-kernels}
+As \(c\to\infty\),
+\begin{align}
+ \sup_{\lambda\ge0}
+   \bigl(B_c(\lambda)^2-b_{s,\kappa}(\lambda/c)\bigr)_+
+   &\longrightarrow0,\label{eq:uc-bias-envelope}\\
+ \sup_{\lambda\ge0}
+   |Q_c(\lambda)-q_{s,\kappa}(\lambda/c)|
+   &\longrightarrow0.\label{eq:uc-variance-limit}
+\end{align}
+The functions on the right are assigned value zero at zero.
+\end{lemma}
+
+\begin{proof}
+First consider \(\lambda=cv\) with \(v\) in a compact subset of
+\((0,\infty)\). The imaginary-axis phase is
+\(v y+1/y\); its two stationary points are
+\(y=\pm v^{-1/2}\), with second derivative at the positive point
+equal to \(2v^{3/2}\).  The two contributions are conjugates.
+Stationary phase therefore gives, locally uniformly in \(v>0\),
+\begin{equation}\label{eq:uc-bias-sp}
+ \sqrt c\,K_{c,s}(cv)
+ =\frac{v^{-3/4}}{\sqrt\pi}
+ \Re\left\{\frac{r_\kappa(i/\sqrt v)}{s+i/\sqrt v}
+       e^{i(2c\sqrt v+\pi/4)}\right\}+o(1).
+\end{equation}
+The squared amplitude after multiplication by \(s^2/r_s\) is
+exactly \eqref{eq:uc-b}.  The remainders outside fixed neighborhoods
+of the two stationary points are \(O(c^{-1})\), by integration by
+parts; the amplitudes and their differentiated quotients are integrable
+at both ends.
+
+For completeness, this compact asymptotic controls the full intensity
+range. On \(|y|>R\), the dyadic second-derivative bound is
+\(Cc^{-1/2}R^{-1/2}\). On \(0<|y|\le R\), when
+\(v\le(2R^2)^{-1}\), the phase derivative has magnitude at least
+\(c/(2y^2)\), and integration by parts gives \(O_R(c^{-1})\).
+Consequently
+\[
+ \lim_{\varepsilon\downarrow0}\limsup_{c\to\infty}
+       \sup_{0\le\lambda\le\varepsilon c}|B_c(\lambda)|=0.
+\]
+At the other end, the dyadic contribution from \(|y|<r\) is
+\(Cc^{-1/2}r^{3/2}\); on \(|y|\ge r\), if
+\(v\ge2/r^2\), integration by parts gives \(O_r((cv)^{-1})\).
+Hence the analogous limit for \(\lambda/c\to\infty\) is zero.
+These observations and \eqref{eq:uc-bias-sp} prove
+\eqref{eq:uc-bias-envelope}.
+
+For the circular kernel, put \(u=J/c\).  If \(u>1/4\), set
+\[
+ x(u)=\sqrt{4u-1},\qquad
+ \vartheta(u)=2\arcsin\frac1{2\sqrt u},\qquad
+ z(u)=-\frac1{2u}+i\frac{\sqrt{4u-1}}{2u},
+\]
+and
+\[
+ \psi(u)=u\vartheta(u)+\frac12\cot\frac{\vartheta(u)}2,
+ \qquad g(u)=\frac{r_\kappa(z(u))}{s+z(u)}.
+\]
+The second derivative of the angular phase at the upper stationary
+point is \(u x(u)\), and again the lower contribution is its
+conjugate.  Uniformly on compact subsets of \((1/4,\infty)\),
+\begin{equation}\label{eq:uc-circle-sp}
+ D_J(c,s)
+ =\sqrt{\frac{2}{\pi c u x(u)}}
+       \Re\{g(u)e^{i(c\psi(u)+\pi/4)}\}
+       +o(c^{-1/2}).
+\end{equation}
+For \(u\) in a compact subset of \([0,1/4)\), there is no
+stationary point and \(D_J=O(c^{-1})\).
+
+Under \(N\sim\operatorname{Poi}(cv)\), with \(v\) in a compact
+subset of \((1/4,\infty)\), the square of the real oscillatory
+factor in \eqref{eq:uc-circle-sp} averages to
+\(|g(v)|^2/2+o(1)\).  Here is a direct discrete justification.
+The derivative identity \(\psi'(u)=\vartheta(u)\) follows by
+differentiating at the stationary point. Thus the successive phase
+increments of the doubled oscillation are
+\(2\vartheta(J/c)+O(c^{-1})\), which stay away from
+\(0\) modulo \(2\pi\) on such a compact interval and have
+uniformly bounded total variation. Summation by parts bounds all
+partial sums of the exponential by a constant. The Poisson probability
+mass function has maximum and total variation \(O(c^{-1/2})\);
+multiplying it by a smooth function of \(J/c\) retains this bound.
+A second summation by parts makes its oscillatory average
+\(O(c^{-1/2})\).  The complement of a fixed compact interval about
+\(v\) has exponentially small probability and is controlled by
+\eqref{eq:uc-global-bounds}.
+It follows that
+\[
+ Q_c(cv)\longrightarrow
+ \frac{s^4}{\pi r_s^2}\frac{|g(v)|^2}{\sqrt{4v-1}}
+ =q_{s,\kappa}(v),\qquad v>1/4.
+\]
+This computation includes the factor \(1/2\) from averaging the
+squared oscillation.
+
+We record the bounds that make this convergence uniform up to the
+turning point and both tails.  In the cotangent coordinate
+\(x=\cot(\vartheta/2)\), the phase and amplitude satisfy
+\[
+ \phi'(x)=\frac c2-\frac{2J}{1+x^2},\qquad
+ \phi''(x)=\frac{4Jx}{(1+x^2)^2},\qquad
+ A(x)=O(x)\ (x\downarrow0),\quad A(x)=O(x^{-2})\ (x\to\infty),
+\]
+with the corresponding differentiated bounds. If \(J/c\le1/8\),
+integration by parts gives \(|D_J|\le C/c\). If \(J/c\ge4\),
+divide the integral at constant multiples of
+\(x_0=\sqrt{4J/c-1}\). On the central interval the
+second-derivative bound gives \(Cc^{1/4}J^{-3/4}\).
+On \(x<x_0/2\), first-derivative bounds on dyadic intervals give
+\(C(1+\log(J/c))/J\); on \(x>2x_0\) they give \(C/J\).
+The latter two bounds are at most \(Cc^{1/4}J^{-3/4}\) for
+\(c\ge1\). Thus
+\begin{equation}\label{eq:uc-large-degree}
+ |D_J|\le Cc^{1/4}J^{-3/4}\qquad(J/c\ge4).
+\end{equation}
+Near \(J/c=1/4\), write \(\delta=J/c-1/4\) and take
+\(R=\max(4\sqrt{|\delta|},c^{-1/3})\).
+When \(|\delta|\) is sufficiently small, dyadic
+second-derivative estimates on \(0<x<R\) give
+\(Cc^{-1/2}R^{1/2}\), while integration by parts on \(x>R\)
+gives \(C/(cR)\). Since \(R\ge c^{-1/3}\),
+\begin{equation}\label{eq:uc-turning}
+ J|D_J|^2\le C\{\sqrt{|J/c-1/4|}+c^{-1/3}\}.
+\end{equation}
+In applying this bound one may assume \(R\) is smaller than a fixed
+constant; the remaining compact range follows from
+\eqref{eq:uc-global-bounds} after increasing \(C\).
+
+The identity
+\(\E[Nf(N)]/\lambda=\E[f(N+1)]\) for a Poisson variable,
+together with Chernoff concentration, now finishes the uniformity
+argument.  The small-degree bound makes \(Q_c(\lambda)\) uniformly
+small when \(\lambda/c\to0\). Equation
+\eqref{eq:uc-large-degree} gives
+\(Q_c(\lambda)\le C\sqrt{c/\lambda}+o(1)\) when
+\(\lambda/c\to\infty\). In a window
+\(|\lambda/c-1/4|\le\varepsilon\),
+\eqref{eq:uc-turning} gives
+\[
+ Q_c(\lambda)\le
+ C\{\sqrt\varepsilon+c^{-1/4}+c^{-1/3}\}+o(1).
+\]
+Away from these three regions, the compact asymptotics already proved
+apply. This proves \eqref{eq:uc-variance-limit}.
+\end{proof}
+
+\subsection{Risk calculation and attainment within the family}
+
+\begin{proof}[Proof of Theorem~\ref{thm:uc-rational}]
+Let \(\nu=\sum_i p_i\delta_{np_i}\). Endpoint integration,
+using \eqref{eq:uc-global-bounds} also for the derivatives in \(a\),
+gives the following two uniform statements.  The high-range bias is
+\begin{equation}\label{eq:uc-bias-risk}
+ \E\widehat\theta_{\rm hi}-\theta_{\rm hi}
+ =-n c^{-3/2}e^{-c/s}\int B_c(\lambda)\nu(\dd\lambda)
+       +O(nc^{-5/2}e^{-c/s}).
+\end{equation}
+Its fingerprint coefficient equals
+\[
+ H_J=-\frac{s^2}{r_s}c^{-1}e^{c(1/2-1/s)}J D_J(c,s)+\Delta_J,
+ \qquad
+ |\Delta_J|\le C\sqrt J\,c^{-2}e^{c(1/2-1/s)}.
+\]
+Consequently the centered estimator arising from the \(\Delta_J\)
+has variance at most \(Cnc^{-4}e^{\alpha c}\), which is
+\(o(A_n(s))\).  This last assertion concerns centered estimators;
+the bias is controlled separately by \eqref{eq:uc-bias-risk}.
+For the leading coefficients, independence of species counts yields
+\begin{equation}\label{eq:uc-var-risk}
+ \operatorname{Var}(\widehat\theta_{\rm hi})
+ \le nc^{-2}e^{\alpha c}
+       \left\{\int Q_c(\lambda)\nu(\dd\lambda)+o(1)\right\}.
+\end{equation}
+All remainder bounds are uniform over probability distributions,
+including distributions of countably infinite support: the coefficient
+bounds dominate the absolute estimator by a constant times the finite
+Poisson total count, and the variance bounds sum to a finite value.
+
+For \(c=\log n-\log\log n+d\),
+\[
+ \frac{n^2c^{-3}e^{-\beta c}}{A_n(s)}\longrightarrow e^{-\beta d},
+ \qquad
+ \frac{nc^{-2}e^{\alpha c}}{A_n(s)}\longrightarrow e^{\alpha d}.
+\]
+Apply Lemma~\ref{lem:uc-kernels} and Jensen's inequality
+\((\int B_c\dd\nu)^2\le\int B_c^2\dd\nu\).
+The high-range mean squared error, divided by \(A_n(s)\), is at
+most
+\[
+ \int\{e^{-\beta d}b_{s,\kappa}(\lambda/c)
+              +e^{\alpha d}q_{s,\kappa}(\lambda/c)\}\nu(\dd\lambda)
+       +o(1)
+ \le C_{\rm rat}(s,\kappa,d)+o(1).
+\]
+The low-range smoothed Good--Toulmin estimator has uniformly
+\(o(A_n(s))\) risk. Also \(\operatorname{Var}(U)\le(s-1)n
+=o(A_n(s))\). Minkowski's inequality therefore adds the low-range
+estimator and replaces the mean target by the random prediction target
+without changing the upper constant. The equivalence of fixed and
+Poisson minimax risks transfers the same limsup bound to fixed sample
+sizes.
+
+We finally verify that the constant is the exact worst-case constant
+of this unmodified Poisson estimator. Fix any \(v>0\). Take a
+uniform distribution on \(k_n\) species with
+\(\lambda_n=n/k_n=cv+O(1)\), choosing the bounded adjustment so
+that the real part in \eqref{eq:uc-bias-sp} has asymptotically its
+full amplitude. This is possible because its phase has derivative
+\(v^{-1/2}+o(1)\) with respect to \(\lambda\), whereas adjacent
+values of \(n/k\) near \(cv\) differ by \(O(c^2/n)=o(1)\).
+The squared normalized bias tends to
+\(e^{-\beta d}b_{s,\kappa}(v)\).
+The variance upper bound is asymptotically an equality for these
+distributions. Indeed, the subtracted squared cell means sum to
+\(o(A_n(s))\): the continuation identity bounds a cell mean by
+\(1+C\lambda_n c^{-3/2}e^{-c/s}\), and
+\[
+ \frac{n}{\lambda_n}
+      \{1+C\lambda_n^2c^{-3}e^{-\beta c}\}
+      =o(A_n(s)).
+\]
+Thus the normalized variance tends to
+\(e^{\alpha d}q_{s,\kappa}(v)\).
+Maximizing over \(v\) proves the asserted equality for this
+estimator family. Locally uniform bounds throughout the proof also
+give the claimed parameter uniformity.
+\end{proof}
+
+\section{Optimizing the continuation weight}\label{sec:oc-outer}
+
+Allowing a general regular holomorphic weight improves the explicit
+upper constant.  This optimization can be solved by harmonic measure
+on a strip.  The resulting constant still pertains to continuation
+estimators, and is not identified here with the unrestricted minimax
+constant.
+
+Let \(s>2\), \(\vartheta_s=2\pi/s\), and define
+\begin{align*}
+ \mathfrak b_s(v)&=\frac{s^4}{\pi\sqrt v(1+s^2v)},\qquad v>0,\\
+ \mathfrak q_s(v)&=
+ \frac{s^4v}{2\pi\sqrt{v-1/4}(s^2v-s+1)},\qquad v>1/4,\\
+ \omega_0(v)&=
+ \frac{\sin\vartheta_s}
+ {\sqrt v\{\cosh(2\pi\sqrt v)-\cos\vartheta_s\}},\qquad v>0,\\
+ \omega_1(v)&=
+ \frac{\sin\vartheta_s}
+ {\sqrt{v-1/4}\{\cosh(2\pi\sqrt{v-1/4})+\cos\vartheta_s\}},
+ \qquad v>1/4.
+\end{align*}
+Set \(\omega_1(v)=0\) for \(0<v\le1/4\), and write
+\(\omega=\omega_0+\omega_1\).  The constant of interest is
+\begin{equation}\label{eq:oc-constant}
+ \mathcal C_{\rm out}(s)=
+ \exp\left\{
+ \int_0^\infty \omega_0(v)
+       \log\frac{\mathfrak b_s(v)\omega(v)}{\omega_0(v)}\dd v
+ +\int_{1/4}^\infty \omega_1(v)
+       \log\frac{\mathfrak q_s(v)\omega(v)}{\omega_1(v)}\dd v
+ \right\}.
+\end{equation}
+The integrals are finite. At their finite exceptional points the
+singularities are at most an integrable power times a logarithm; at
+infinity the densities decay exponentially in \(\sqrt v\).
+
+\begin{theorem}\label{thm:oc-upper}
+For every \(s>2\),
+\begin{equation}\label{eq:oc-minimax-upper}
+ \limsup_{n\to\infty}
+   \frac{R_{n,\lfloor(s-1)n\rfloor}}{A_n(s)}
+ \le\mathcal C_{\rm out}(s).
+\end{equation}
+Moreover, \(\mathcal C_{\rm out}(s)\) is the infimum of the exact
+worst-case asymptotic constants of the regular continuation estimators
+constructed below. It is also a lower bound for the corresponding
+boundary variational problem over every bounded conjugation-symmetric holomorphic weight
+normalized at the target point.
+\end{theorem}
+
+\subsection{The boundary variational problem}
+
+The conformal map \(w=-1/z\) sends the continuation domain to
+\[
+ S=\{w:0<\Re w<1/2\},\qquad w_* =1/s.
+\]
+For a conjugation-symmetric weight \(r\), normalized through
+\[
+ h(w)=\frac{r(-1/w)}{r(-s)},\qquad h(w_*)=1,
+\]
+the stationary-phase calculation of
+Lemma~\ref{lem:uc-kernels} gives the squared bias amplitude and
+variance kernel
+\begin{align*}
+ b_r(v)
+ &=\frac{s^4}{\pi|r(-s)|^2}v^{-3/2}
+       \left|\frac{r(i/\sqrt v)}{s+i/\sqrt v}\right|^2
+   =\mathfrak b_s(v)|h(i\sqrt v)|^2,\\
+ q_r(v)
+ &=\frac{s^4}{\pi|r(-s)|^2\sqrt{4v-1}}
+       \left|\frac{r(z_v)}{s+z_v}\right|^2
+   =\mathfrak q_s(v)|h(1/2+i\sqrt{v-1/4})|^2,
+       \qquad v>1/4,
+\end{align*}
+where \(z_v=-1/(2v)+i\sqrt{4v-1}/(2v)\), and
+\(q_r=0\) for \(v\le1/4\).  With
+\(c=\log n-\log\log n\), the asymptotic risk constant is therefore
+\begin{equation}\label{eq:oc-functional}
+ \mathcal M(h)=\operatorname*{ess\,sup}_{v>0}
+ \left\{\mathfrak b_s(v)|h(i\sqrt v)|^2
+ +\ind_{\{v>1/4\}}\mathfrak q_s(v)
+       |h(1/2+i\sqrt{v-1/4})|^2\right\}.
+\end{equation}
+For boundary values defined only almost everywhere, the essential
+supremum avoids dependence on representatives. It equals the ordinary
+supremum for the regular weights constructed below. The conditions
+ensuring the exact worst-case constant are verified for those weights.
+
+The strip harmonic-measure densities at \(w_*\), with respect to
+height \(y\) on the two boundary lines, are
+\[
+ P_0(y)=\frac{\sin\vartheta_s}
+               {\cosh(2\pi y)-\cos\vartheta_s},\qquad
+ P_1(y)=\frac{\sin\vartheta_s}
+               {\cosh(2\pi y)+\cos\vartheta_s}.
+\]
+They have masses \(1-2/s\) and \(2/s\), respectively.
+Using conjugation symmetry and the changes of variables
+\(v=y^2\) and \(v=y^2+1/4\) yields exactly
+\(\omega_0(v)\dd v\) and \(\omega_1(v)\dd v\). In particular,
+\begin{equation}\label{eq:oc-masses}
+ \int_0^\infty\omega_0(v)\dd v=1-\frac2s,
+ \qquad
+ \int_{1/4}^\infty\omega_1(v)\dd v=\frac2s.
+\end{equation}
+
+For a bounded conjugation-symmetric holomorphic \(h\) on \(S\) with \(h(w_*)=1\),
+subharmonicity of \(\log|h|^2\) gives
+\begin{equation}\label{eq:oc-jensen}
+ 0\le
+ \int_0^\infty\omega_0(v)\log H_0(v)\dd v
+ +\int_{1/4}^\infty\omega_1(v)\log H_1(v)\dd v,
+\end{equation}
+where
+\(H_0(v)=|h(i\sqrt v)|^2\) and
+\(H_1(v)=|h(1/2+i\sqrt{v-1/4})|^2\).
+Boundary values are interpreted almost everywhere.  For the smooth
+weights below all needed boundary limits exist. The usual harmonic
+majorant inequality follows, for example, by applying the subharmonic
+maximum principle on truncated strips and then taking limits.
+
+Fix a finite value \(M\) of \(\mathcal M(h)\). For each
+\(v>1/4\), maximization of
+\(\omega_0\log H_0+\omega_1\log H_1\) subject to
+\(\mathfrak b_sH_0+\mathfrak q_sH_1\le M\) gives
+\[
+ H_0=\frac{M\omega_0}{\mathfrak b_s\omega},\qquad
+ H_1=\frac{M\omega_1}{\mathfrak q_s\omega}.
+\]
+For \(v\le1/4\) the corresponding maximizer is
+\(H_0=M/\mathfrak b_s\).  Integrating this pointwise logarithmic
+bound and using \eqref{eq:oc-masses} gives
+\[
+ \int\omega_0\log H_0+\int\omega_1\log H_1
+ \le \log M-\log\mathcal C_{\rm out}(s).
+\]
+Together with \eqref{eq:oc-jensen}, this proves
+\begin{equation}\label{eq:oc-lower-functional}
+ \mathcal M(h)\ge\mathcal C_{\rm out}(s).
+\end{equation}
+This is a lower bound for the weight optimization problem, not a
+statistical minimax lower bound.
+
+\subsection{Regular weights approaching the variational value}
+
+Let \(M_* =\mathcal C_{\rm out}(s)\), and define the ideal squared
+boundary moduli
+\[
+ m_0(v)=\frac{M_*\omega_0(v)}{\mathfrak b_s(v)\omega(v)},
+ \qquad
+ m_1(v)=\frac{M_*\omega_1(v)}{\mathfrak q_s(v)\omega(v)}
+       \quad(v>1/4).
+\]
+Their weighted logarithmic mean is zero, and their pointwise risk
+allocation sums to \(M_*\).
+
+Some regularization is needed before they define admissible contour
+weights. In particular, \(m_0\) tends to zero as \(v\downarrow1/4\)
+from above, whereas its limit from below is positive.  Use the base
+weight
+\begin{equation}\label{eq:oc-base}
+ r_b(z)=\frac{(z+2)(z^2+4)}{(1-z)^4},\qquad
+ h_b(w)=\frac{r_b(-1/w)}{r_b(-s)}.
+\end{equation}
+It has no zeros in the open continuation domain. Its boundary zeros,
+in strip coordinates, are \(0,1/2,i/2,-i/2\), all simple.
+It is bounded in the strip and satisfies \(h_b(w_*)=1\).
+The logarithm has the exact harmonic-measure identity
+\begin{equation}\label{eq:oc-base-identity}
+ \int\omega_0\log|h_b(i\sqrt v)|^2
+ +\int\omega_1\log|h_b(1/2+i\sqrt{v-1/4})|^2=0.
+\end{equation}
+This follows either by applying the harmonic representation to the
+zero-free rational function on truncated strips, or directly by
+factoring \(h_b\); all its zeros lie on the boundary and its poles
+lie strictly to the left of the strip.
+
+The ratio of each ideal modulus to the corresponding base modulus
+squared tends to infinity at every exceptional point and at infinity.
+To check this, at \(v=0\) the two orders are \(\sqrt v\) and
+\(v\). On the right boundary near \(v=1/4\), they are
+\(\sqrt{v-1/4}\) and \(v-1/4\). On the left boundary near
+\(v=1/4\), the ideal modulus is positive from below and has order
+\(\sqrt{v-1/4}\) from above, whereas the base modulus has order
+\((v-1/4)^2\) on both sides. At infinity the ideal left and right
+moduli have orders \(v^{3/2}\) and \(v^{1/2}\), while the base
+moduli tend to nonzero constants.  Thus there exists
+\(\varepsilon_0>0\) such that, on both boundary lines,
+\[
+ \varepsilon_0|h_b|^2\le m_i.
+\]
+Set \(R_i=m_i/(\varepsilon_0|h_b|^2)\ge1\). The nonnegative
+functions \(\log R_i\) are integrable against harmonic measure,
+by \eqref{eq:oc-base-identity} and the identity for \(m_i\).
+
+Choose even smooth cutoffs \(0\le\chi_{i,k}\le1\) on the boundary
+height coordinates, compactly supported away from the exceptional
+heights, that converge pointwise to one away from those heights.
+Prescribe the boundary logarithmic moduli of a zero-free outer factor
+\(g_k\) by
+\[
+ \log|g_k|=\frac12\chi_{i,k}\log R_i
+ \quad\hbox{on boundary line }i.
+\]
+Concretely, extend these smooth compactly supported boundary functions
+harmonically to \(S\), take a harmonic conjugate vanishing at
+\(w_*\), and exponentiate. The resulting \(g_k\) and its inverse
+are bounded and holomorphic on \(S\). Symmetry makes
+\(g_k(\overline w)=\overline{g_k(w)}\) and \(g_k(w_*)>0\).
+
+The unnormalized function \(\sqrt{\varepsilon_0}h_bg_k\) has
+squared boundary moduli
+\[
+ \widetilde m_{i,k}
+ =\varepsilon_0|h_b|^2\exp(\chi_{i,k}\log R_i)
+ \le m_i.
+\]
+Its squared value at \(w_*\) is \(e^{-\delta_k}\), where
+\[
+ \delta_k=
+ \int\omega_0(1-\chi_{0,k})\log R_0
+ +\int\omega_1(1-\chi_{1,k})\log R_1
+ \longrightarrow0
+\]
+by dominated convergence.  Consequently
+\[
+ h_k=e^{\delta_k/2}\sqrt{\varepsilon_0}h_bg_k
+ \quad\hbox{satisfies}\quad
+ h_k(w_*)=1,\qquad
+ \mathcal M(h_k)\le e^{\delta_k}M_*.
+\]
+
+The corresponding weight may be taken as
+\(r_k(z)=r_b(z)g_k(-1/z)\); its scalar normalization is irrelevant
+to the estimator. We verify its admissibility explicitly.  The
+harmonic extension of smooth compactly supported boundary data and its
+derivatives decay exponentially as the boundary height tends to either
+infinity. The harmonic conjugate therefore tends to finite constants
+there, so \(g_k\) has finite nonzero limiting values and its
+derivatives decay. Near the exceptional finite boundary points the
+prescribed logarithmic modulus is zero; Schwarz reflection of the
+analytic logarithm gives a holomorphic extension across the boundary
+there.  It follows that \(r_k\) is bounded near the tangent point
+\(z=0\), has a linear zero at \(z=-2\), and is \(O(1/z)\)
+at infinity, with the differentiated bounds needed for the contour
+integrals. The additional zeros at \(\pm2i\) cause no difficulty.
+Along the real interval \(z\in[-s,-a_0]\), the factor
+\(g_k(-1/z)\) is positive, so the weight is bounded away from zero.
+
+In particular, the imaginary-axis amplitude has variation
+\(O(1)\) on small dyadic intervals and \(O(R^{-2})\) on large
+ones. In the cotangent coordinate the circular amplitude has variation
+\(O(R)\) near zero and \(O(R^{-2})\) at infinity.
+The continuation identity, endpoint estimates, uniform stationary
+phase bounds, and risk calculation of Section~\ref{sec:uc-upper}
+therefore apply without alteration. Each fixed \(k\) gives an
+estimator with asymptotic constant \(\mathcal M(h_k)\).  First
+taking \(n\to\infty\) and then \(k\to\infty\) proves
+\eqref{eq:oc-minimax-upper}. Equation
+\eqref{eq:oc-lower-functional} proves the stated infimum property.
+
+Finally, allowing a fixed additive tuning parameter \(d\) replaces
+\(\mathfrak b_s\) and \(\mathfrak q_s\) by
+\(e^{-2d/s}\mathfrak b_s\) and
+\(e^{(1-2/s)d}\mathfrak q_s\).  In the logarithm of
+\eqref{eq:oc-constant} these factors contribute
+\[
+ -\frac{2d}{s}\left(1-\frac2s\right)
+ +\left(1-\frac2s\right)d\frac2s=0.
+\]
+The same regularization argument applies. Thus the optimized
+continuation-weight constant is independent of this additive tuning.
+
+\subsection{Values of the optimized expression}
+
+Numerical integration of the explicit formula gives
+\[
+\begin{array}{c|r}
+t&\mathcal C_{\rm out}(1+t)\\\hline
+1.5&162.8513\\
+2&109.4885\\
+3&186.8194\\
+5&853.4683
+\end{array}
+\]
+These numbers approximate the proved upper-bound formula. Neither the
+optimization over continuation weights nor its numerical evaluation
+proves equality with the statistical minimax constant.
+
+
+\section{Adaptation to the observable intensity profile}
+\label{sec:ad-profile}
+
+Nonlinear selection of a continuation weight improves the optimized
+fixed-weight bound strictly. The next section evaluates the resulting
+profile oracle constant explicitly. Neither result identifies the
+unrestricted minimax constant.
+
+Let \(X=[0,\infty]\) be the compact interval obtained by adjoining
+infinity, and let \(\mathcal P(X)\) carry its weak topology. For each
+regular continuation weight \(r\) and each fixed additive parameter
+\(d\), define
+\[
+ \phi_{r,d}(v)=e^{-d/s}\sqrt{b_r(v)},\qquad
+ Q_{r,d}(v)=e^{(1-2/s)d}q_r(v),
+\]
+and
+\begin{equation}\label{eq:ad-oracle}
+ L_{r,d}(\mu)
+ =\left(\int_X\phi_{r,d}(v)\mu(\dd v)\right)^2
+       +\int_XQ_{r,d}(v)\mu(\dd v).
+\end{equation}
+The kernels \(b_r,q_r\) are those of
+Section~\ref{sec:oc-outer}, with value zero at zero and infinity.
+The functions \(\phi_{r,d},Q_{r,d}\) are continuous on \(X\), and
+\begin{equation}\label{eq:ad-growth}
+ \sup_{v\ge0}v\phi_{r,d}(v)^2<\infty,
+ \qquad \sup_{v\ge0}vQ_{r,d}(v)^2<\infty.
+\end{equation}
+Indeed, \(b_r=O(v^{1/2})\) at zero and \(O(v^{-3/2})\) at
+infinity, whereas \(q_r\) vanishes below the turning point and is
+\(O(v^{-1/2})\) at infinity.
+
+Let \(\mathcal W_s\) include the regular weights of
+Section~\ref{sec:oc-outer}, the same construction after adding any
+finite number of conjugate pairs of boundary zeros to the rational
+base, all products with bounded zero-free symmetric strip outer factors
+whose boundary logarithmic moduli are arbitrary real smooth compactly
+supported functions away from exceptional points, and every finite additive parameter \(d\). Boundary zero
+factors are divided by powers of \(1-z\) to preserve decay as
+\(1/z\). They have no interior zeros and do not vanish on the real
+target interval. All preceding contour and kernel estimates therefore
+apply to this class. Define
+\begin{equation}\label{eq:ad-constant}
+ \mathcal C_{\rm ad}(s)
+ =\sup_{\mu\in\mathcal P(X)}\inf_{(r,d)\in\mathcal W_s}
+       L_{r,d}(\mu).
+\end{equation}
+
+\begin{theorem}\label{thm:ad-improvement}
+For every fixed \(s>2\),
+\begin{equation}\label{eq:ad-main}
+ \limsup_{n\to\infty}
+ \frac{R_{n,\lfloor(s-1)n\rfloor}}{A_n(s)}
+ \le\mathcal C_{\rm ad}(s)<\mathcal C_{\rm out}(s).
+\end{equation}
+The strict gap follows from compactness. Section~\ref{sec:ac-oracle-constant}
+gives an explicit evaluation of this profile oracle bound.
+\end{theorem}
+
+\subsection{A finite-family oracle inequality}
+
+Fix finitely many pairs \((r_j,d_j)\), \(1\le j\le J\), and put
+\(c_0=\log n-\log\log n\) and
+\[
+ \mu_n=\sum_i p_i\delta_{np_i/c_0}\in\mathcal P(X).
+\]
+Before applying Jensen's inequality, the kernel proof gives
+\begin{equation}\label{eq:ad-fixed-oracle}
+ \E_p(\widehat U_j-U)^2/A_n(s)
+ \le L_{r_j,d_j}(\mu_n)+o(1)
+\end{equation}
+uniformly over \(p\) and this finite collection. The same bound
+holds for any specified subset of species, with its corresponding
+subprobability measure. The kernel arguments
+\(\lambda/(c_0+d_j)\) can be replaced by \(\lambda/c_0\),
+uniformly in \(\lambda\): continuous functions on \(X\) vanishing
+at both endpoints are uniformly insensitive to a scale ratio tending
+to one.
+
+Choose \(1/s<\gamma<1\), set \(\varepsilon_n=n^{-\gamma}\),
+and assign each label independently to a training group with probability
+\(\varepsilon_n\). Let \(B_i\) be the assignment indicators,
+independent of all counts. They need only be generated for labels seen
+in the initial sample; their extension to other labels is for analysis.
+For each of the finitely many nonnegative functions
+\(f=\phi_{r_j,d_j},Q_{r_j,d_j}\), form
+\begin{equation}\label{eq:ad-profile-estimator}
+ \widehat\mu_n(f)=\frac1{\varepsilon_n n}
+           \sum_i B_iN_i f(N_i/c_0).
+\end{equation}
+The Poisson size-bias identity gives
+\[
+ \E\widehat\mu_n(f)
+ =\sum_i p_i\,
+    \E_{N\sim\operatorname{Poi}(np_i)}f((N+1)/c_0).
+\]
+For a continuous function on \(X\) vanishing at infinity,
+\[
+ \sup_{\lambda\ge0}
+ \left|\E_{N\sim\operatorname{Poi}(\lambda)}f((N+1)/c_0)
+           -f(\lambda/c_0)\right|\longrightarrow0.
+\]
+On a fixed compact range of \(\lambda/c_0\), this follows from
+uniform continuity and Poisson concentration. Outside a sufficiently
+large compact range, both function values are small except on an
+exponentially small lower-tail event.
+Independence and \eqref{eq:ad-growth} give
+\begin{align*}
+ \operatorname{Var}(\widehat\mu_n(f))
+ &\le\frac1{\varepsilon_n n^2}
+             \sum_i\E[N_i^2 f(N_i/c_0)^2]\\
+ &\le\frac{C_fc_0}{\varepsilon_n n^2}\sum_i\E N_i
+ =\frac{C_fc_0}{\varepsilon_n n}\longrightarrow0.
+\end{align*}
+The estimated integrals are therefore uniformly consistent in mean
+square. Clip them to \([0,\|f\|_\infty]\), substitute them in
+\eqref{eq:ad-oracle}, and choose \(\widehat j\) minimizing the
+resulting \(\widehat L_j\). Finiteness of the collection implies
+\begin{equation}\label{eq:ad-selection}
+ \E_pL_{r_{\widehat j},d_{\widehat j}}(\mu_n)
+ \le\min_jL_{r_j,d_j}(\mu_n)+o(1)
+\end{equation}
+uniformly over \(p\).
+
+Apply the selected predictor only to species outside the training
+group. Conditional on the label partition and the training observations,
+their counts remain independent with their original intensities, and
+the selected weight is fixed. Bound \eqref{eq:ad-fixed-oracle}
+therefore applies conditionally. The restricted intensity measure is
+no larger than \(\mu_n\), and \(L_{r,d}\) is monotone in
+nonnegative measures. Equation \eqref{eq:ad-selection} bounds the
+risk for this part of the target by
+\[
+ A_n(s)\{\min_jL_{r_j,d_j}(\mu_n)+o(1)\}
+\]
+uniformly over \(p\).
+
+Predict zero for the training group's future discoveries \(U_B\).
+Conditional on all initial and future samples, the independent label
+assignment gives
+\[
+ \E_B U_B^2
+ =\varepsilon_n^2U^2+\varepsilon_n(1-\varepsilon_n)U.
+\]
+Because \(U\) is at most the Poisson future sample size,
+\[
+ \E U_B^2\le
+ \varepsilon_n^2\{(s-1)^2n^2+(s-1)n\}
+       +\varepsilon_n(s-1)n=o(A_n(s)).
+\]
+Here \(\gamma>1/s\) is sufficient. Minkowski's inequality yields
+the finite-family oracle bound
+\begin{equation}\label{eq:ad-finite}
+ \limsup_{n\to\infty}\frac{R_{\rm Poi}(n,(s-1)n)}{A_n(s)}
+ \le\sup_{\mu\in\mathcal P(X)}\min_jL_{r_j,d_j}(\mu).
+\end{equation}
+Averaging the randomized prediction over label assignments conditional
+on the observed sample gives a deterministic estimator with no larger
+squared risk.
+
+Each \(L_{r,d}\) is continuous on compact \(\mathcal P(X)\).
+For every \(\eta>0\), the open sets
+\[
+ \{\mu:L_{r,d}(\mu)<\mathcal C_{\rm ad}(s)+\eta\},
+       \quad(r,d)\in\mathcal W_s,
+\]
+cover that space. A finite subcover, \eqref{eq:ad-finite}, and then
+\(\eta\downarrow0\) prove the first inequality of
+\eqref{eq:ad-main}; sampling equivalence transfers it to fixed sizes.
+
+\subsection{Strict improvement}
+
+Put \(M_* =\mathcal C_{\rm out}(s)\), \(E=\{0,1/4,\infty\}\),
+and, on \(X\setminus E\), define
+\[
+ a(v)=\omega_0(v)/(\omega_0(v)+\omega_1(v)).
+\]
+Thus \(a=1\) below \(1/4\) and \(0<a<1\) above it.
+The regularized outer weights satisfy
+\[
+ b_{r_k}(v)\longrightarrow M_*a(v),\qquad
+ q_{r_k}(v)\longrightarrow M_*(1-a(v))\quad(v\notin E),
+\]
+and both kernels vanish on \(E\). Also
+\(b_{r_k}+q_{r_k}\le e^{\delta_k}M_*\), with \(\delta_k\to0\).
+Dominated convergence gives, writing \(m=\mu(X\setminus E)\),
+\begin{equation}\label{eq:ad-outer-limit}
+ \lim_kL_{r_k,0}(\mu)
+ =M_*\left\{
+   \left(\int_{X\setminus E}\sqrt a\dd\mu\right)^2
+    +\int_{X\setminus E}(1-a)\dd\mu\right\}
+ \le M_*m.
+\end{equation}
+For \(m<1\), this is strictly smaller than \(M_*\). For \(m=1\),
+the braces equal \(1-\operatorname{Var}_\mu(\sqrt a)\), again
+strictly smaller unless \(a\) is constant \(\mu\)-almost surely.
+
+If the constant is one, \(\mu\) is supported below the turning
+point. Every variance kernel is zero there. Keeping any regular weight
+and letting the fixed additive parameter \(d\to\infty\) gives
+\(L_{r,d}(\mu)\to0\).
+
+For any other possible constant value, the measure is supported above
+\(1/4\). The function \(a\) is real analytic and nonconstant on
+\((1/4,\infty)\), with limiting values zero and \(1/2\) at its
+two ends. Every level set is discrete in that interval and countable.
+Thus \(\mu\) has an atom, say \(\mu(\{v_0\})=\eta>0\).
+Add boundary zeros to the rational base at
+\[
+ i/\sqrt{v_0},\quad -i/\sqrt{v_0},\quad
+ z_{v_0},\quad\overline{z_{v_0}}.
+\]
+Multiplying by the corresponding real quadratic factors and dividing
+by \((1-z)^4\) preserves decay and all admissibility conditions.
+The ratio of the ideal modulus to the new base modulus squared tends
+to infinity also at these new zeros. The same cutoff and outer-factor
+construction yields regular weights whose kernels approach the ideal
+allocation away from \(E\cup\{v_0\}\) and vanish at \(v_0\).
+Equation \eqref{eq:ad-outer-limit} for the remaining mass bounds the
+limiting oracle risk by \(M_*(1-\eta)<M_*\).
+
+We have proved
+\[
+ F(\mu):=\inf_{(r,d)\in\mathcal W_s}L_{r,d}(\mu)<M_*
+       \quad\hbox{for every }\mu\in\mathcal P(X).
+\]
+The infimum of continuous functions is upper semicontinuous. Hence
+\(F\) attains its maximum on compact \(\mathcal P(X)\), and the
+strict inequality also holds at a maximizing measure. This proves
+\(\mathcal C_{\rm ad}(s)<M_*\) and completes the theorem.
+
+\section{An explicit profile oracle bound}\label{sec:ac-oracle-constant}
+
+The profile optimization can be evaluated explicitly. Write
+\(\alpha=1-2/s\), \(\beta=2/s\), \(W=2\omega_0+\omega_1\), and
+\[
+ \rho_*=W/(1+\alpha).
+\]
+This is a probability density. Define
+\begin{align}
+ \log\mathcal C_{\rm prof}(s)
+ ={}&\alpha\log\alpha-(1+\alpha)\log(1+\alpha)+\int W\log W\notag\\
+ &+\int\omega_0\log\frac{\mathfrak b_s}{\omega_0^2}
+   +\int\omega_1\log\frac{\mathfrak q_s}{\omega_1}.
+ \label{eq:ac-profile-constant}
+\end{align}
+Integrals with \(\omega_0\) run over \((0,\infty)\); those with
+\(\omega_1\) run over \((1/4,\infty)\). All converge. Equivalently,
+\begin{equation}\label{eq:ac-ratio}
+ \log\frac{\mathcal C_{\rm prof}(s)}{\mathcal C_{\rm out}(s)}
+ =\alpha\log\alpha-(1+\alpha)\log(1+\alpha)
+ +\int\omega\{(1+a)\log(1+a)-a\log a\},
+\end{equation}
+where \(\omega=\omega_0+\omega_1\) and \(a=\omega_0/\omega\).
+
+We take \(\mathcal W_s\) to include all products of the rational
+bases used above with zero-free, bounded, conjugation-symmetric strip
+outer factors whose boundary logarithmic moduli are arbitrary real
+smooth compactly supported functions, away from exceptional points.
+Both signs are allowed. Finite additional conjugate pairs of boundary
+zeros and fixed additive parameters are also allowed. This explicit
+closure preserves every contour, kernel, and selection estimate above.
+
+\begin{theorem}\label{thm:ac-explicit}
+For this regular class,
+\[
+ \mathcal C_{\rm ad}(s)=\mathcal C_{\rm prof}(s)
+       <\mathcal C_{\rm out}(s),
+ \qquad
+ \limsup_{n\to\infty}
+ R_{n,\lfloor(s-1)n\rfloor}/A_n(s)\le\mathcal C_{\rm prof}(s).
+\]
+This evaluates the profile oracle problem, not the statistical minimax
+constant.
+\end{theorem}
+
+\subsection{Optimization for a density}
+
+For an integrable nonnegative density \(\rho\), define
+\begin{equation}\label{eq:ac-lambda}
+ \log\Lambda(\rho)=\alpha\log\alpha
+ +\int\omega_0\log\frac{\mathfrak b_s}{\omega_0^2}
+ +\int\omega_1\log\frac{\mathfrak q_s}{\omega_1}
+ +\int W\log\rho.
+\end{equation}
+Set \(\Lambda(\rho)=0\) if the last integral is \(-\infty\). Its positive
+part is finite after subtracting \(\int W\log\rho_*\), since
+\(\log^+x\le x\); the definition is therefore unambiguous.
+
+For squared boundary moduli \(H_0,H_1\), write
+\[
+ B=\int\rho\sqrt{\mathfrak b_sH_0},\qquad
+ V=\int\rho\mathfrak q_sH_1.
+\]
+Weighted Jensen on the two boundaries gives
+\begin{align*}
+ 0&\le\int\omega_0\log H_0+\int\omega_1\log H_1\\
+ &\le\alpha\log(B^2/\alpha)+\beta\log(V/\beta)-\log\Lambda(\rho)
+ \le\log\frac{B^2+V}{\Lambda(\rho)}.
+\end{align*}
+Thus \(L_{r,0}(\rho\dd v)\ge\Lambda(\rho)\). The formal optimal
+moduli are
+\begin{equation}\label{eq:ac-ideal}
+ H_0=\frac{\Lambda(\rho)\omega_0^2}{\alpha\rho^2\mathfrak b_s},
+ \qquad H_1=\frac{\Lambda(\rho)\omega_1}{\rho\mathfrak q_s}.
+\end{equation}
+They have harmonic logarithmic mean zero and give
+\(B^2=\alpha\Lambda(\rho)\), \(V=\beta\Lambda(\rho)\).
+
+Here is a regular approximation justifying this optimization. First
+replace \(\rho\) by \(\rho_\varepsilon=\rho+\varepsilon\rho_*\).
+All ideal logarithms are absolutely integrable against harmonic measure:
+the ratio \(\rho_\varepsilon/\rho_*\) is at least \(\varepsilon\),
+and its positive logarithmic integral is bounded using \(\log^+x\le x\).
+The ideal bias amplitude and variance kernel are bounded globally, since
+\[
+ \sqrt{\mathfrak b_sH_0}
+ =\frac{\sqrt{\Lambda(\rho_\varepsilon)}\omega_0}
+             {\sqrt\alpha\rho_\varepsilon},\qquad
+ \mathfrak q_sH_1=\frac{\Lambda(\rho_\varepsilon)\omega_1}{\rho_\varepsilon},
+ \qquad
+ \omega_i/\rho_\varepsilon\le(1+\alpha)/\varepsilon.
+\]
+
+Relative to the rational base \(h_b\), clip
+\(\ell_i=\log(H_i/|h_b|^2)\) to \([-M,M]\), and multiply by
+smooth cutoffs tending to one away from exceptional points and infinity.
+The resulting raw moduli lie pointwise between the base and ideal
+moduli. Their bias amplitudes and variance kernels are therefore bounded
+by fixed bounded base and ideal kernels. Dominated convergence gives
+both the ideal risk in \(\rho_\varepsilon\dd v\) and its harmonic
+normalization as the clipping and cutoffs are removed.
+
+For fixed clipping and cutoffs, approximate the bounded measurable
+logarithmic data by smooth compactly supported functions, with the same
+bounds, in \(L^1\) of harmonic measure plus
+\(\rho_\varepsilon\dd v\). Regularity of finite Borel measures,
+followed by smooth approximation on a compact interval, gives this
+approximation. Exponentiation is Lipschitz on the bounded range, so risk
+and harmonic normalization converge. The associated outer factors are
+admissible; normalization at the target changes the risk by a factor
+tending to one. Hence
+\[
+ \inf_rL_{r,0}(\rho_\varepsilon\dd v)=\Lambda(\rho_\varepsilon).
+\]
+Monotonicity in the measure bounds the infimum for \(\rho\dd v\)
+by the same quantity. Letting \(\varepsilon\downarrow0\), monotone
+convergence of the logarithms gives
+\(\Lambda(\rho_\varepsilon)\downarrow\Lambda(\rho)\). Consequently
+\begin{equation}\label{eq:ac-density-value}
+ \inf_rL_{r,0}(\rho\dd v)=\Lambda(\rho).
+\end{equation}
+A fixed additive parameter does not change this value: its contribution
+to \(\log\Lambda\) is \(-\alpha\beta d+\beta\alpha d=0\).
+
+\subsection{Singular profiles and maximization}
+
+Let \(\mu=\rho\dd v+\sigma\) be its Lebesgue decomposition,
+including possible singular mass at the compactification endpoints.
+The singular part does not change the infimum oracle risk. Monotonicity
+gives one direction. For the other, fix a regular approximating weight constructed above for
+the absolutely continuous part. Its kernels are bounded and continuous,
+and vanish at the exceptional points. Choose a compact null set away
+from these points carrying all but an arbitrarily small amount of the
+remaining singular mass. Enclose it in an open set of arbitrarily small
+harmonic measure, and choose a smooth cutoff \(0\le\chi\le1\),
+equal to one on the compact set, supported in that open set, with
+\(\int\omega\chi<\delta\).
+
+Multiply the weight by an outer factor whose squared boundary moduli
+are \(e^{-M\chi}\) on both paired boundaries. Before normalization
+neither kernel is increased. The squared bias kernel and variance kernel
+are reduced by \(e^{-M}\) on the compact set, and the bias amplitude
+by \(e^{-M/2}\). Target normalization multiplies both squared-risk kernels by at
+most \(e^{M\delta}\). Take \(M\) large and the omitted singular
+mass small, then choose \(\delta\) arbitrarily small relative to
+\(1/M\). This removes the singular contribution with arbitrarily
+small increase in the absolutely continuous risk. At exceptional points
+the kernels are already zero; continuity handles their neighborhoods.
+Therefore
+\begin{equation}\label{eq:ac-singular}
+ \inf_{r,d}L_{r,d}(\mu)=\Lambda(\rho).
+\end{equation}
+
+Since \(\int W=1+\alpha\), Jensen gives, for \(\int\rho\le1\),
+\[
+ \int\rho_*\log(\rho/\rho_*)\le\log\int\rho\le0.
+\]
+Thus \(\Lambda(\rho)\) is maximized at \(\rho=\rho_*\).
+Its value there is \eqref{eq:ac-profile-constant}, proving
+\(\mathcal C_{\rm ad}=\mathcal C_{\rm prof}\).
+
+For strict comparison, the function
+\[
+ H(x)=(1+x)\log(1+x)-x\log x
+\]
+is strictly concave on \((0,1]\), with its continuous value at zero.
+The probability density \(\omega\) satisfies \(\int\omega a=\alpha\),
+and \(a\) is not constant. Strict Jensen in \eqref{eq:ac-ratio}
+gives \(\mathcal C_{\rm prof}<\mathcal C_{\rm out}\). The finite-family
+selection theorem now yields the statistical limsup bound.
+
+Numerical evaluations are
+\[
+\begin{array}{c|r|r}
+t&\mathcal C_{\rm prof}(1+t)/\mathcal C_{\rm out}(1+t)
+ &\mathcal C_{\rm prof}(1+t)\\\hline
+1.5&0.7983003&130.0042\\
+2&0.7910866&86.6149\\
+3&0.8158740&152.4211\\
+5&0.8613372&735.1241
+\end{array}
+\]
+
+\section{Uniform distributions do not supply a matching lower bound}
+\label{sec:uf-uniform}
+
+The uniform distributions used to attain the worst-case risk of each
+fixed continuation estimator are easy to predict when the model is
+restricted to uniform distributions. This distinction prevents the
+estimator-specific maximization from being used as a minimax lower
+bound.
+
+\begin{proposition}\label{prop:uf-easy}
+In the Poisson model, there is an estimator whose prediction risk is
+at most
+\[
+ (2+\sqrt{s-1})^2n
+\]
+simultaneously for every distribution uniform on \(k\) species with
+\(n/k\ge4\). Consequently this restricted risk is \(o(A_n(s))\)
+for every fixed \(s>2\).
+\end{proposition}
+
+\begin{proof}
+Let \(D\) be the number of species observed in the initial sample.
+For a uniform distribution,
+\[
+ \E D=f_n(k),\qquad f_n(x)=x(1-e^{-n/x}),\qquad x>0.
+\]
+The continuous function \(f_n\), with \(f_n(0)=0\), is strictly
+increasing from zero to \(n\). Define
+\(\widehat k=f_n^{-1}(D)\) when \(D<n\), and define it
+arbitrarily when \(D\ge n\). On the stated subclass,
+\(D\le k\le n/4<n\), so the latter definition is never used.
+Also
+\[
+ f_n(2k)=2k(1-e^{-n/(2k)})\ge2k(1-e^{-2})>k,
+\]
+and hence \(\widehat k\le2k\). For \(0<x\le2k\),
+\[
+ f_n'(x)=1-e^{-n/x}(1+n/x)\ge1-3e^{-2}>\frac12.
+\]
+The inverse is therefore Lipschitz with constant at most two on the
+relevant range, and
+\[
+ |\widehat k-k|\le2|D-\E D|.
+\]
+The prediction target has mean
+\[
+ g_n(k)=k(e^{-n/k}-e^{-sn/k}),
+\]
+and
+\[
+ 0\le g_n'(x)
+ =e^{-n/x}(1+n/x)-e^{-sn/x}(1+sn/x)\le1.
+\]
+Thus \(\widehat U=g_n(\widehat k)\), with \(g_n(0)=0\), has
+mean-target squared risk at most
+\(4\operatorname{Var}(D)\le4n\). The prediction target has
+variance at most \((s-1)n\), so Minkowski's inequality proves the
+displayed prediction-risk bound. Finally,
+\(n/A_n(s)\to0\) for \(s>2\).
+\end{proof}
+
+This proposition does not prove that the optimized continuation upper
+constant is strictly larger than the unrestricted minimax constant.
+It shows only that its uniform-distribution maximizers cannot provide
+the needed statistical lower bound.
+
 \section{Comparison with prior work}
 
 \paragraph{Relation to earlier bounds.}
@@ -964,6 +2702,17 @@ upper bound with logarithmic denominator exponent \(2-1/(t+1)\)
 Section~\ref{sec:upper} supplies the sharper upper bound. That section
 also proves the required low-range bound for the classical
 Poisson-smoothed Good--Toulmin construction \cite{OSW}.
+
+\paragraph{Leading constants and estimator classes.}
+The explicit lower constants in Section~\ref{sec:lc-lower} concern
+all estimators, whereas Section~\ref{sec:oc-outer} solves the leading
+constant optimization only within the stated continuation family.
+Section~\ref{sec:ad-profile} proves that nonlinear selection strictly
+improves this fixed-weight optimum. In the general theory
+of Gaussian linear-functional estimation, the minimax affine risk
+need not be asymptotically equal to the unrestricted minimax risk
+\cite{CL}. Neither a matching unrestricted constant nor existence
+of the normalized-risk limit is asserted here.
 
 \paragraph{A discrepancy in a displayed lower bound.}
 Theorem 11, equation (66), of \cite{PW} displays a
@@ -1035,6 +2784,36 @@ implementation; the uniform bounds are established analytically in
 Lemmas~\ref{lem:imag} and~\ref{lem:coeff}. The calculations are not
 interval-arithmetic certificates and are not used to prove the theorem.
 
+\subsection{Checks for the leading-constant formulas}
+
+The companion script
+\texttt{verification/unseen\_species\_minimax/leading\_constants.py}
+evaluates the fixed-parameter lower bounds and both the fixed-weight
+and profile-oracle upper expressions at 60 decimal digits. The calculation is also
+reproducible at higher precision. It compares two independent
+representations of the Gaussian binary Bayes risk and checks the
+harmonic masses in \eqref{eq:oc-masses}, together with the strict Jensen
+improvement in \eqref{eq:ac-ratio}.
+
+For an independent evaluation of \eqref{eq:lc-J}, set
+\(h=(2a-g)/4\), \(B=(b+2)/b\), and
+\(E_B=e^{hB^2}\operatorname{erfc}(B\sqrt h)\). Then
+\[
+ I_1=\frac{\pi E_B}{B},\qquad
+ I_2=\pi\left\{\left(\frac1{2B^3}-\frac hB\right)E_B
+                 +\frac{\sqrt h}{B^2\sqrt\pi}\right\},
+ \qquad
+ J_b(a,g)=\frac{e^{(2a+g)/4}}{\pi b^4}
+                  \{I_1+(1-B^2)I_2\}.
+\]
+Here \(I_1=\int_{\R}e^{-hx^2}/(x^2+B^2)\dd x\), and
+\(I_2=-(2B)^{-1}\partial_B I_1\).
+The script checks this identity against direct integration. These
+checks and the agreement of the 60- and 80-digit calculations are
+numerical validation, not interval certificates. The lower and upper
+inequalities are defined by their exact expressions and proved in the
+preceding sections.
+
 \begin{thebibliography}{9}
 \bibitem{OSW}
 A. Orlitsky, A. T. Suresh, and Y. Wu.
@@ -1059,5 +2838,11 @@ arXiv:2602.08769v4, September 9, 2026.
 \href{https://arxiv.org/html/2602.08769v4}{Full text}.
 See Corollary 24, Proposition 26, and the logarithmic-bound qualification
 in Section 1.2.2.
+\bibitem{CL}
+T.~T. Cai and M.~G. Low.
+A note on nonparametric estimation of linear functionals.
+\emph{The Annals of Statistics}, 31(4):1140--1153, 2003.
+\url{https://tony-cai.com/assets/pdf/papers/Linear-Functionals.pdf}.
+
 \end{thebibliography}
 \end{document}

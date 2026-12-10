@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "working_digits": 60,
+  "scope": "Numerical evaluations of exact integral bounds; not interval certificates or exact unrestricted minimax constants.",
+  "gaussian_binary_risk": {
+    "symmetric_density_formula": 0.44959950920667285,
+    "shifted_density_formula": 0.44959950920667285,
+    "absolute_discrepancy": 0.0
+  },
+  "cases": [
+    {
+      "t": 1.5,
+      "s": 2.5,
+      "lower_parameters": {
+        "shift_a": 12.0,
+        "decay_g": 10.0,
+        "pole_b": 2.0
+      },
+      "lower": {
+        "J_direct_integral": 6.116277467526209,
+        "J_erfc_identity": 6.116277467526209,
+        "J_relative_discrepancy": 1.9026341809026944e-59,
+        "positivity_maximizing_v": 0.04653516540862679,
+        "positivity_envelope_M": 0.3567707080964985,
+        "admissible_amplitude_eta_star": 248.4023787101528,
+        "lower_prefactor": 12.709407671216436,
+        "binary_radius_one_lower": 5.714143451286432
+      },
+      "harmonic_measure": {
+        "left_mass": 0.2,
+        "left_expected": 0.2,
+        "right_mass": 0.8,
+        "right_expected": 0.8,
+        "total_mass_discrepancy": 0.0
+      },
+      "outer_upper": {
+        "log_integral_left_below_turn": 0.8142427178232123,
+        "log_integral_left_above_turn": 0.06930128361185606,
+        "log_integral_right": 4.2092933335669755,
+        "log_constant": 5.092837335002043,
+        "continuation_weight_upper": 162.8512707690737
+      },
+      "adaptive_upper": {
+        "left_mass_alpha": 0.2,
+        "entropy_integral_left_below_turn": 0.25560344087396,
+        "entropy_integral_left_above_turn": 0.004878270922124341,
+        "entropy_integral_right": 0.05492126927360227,
+        "entropy_integral": 0.3154029810696866,
+        "entropy_at_left_mass": 0.5406734506395656,
+        "strict_jensen_gap": 0.225270469569879,
+        "log_ratio_to_outer": -0.225270469569879,
+        "ratio_to_outer": 0.798300273625758,
+        "log_constant": 4.867566865432164,
+        "adaptive_continuation_upper": 130.00421401525392
+      }
+    },
+    {
+      "t": 2.0,
+      "s": 3.0,
+      "lower_parameters": {
+        "shift_a": 11.25,
+        "decay_g": 11.0,
+        "pole_b": 3.0
+      },
+      "lower": {
+        "J_direct_integral": 2.3754517999683338,
+        "J_erfc_identity": 2.3754517999683338,
+        "J_relative_discrepancy": 1.4801410123490677e-59,
+        "positivity_maximizing_v": 0.03531345147515035,
+        "positivity_envelope_M": 0.3260577202168784,
+        "admissible_amplitude_eta_star": 328.87875775018307,
+        "lower_prefactor": 9.769399007916489,
+        "binary_radius_one_lower": 4.392316999203409
+      },
+      "harmonic_measure": {
+        "left_mass": 0.3333333333333333,
+        "left_expected": 0.3333333333333333,
+        "right_mass": 0.6666666666666666,
+        "right_expected": 0.6666666666666666,
+        "total_mass_discrepancy": 0.0
+      },
+      "outer_upper": {
+        "log_integral_left_below_turn": 1.590047269511698,
+        "log_integral_left_above_turn": 0.11049428375057846,
+        "log_integral_right": 2.995277750418123,
+        "log_constant": 4.695819303680399,
+        "continuation_weight_upper": 109.48847621583519
+      },
+      "adaptive_upper": {
+        "left_mass_alpha": 0.3333333333333333,
+        "entropy_integral_left_below_turn": 0.4297825475522813,
+        "entropy_integral_left_above_turn": 0.0076193207760792215,
+        "entropy_integral_right": 0.07803043789082711,
+        "entropy_integral": 0.5154323062191877,
+        "entropy_at_left_mass": 0.7497801928250778,
+        "strict_jensen_gap": 0.23434788660589018,
+        "log_ratio_to_outer": -0.23434788660589018,
+        "ratio_to_outer": 0.7910865596011859,
+        "log_constant": 4.46147141707451,
+        "adaptive_continuation_upper": 86.61486196556133
+      }
+    },
+    {
+      "t": 3.0,
+      "s": 4.0,
+      "lower_parameters": {
+        "shift_a": 13.25,
+        "decay_g": 13.0,
+        "pole_b": 3.0
+      },
+      "lower": {
+        "J_direct_integral": 9.802189197908675,
+        "J_erfc_identity": 9.802189197908675,
+        "J_relative_discrepancy": 1.4347830106122393e-59,
+        "positivity_maximizing_v": 0.03531345147515035,
+        "positivity_envelope_M": 0.3260577202168784,
+        "admissible_amplitude_eta_star": 459.34305834529704,
+        "lower_prefactor": 8.324478592391957,
+        "binary_radius_one_lower": 3.7426814895408786
+      },
+      "harmonic_measure": {
+        "left_mass": 0.5,
+        "left_expected": 0.5,
+        "right_mass": 0.5,
+        "right_expected": 0.5,
+        "total_mass_discrepancy": 0.0
+      },
+      "outer_upper": {
+        "log_integral_left_below_turn": 2.9664095377064728,
+        "log_integral_left_above_turn": 0.14422076064511313,
+        "log_integral_right": 2.1195120372891756,
+        "log_constant": 5.230142335640761,
+        "continuation_weight_upper": 186.81939268579484
+      },
+      "adaptive_upper": {
+        "left_mass_alpha": 0.5,
+        "entropy_integral_left_below_turn": 0.6550327790795973,
+        "entropy_integral_left_above_turn": 0.009611119018079945,
+        "entropy_integral_right": 0.08663204858638811,
+        "entropy_integral": 0.7512759466840654,
+        "entropy_at_left_mass": 0.9547712524422193,
+        "strict_jensen_gap": 0.20349530575815383,
+        "log_ratio_to_outer": -0.20349530575815383,
+        "ratio_to_outer": 0.8158740342237171,
+        "log_constant": 5.026647029882608,
+        "adaptive_continuation_upper": 152.42109158178422
+      }
+    },
+    {
+      "t": 5.0,
+      "s": 6.0,
+      "lower_parameters": {
+        "shift_a": 18.25,
+        "decay_g": 18.0,
+        "pole_b": 4.0
+      },
+      "lower": {
+        "J_direct_integral": 168.10551968608596,
+        "J_erfc_identity": 168.10551968608596,
+        "J_relative_discrepancy": 8.292145462230608e-61,
+        "positivity_maximizing_v": 0.02027394841330116,
+        "positivity_envelope_M": 0.283478230767026,
+        "admissible_amplitude_eta_star": 1012.9085505781745,
+        "lower_prefactor": 8.79253972582972,
+        "binary_radius_one_lower": 3.9531215454132154
+      },
+      "harmonic_measure": {
+        "left_mass": 0.6666666666666666,
+        "left_expected": 0.6666666666666666,
+        "right_mass": 0.3333333333333333,
+        "right_expected": 0.3333333333333333,
+        "total_mass_discrepancy": 0.0
+      },
+      "outer_upper": {
+        "log_integral_left_below_turn": 5.102273074868937,
+        "log_integral_left_above_turn": 0.14619934398775536,
+        "log_integral_right": 1.5008360289249199,
+        "log_constant": 6.749308447781613,
+        "continuation_weight_upper": 853.4683404716645
+      },
+      "adaptive_upper": {
+        "left_mass_alpha": 0.6666666666666666,
+        "entropy_integral_left_below_turn": 0.8904547064094543,
+        "entropy_integral_left_above_turn": 0.009044841662920761,
+        "entropy_integral_right": 0.07291738946855178,
+        "entropy_integral": 0.972416937540927,
+        "entropy_at_left_mass": 1.121686111682094,
+        "strict_jensen_gap": 0.14926917414116717,
+        "log_ratio_to_outer": -0.14926917414116717,
+        "ratio_to_outer": 0.8613372339819726,
+        "log_constant": 6.600039273640445,
+        "adaptive_continuation_upper": 735.1240596730479
+      }
+    }
+  ]
+}
