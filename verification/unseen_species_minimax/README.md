@@ -177,3 +177,44 @@ The calculations are high-precision numerical checks, not interval
 certificates. The manuscript's inequalities are specified by exact formulas
 and proved analytically. Both this audit and the original contour checks run
 through `make check-minimax`.
+
+## The leading constant: Gaussian estimation on a strip
+
+[Companion PDF](../../pdf/species_prediction_constant.pdf) ·
+[LaTeX source](../../manuscripts/species_prediction_constant.tex)
+
+The second draft identifies the unrestricted leading constant by matching
+two comparisons with the same Gaussian experiment. Its Section 13 reports
+outward-rounded bounds for four fixed future ratios. Recompute them with
+the core dependencies from the repository root:
+
+```sh
+make check-constant
+```
+
+The first command in that target,
+`python verification/unseen_species_minimax/check_constant_bounds.py`,
+recomputes the interval certificates below, checks the rational endpoints
+and prior parameters against the stored reports, and takes exact rational
+products. The index in the reports is **s = 1 + t**.
+
+| Script | Quantity enclosed | Method and report |
+|---|---|---|
+| [gaussian_certificate.py](gaussian_certificate.py) | Scalar lower comparisons and the cubic risk bound divided by affine risk | Midpoint rule with analytic remainder and tail bounds; direct interval evaluation of the cubic expression. [Report](gaussian_certificate.json) |
+| [four_point_certificate.py](four_point_certificate.py) | Four-point Bayes risk divided by affine risk | Two-dimensional trapezoidal rule with a contour-shift bound for Poisson summation and Gaussian tail control. [Report](four_point_certificate.json) |
+| [profile_certificate.py](profile_certificate.py) | Profile scale times canonical affine risk | Four-node Gaussian quadrature on dyadic subintervals with an interval bound on the eighth derivative and explicit tail estimates. [Report](profile_certificate.json) |
+
+The second command, `python verification/unseen_species_minimax/species_constants.py --check`,
+cross-checks the normalization against the earlier profile formula and
+evaluates the four-point Bayes risk in two ways. This [numerical report](species_constants.json)
+uses floating-point quadrature independently of the interval bounds.
+
+Each of these four scripts accepts `--check` for a short summary and
+`--output PATH` to save a fresh JSON report. The default checks do not
+modify any file. The interval calculations use `mpmath.iv`; the
+quadrature remainders are derived in Sections 11–12 of the companion.
+The computations enclose the risks of explicit witnesses. They do not
+optimize over all Gaussian priors or decisions, and they do not verify
+the analytic reduction from discrete laws. Section 8 gives a convergent
+finite approximation to the full Gaussian value; the large finite games
+in that construction are not run by this suite.

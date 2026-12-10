@@ -14,9 +14,18 @@ SOURCES=(
     'manuscripts/classical_data.tex',
     'manuscripts/incidence_inference.tex',
     'manuscripts/unseen_species_minimax.tex',
+    'manuscripts/species_prediction_constant.tex',
 )
 
 def dependencies(source):
+    if source=='manuscripts/species_prediction_constant.tex':
+        folder='verification/unseen_species_minimax/'
+        checks=('gaussian_certificate', 'four_point_certificate',
+                'profile_certificate', 'species_constants')
+        return ['manuscripts/unseen_species_minimax.tex',
+                folder+'leading_constants_reference.json',
+                folder+'check_constant_bounds.py'] + [
+                    folder+stem+suffix for stem in checks for suffix in ('.py', '.json')]
     if source=='manuscripts/unseen_species_minimax.tex':
         return ['verification/unseen_species_minimax/audit.py',
                 'verification/unseen_species_minimax/reference.json',

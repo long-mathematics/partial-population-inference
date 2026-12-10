@@ -14,43 +14,50 @@ guarantees and limitations of each choice.
 
 ## Sharp minimax species prediction
 
-Given $n$ iid observations from an arbitrary unknown discrete distribution,
-the minimax squared error for predicting the number of new species in
-$m=\lfloor tn\rfloor$ additional observations satisfies
+Given $n$ independent observations from any discrete law, predict the number
+of distinct labels that appear for the first time in the next
+$m=\lfloor tn\rfloor$ draws. For raw squared error, the leading-constant
+manuscript gives the unrestricted minimax asymptotic
 
 ```math
-R_{n,\lfloor tn\rfloor}\asymp_t
+R_{n,\lfloor tn\rfloor}\sim C(t)\,
 \frac{n^{2t/(t+1)}}{(\log n)^{(3t+1)/(t+1)}},
-\qquad t>1\text{ fixed}.
+\qquad t>1.
 ```
 
-The [minimax manuscript](manuscripts/unseen_species_minimax.tex)
-([PDF](pdf/unseen_species_minimax.pdf)) proves matching bounds over all discrete
-distributions and all estimators. A weighted analytic continuation estimator
-attains the upper bound; indistinguishable intensity priors give the lower
-bound. The theorem covers exact fixed sample sizes and the Poissonized model,
-with constants uniform on compact subsets of $t\in(1,\infty)$.
-The fixed-sample and Poissonized risks agree to relative error tending to
-zero. Explicit Gaussian limit experiments give lower bounds for the leading
-constant, and harmonic-measure optimization determines the best constant
-within a regular family of weighted continuation estimators. For risk divided
-by the rate displayed above, the proved bounds have these approximate values:
+The result is uniform on compact subsets of $(1,\infty)$ and has the same
+constant for fixed and Poisson sample sizes. The two manuscripts are:
 
-| Future ratio $t$ | Lower bound on the liminf | Upper bound on the limsup |
+1. [The logarithmic rate](manuscripts/unseen_species_minimax.tex)
+   ([PDF](pdf/unseen_species_minimax.pdf)): matching minimax bounds, weighted
+   continuation estimators, and fixed-sample transfer.
+2. [The leading constant](manuscripts/species_prediction_constant.tex)
+   ([PDF](pdf/species_prediction_constant.pdf)): a variational formula for
+   $C(t)$ as the product of an explicit profile factor and the value of one
+   Gaussian estimation problem on a strip. Positive intensity laws realize
+   the lower experiments. Observable differences of continuation estimators
+   recover the same decision value for arbitrary intensity profiles.
+
+The second paper gives a convergent finite approximation to the Gaussian
+value. A cubic correction strictly improves the optimal affine Gaussian risk
+for every fixed $t>1$. Four-point priors and the cubic rule give these
+outward-rounded bounds, with the endpoints checked by interval arithmetic:
+
+| Future ratio $t$ | Strict lower bound on $C(t)$ | Strict upper bound on $C(t)$ |
 |---|---:|---:|
-| $3/2$ | 5.7141 | 130.0042 |
-| $2$ | 4.3923 | 86.6149 |
-| $3$ | 3.7427 | 152.4211 |
-| $5$ | 3.9531 | 735.1241 |
+| $3/2$ | 114.83361 | 129.37105 |
+| $2$ | 78.50062 | 86.08896 |
+| $3$ | 143.70849 | 151.67406 |
+| $5$ | 720.19018 | 733.43993 |
 
-The defining integral expressions are exact; the displayed decimals are
-numerical approximations. Selecting a continuation weight from an estimated
-intensity profile strictly improves the fixed-weight upper constant; the
-optimized profile bound gives the upper values displayed above. Existence and value
-of the unrestricted leading minimax constant remain undetermined.
+After the sample-size limit, $C(t)\sim 8/(\pi(t-1)^3)$ as $t\downarrow1$
+and $C(t)\sim(t+1)^5/(4\pi)$ as $t\to\infty$. A closed form for the
+interior Gaussian value and uniform laws extending to moving endpoint
+ratios remain open in these drafts.
 
-[Numerical checks and reproduction instructions](verification/unseen_species_minimax/)
-are available through `make check-minimax`.
+[Verification instructions](verification/unseen_species_minimax/) cover
+both manuscripts. Run `make check-constant` for the new bounds or
+`make check-minimax` for both suites.
 
 ## Overlapping batches
 
@@ -61,7 +68,7 @@ The [incidence companion](manuscripts/incidence_inference.tex) derives an unbias
 | Estimator or method | Inferential target | Treatment in this repository |
 |---|---|---|
 | **Good–Turing** | Missing mass and discovery rate | Singleton identities, the fixed-sample size shift, and the exact Poissonized relation; joint calibration for realized missing mass. |
-| **Good–Toulmin** | New species in a future sample | Discovery-curve extrapolation, prediction-error moments, and the exact logarithmic minimax rate for every fixed future ratio greater than one. |
+| **Good–Toulmin** | New species in a future sample | Discovery-curve extrapolation, prediction-error moments, and the minimax rate and variational leading constant for each fixed future ratio greater than one. |
 | **Chao-type richness bounds** | Unseen species and total richness | The underlying population moment inequality and sharper moment-based recovery bounds. The observed-count ratio alone is not a confidence bound. |
 | **German tank estimator** | Population size from sampled serial numbers | The classical minimum-variance unbiased estimator, general triangular inversion, exact upper confidence limits, and a finite decision game. |
 | **Lincoln–Petersen** | Population size from two capture samples and their overlap | Exact overlap moments, reciprocal-factorial recovery, integer likelihood maximizers, and exact confidence limits. |
@@ -94,6 +101,7 @@ The [Hexagon publication records](audit/HEXAGON.md) list each submitted version,
 | [Classical data: discovery, recapture, and serial numbers](manuscripts/classical_data.tex) | [PDF](https://github.com/long-mathematics/partial-population-inference/raw/refs/heads/main/pdf/classical_data.pdf) | Certified continuum endpoints; normal calibration choices; 64 paired comparison summaries; ecological and vocabulary data; sunfish removals; conflicting taxi frequencies; historical serial-data availability. |
 | [Overlapping batches](manuscripts/incidence_inference.tex) | [PDF](pdf/incidence_inference.pdf) | Exact risk, worst-case incidence geometry, fixed-sample confidence, future discovery paths and chronological inference. |
 | [Exact logarithmic minimax rate for species prediction](manuscripts/unseen_species_minimax.tex) | [PDF](pdf/unseen_species_minimax.pdf) | Matching unrestricted minimax bounds; explicit weighted continuation estimator; fixed-sample and Poisson models. |
+| [The leading minimax constant for species prediction](manuscripts/species_prediction_constant.tex) | [PDF](pdf/species_prediction_constant.pdf) | Matched Gaussian decision problem; strict nonlinear improvement; certified bounds and endpoint laws. |
 
 Each paper develops the mathematics first and places its detailed comparison with prior work near the end, with brief citations at the points of use. See also the [literature audit](audit/LITERATURE.md), [mathematical and computational audit](audit/AUDIT.md), and [source provenance](provenance/SOURCES.md).
 
@@ -108,13 +116,13 @@ make check
 
 To run an individual verification suite, use `make check-discovery`, `make check-transfer`, `make check-new`, `make check-capture`, or `make check-minimax`. The suites include exact rational certificates, symbolic identities, and numerical checks.
 
-To build all seven PDFs, install a TeX distribution with `latexmk` and the packages declared in the sources, then run:
+To build all eight PDFs, install a TeX distribution with `latexmk` and the packages declared in the sources, then run:
 
 ```sh
 make pdf
 ```
 
-PDFs are written to `build/`, and the build checks the logs for errors, unresolved references, and layout warnings. Run `make publish-pdfs` to refresh the downloadable copies in [pdf/](pdf/README.md). CI checks their source and dependency hashes and independently rebuilds all seven papers; it also retains PDFs as build artifacts.
+PDFs are written to `build/`, and the build checks the logs for errors, unresolved references, and layout warnings. Run `make publish-pdfs` to refresh the downloadable copies in [pdf/](pdf/README.md). CI checks their source and dependency hashes and independently rebuilds all eight papers; it also retains PDFs as build artifacts.
 
 [src/partial_population/deletion.py](src/partial_population/deletion.py) implements log-domain population and prediction deletion scores and common-score effort optimization. The population polynomial takes O(n²) arithmetic operations and O(n) storage.
 

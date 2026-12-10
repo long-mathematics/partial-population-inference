@@ -1,0 +1,2895 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={The leading minimax constant for species prediction},pdfauthor={Christopher D. Long}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small The leading constant for species prediction}
+\fancyhead[R]{\small Christopher D. Long}
+\fancyfoot[C]{\thepage}\setlength{\headheight}{14pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\allowdisplaybreaks[2]
+\title{The leading minimax constant for species prediction:\\a Gaussian experiment on a strip}
+\author{Christopher D. Long}
+\date{December 10, 2026\\Research draft, version 0.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every fixed extrapolation ratio \(t>1\), we give a variational
+formula for the leading constant in the unrestricted minimax squared
+risk of predicting the number of new species. The formula is a product
+of an explicit harmonic-measure integral and a Gaussian decision value
+independent of sample size. For the lower bound we realize finite
+Gaussian priors by positive mixed-Poisson alternatives. Higher
+harmonics double the attainable first Fourier amplitude without
+changing the limiting information. For the upper bound we use
+observable differences of continuation statistics to simulate a
+regularized signal in the same Gaussian experiment. The comparison
+allows arbitrary singular intensity profiles. A nonlinear Gaussian
+rule strictly improves the profile-dependent continuation bound.
+We also give explicit bounds and sharp iterated endpoint asymptotics.
+The Gaussian decision value at an interior ratio is characterized by
+a variational problem; we do not evaluate it in closed form.
+\end{abstract}
+
+\section{Prediction and the leading constant}\label{sec:model}
+
+From the first \(n\) observations of an iid sequence with any countable
+distribution \(p\), predict \(U_{n,m}=D_{n+m}-D_n\), where \(D_j\)
+counts distinct labels in the first \(j\) draws. Write
+\[
+ R_{n,m}=\inf_{\widehat U}\sup_p\E_p(\widehat U-U_{n,m})^2,
+ \quad s=1+t>2,\quad \beta=2/s,\quad \alpha=1-\beta,
+ \quad A_n(s)=\frac{n^{2-\beta}}{(\log n)^{3-\beta}}.
+\]
+All logarithms are natural. The infimum includes nonlinear rules and
+there is no support-size, minimum-mass or tail restriction. The
+normalization is for raw squared error. Dividing risk by \(m^2\)
+introduces the additional constant factor \(t^{-2}\) on the scale
+\(n^{-\beta}(\log n)^{-3+\beta}\).
+
+Consider the strip \(0<\Re w<1/2\), and set \(x=1/s\). At the point
+\(x\), harmonic measure on the two sides has height densities
+\begin{equation}\label{eq:main-poisson}
+ P_0^{\rm harm}(y)=\frac{\sin(2\pi x)}{\cosh(2\pi y)-\cos(2\pi x)},
+ \qquad P_1^{\rm harm}(y)=\frac{\sin(2\pi x)}{\cosh(2\pi y)+\cos(2\pi x)}.
+\end{equation}
+They have masses \(\alpha,\beta\). In the intensity coordinate their
+pushforwards under \(y\mapsto y^2\) and \(y\mapsto y^2+1/4\) are
+\[
+ \omega_0(v)=P_0^{\rm harm}(\sqrt v)/\sqrt v,\quad
+ \omega_1(v)=\frac{P_1^{\rm harm}(\sqrt{v-1/4})}{\sqrt{v-1/4}}
+ \quad(v>1/4),
+\]
+with \(\omega_1=0\) for \(v\le1/4\). Put
+\begin{equation}\label{eq:main-profile}
+ W=2\omega_0+\omega_1,\qquad \rho_*=W/(1+\alpha).
+\end{equation}
+For nonnegative densities \(\rho\) of mass at most one, define
+\begin{equation}\label{eq:main-scale}
+ \log S_s(\rho)=\int_0^\infty \omega_0(v)
+       \log\frac{4\rho(v)^2}{\sqrt v}\,dv
+       +\int_{1/4}^\infty \omega_1(v)\log(2\rho(v))\,dv.
+\end{equation}
+The value is zero if the log integral is \(-\infty\). The positive
+part is finite: use \(\log^+\rho\le\log^+\rho_*+\rho/\rho_*\)
+against \(W\), and note the integrable inverse square roots times
+logarithms at the finite exceptional points, with exponential tails
+in \(\sqrt v\). In particular \(0<S_s(\rho_*)<\infty\), and
+\[
+ \log\frac{S_s(\rho)}{S_s(\rho_*)}
+ =(1+\alpha)\int \rho_*\log(\rho/\rho_*)\le0
+\]
+by Jensen. Equality requires \(\rho=\rho_*\) almost everywhere.
+
+\begin{theorem}[Leading constant]\label{thm:leading}
+For every fixed \(t>1\),
+\begin{equation}\label{eq:leading}
+ \lim_{n\to\infty}\frac{R_{n,\lfloor tn\rfloor}}{A_n(1+t)}
+ = C(t)=S_{1+t}(\rho_*)\,\mathcal G_{1+t}.
+\end{equation}
+Here \(\mathcal G_s\), defined precisely in Section~\ref{sec:canonical},
+is the supremum of finite-prior Bayes risks for estimating
+\(\sqrt\pi F(1/s)\) in unit Gaussian white noise on the right boundary
+of the strip. The signal \(F\) is bounded holomorphic, continuous on
+the closed strip and conjugation symmetric; on the left its modulus
+is at most one and its right trace is square integrable. This value
+is positive and finite. The relative convergence is uniform for ratios in compact subsets
+of \((1,\infty)\), by Corollary~\ref{cor:compact-uniform}. The same
+leading constant holds for Poisson
+sample sizes with means \(n,tn\), and for estimation of the expectation
+of the prediction target in either convention.
+\end{theorem}
+
+The formula replaces a sequence of unrestricted discrete minimax
+problems by one sample-size-independent variational problem. It is not
+a finite algebraic evaluation. In particular \(\rho_*\) gives the
+largest scale in the comparison; the proof uses regularized profiles
+and finite priors and does not assert existence of a single
+least-favorable discrete law.
+
+\paragraph{Proof structure and dependencies.}
+The companion rate paper \cite{Rate} proves \(R_{n,\lfloor tn\rfloor}
+\asymp_t A_n(s)\), fixed/Poisson equivalence, and stationary-phase
+bounds for a weighted continuation estimator. We use those estimates,
+including the uniform endpoint bounds, and specify below the additional
+weights to which the same estimates apply. The lower construction in
+Sections~\ref{sec:gl-profile}--\ref{sec:ih-canonical-lower} gives the
+liminf in \eqref{eq:leading}. Sections~\ref{sec:jc-joint}
+and~\ref{sec:recovery} establish the matching limsup by using
+observable contrasts to estimate the remaining bias. The fixed-sample
+transfer in \cite{Rate} changes root risk by
+\(O_t(\sqrt{n\log n})=o(\sqrt{A_n(s)})\). Replacing the random target by
+its expectation changes root risk by at most \(\sqrt m\), by the
+occupancy variance bound and the triangle inequality. This also
+explains the last assertion of the theorem.
+
+At \(t=2\), for example, the scale is \(n^{4/3}(\log n)^{-7/3}\).
+The four-point and nonlinear
+comparison bounds for \(C(2)\) are approximately \(78.50\) and
+\(86.09\), respectively, compared with the earlier adaptive
+continuation upper value of approximately \(86.61\). The final sections give the nonlinear improvement
+and the endpoint laws as \(t\downarrow1\) and \(t\to\infty\), after
+the sample-size limit.
+
+\section{The canonical Gaussian decision problem}
+\label{sec:canonical}
+
+Let \(h=1/2\), \(x=1/s\), and \(S=\{w:0<\Re w<h\}\).
+Throughout this section an analytic function and its boundary traces are
+conjugation symmetric. A symmetric function of height satisfies
+\(f(-y)=\overline{f(y)}\). On these functions use the real Hilbert space
+\(\mathcal H=L^2_{\rm sym}(\mathbb R,dy)\), with inner product
+\(\langle f,g\rangle=\Re\int f\overline g\,dy\). In observation means
+we use the bilinear pairing \(\int fG\,dy\), which is real by symmetry;
+equivalently the Hilbert-space mean vector is \(\overline G\).
+
+Let \(\mathcal F\) comprise the bounded holomorphic functions on \(S\),
+continuous on \(\overline S\), such that their traces
+\(F_0(y)=F(iy)\), \(F_1(y)=F(h+iy)\) satisfy
+\[
+ |F_0|\le1,\qquad F_1\in\mathcal H.
+\]
+For \(F\in\mathcal F\) observe the real Gaussian linear experiment
+\begin{equation}\label{eq:can-observation}
+ X(f)=\int_{\mathbb R}f(y)F_1(y)\,dy+W(f),\qquad f\in\mathcal H,
+\end{equation}
+where \(W\) is isonormal on \(\mathcal H\), and estimate
+\(\tau(F)=\sqrt\pi F(x)\) under squared loss. The observation can be
+realized on a countable product space by fixing a real orthonormal basis
+of \(\mathcal H\). Define
+\begin{equation}\label{eq:can-value}
+ \mathcal G_s=\sup_\Pi\inf_\delta
+   \sum_{F\in\operatorname{supp}\Pi}\Pi(F)
+       \mathbb E_F\{\delta(X)-\tau(F)\}^2,
+\end{equation}
+where the supremum is over finite probability distributions on
+\(\mathcal F\).
+
+This number is strictly positive: use the equally weighted pair
+\(F(w)=\pm e^{w^2}\). Its right traces have finite norm and its two
+different targets have overlapping Gaussian observation laws. It is
+finite: choose \(g(w)=e^{w^2-x^2}\) and put
+\[
+ f_0(y)=\frac{g(iy)}{2\sqrt\pi(x-iy)},\qquad
+ f_1(y)=\frac{g(h+iy)}{2\sqrt\pi(h+iy-x)}.
+\]
+Cauchy's formula on truncated strips, followed by Gaussian decay of
+\(g\) on the horizontal edges, gives
+\(\tau(F)=\int f_0 F_0+\int f_1F_1\). Thus \(X(f_1)\) has squared
+risk at most \(\|f_0\|_1^2+\|f_1\|_2^2\) uniformly on \(\mathcal F\).
+
+\begin{lemma}[Finite observations on a totally bounded family]
+\label{lem:can-compact}
+Suppose \(\mathcal G\subset\mathcal F\) is totally bounded in
+\[
+ d(F,G)=\|F_1-G_1\|_2+|\tau(F)-\tau(G)|.
+\]
+For every \(\varepsilon>0\) there exist symmetric smooth compactly
+supported tests \(f_1,\ldots,f_k\in\mathcal H\) and a bounded
+Lipschitz map \(D:\mathbb R^k\to\mathbb R\) such that
+\[
+ \sup_{F\in\mathcal G}\mathbb E_F
+     [D(X(f_1),\ldots,X(f_k))-\tau(F)]^2
+ \le \mathcal G_s+\varepsilon.
+\]
+\end{lemma}
+
+\begin{proof}
+All targets and all right-trace norms on \(\mathcal G\) are bounded;
+fix \(M\ge1\) bounding their absolute values and norms. Restrict
+decisions to \([-M,M]\) by projection. For such decisions, the
+difference in risks between \(F,G\in\mathcal G\) is bounded by
+\begin{equation}\label{eq:can-risk-continuity}
+ 4M|\tau(F)-\tau(G)|+2M^2\|F_1-G_1\|_2.
+\end{equation}
+Indeed, the loss at fixed decision changes by at most the first term,
+and the remaining loss is valued in \([0,4M^2]\). The Gaussian total
+variation distance is \(2\Phi(\|F_1-G_1\|_2/2)-1\), no greater than
+\(\|F_1-G_1\|_2/2\); the identity follows by projecting onto the
+difference of the two means.
+
+Choose a finite net \(G_1,\ldots,G_N\) within \(\mathcal G\), fine
+enough that \eqref{eq:can-risk-continuity} costs less than
+\(\varepsilon/3\). For the net, project the observation onto the
+finite-dimensional span of the mean vectors \(\overline{G_{j,1}}\).
+Its orthogonal complement has the same independent law at every net
+point and averaging over it cannot increase squared risk. In this finite
+experiment take a prior maximizing the Bayes risk on the probability
+simplex. A maximizer exists because the Bayes risk is the infimum of
+continuous affine functions of the prior. Its Bayes rule is the posterior
+mean, which is defined at every observation since the Gaussian densities
+are everywhere positive. The maximum risk of this Bayes rule over the
+net is at most the maximizing Bayes risk: to see this, mix the maximizing
+prior with mass \(t\) at any given net point. Writing \(D_t\) for the
+new posterior mean, the new Bayes risk is at least
+\((1-t)\) times the previous Bayes risk plus \(t\) times the risk of
+\(D_t\) at that point. Maximality and \(t\downarrow0\) prove the
+assertion by bounded convergence. Definition~\eqref{eq:can-value}
+therefore bounds all the net risks by \(\mathcal G_s\).
+
+In orthonormal coordinates on this finite span the posterior mean is a
+ratio of weighted sums of exponentials of linear functions. It is bounded
+by \(M\), and its gradient is the posterior covariance of the target
+with the mean vector, hence has norm at most \(2M^2\). It is therefore
+globally Lipschitz. Approximate each orthonormal test by a symmetric
+smooth compactly supported test in \(L^2\), using symmetrization after
+ordinary smooth approximation. Coupling via the same white noise, a
+change of a test by \(e\) changes its observation in squared mean by at
+most \((1+M^2)\|e\|_2^2\), uniformly on \(\mathcal G\). The Lipschitz
+bound and bounded loss make the induced risk change arbitrarily small.
+The net and \eqref{eq:can-risk-continuity} now give the result. If the
+finite span is zero, the posterior mean is constant and the same argument
+applies with no nontrivial tests.
+\end{proof}
+
+\begin{lemma}[Scaling positive analytic envelopes]
+\label{lem:can-scaling}
+Let \(P\) be nonvanishing, holomorphic and conjugation symmetric on
+\(S\), continuous with nonzero boundary values, and \(P(x)>0\).
+Set \(L=|P_0|\), \(V=|P_1|^2\). Suppose an analytic family \(H\)
+satisfies \(F=H/P\in\mathcal F\), and these ratios are totally bounded
+in the metric of Lemma~\ref{lem:can-compact}. For the experiment
+\[
+ X_V(f)=\int fH_1+W_V(f),\qquad
+ \mathbb E W_V(f)W_V(g)=\Re\int f\overline g V,
+\]
+there are bounded Lipschitz functions of finitely many smooth compactly
+supported symmetric tests whose maximum risk for \(\sqrt\pi H(x)\)
+is at most \(P(x)^2\mathcal G_s+\varepsilon\), for each
+\(\varepsilon>0\).
+\end{lemma}
+
+\begin{proof}
+For any canonical test \(f\), the observation \(X_V(f/P_1)\) has
+exactly the canonical covariance and mean \(\int fF_1\). Apply
+Lemma~\ref{lem:can-compact} with tolerance \(\varepsilon/(2P(x)^2)\)
+and multiply its decision by \(P(x)\). If necessary, approximate the
+resulting tests \(f/P_1\) in \(L^2(V\,dy)\) by smooth compactly
+supported symmetric tests. This costs arbitrarily little by the same
+coupling estimate, since \(\int |H_1|^2/V=\|F_1\|_2^2\) is uniformly
+bounded. The weighted test approximation follows from continuity and
+strict positivity of \(V\) on compact intervals.
+\end{proof}
+
+For the regularized envelopes used below the outer multiplier has
+\(\log|P|\) equal to the harmonic extension of \(\log L\) and
+\(\tfrac12\log V\). Its scale is therefore
+\begin{equation}\label{eq:can-outer-scale}
+ P(x)^2=\exp\left\{\int_{\mathbb R}P_0^{\rm harm}(y)\log L(y)^2\,dy
+                       +\int_{\mathbb R}P_1^{\rm harm}(y)\log V(y)\,dy\right\},
+\end{equation}
+where \(P_j^{\rm harm}\) are harmonic-measure densities at \(x\).
+No equality between an infinite-dimensional minimax value and a
+finite-prior supremum is needed in these lemmas.
+
+\section{Gaussian lower experiments with a prescribed smooth intensity profile}
+\label{sec:gl-profile}
+
+The exponential baseline of \cite{Rate} is not needed for the local experiment. A
+spectral-measure argument supplies the information asymptotics for a
+general positive baseline, including regularizations of the profile
+which maximizes the adaptive upper bound. This is an embedded-experiment
+lower theorem. It is not a global equivalence theorem for arbitrary
+discrete distributions.
+
+\subsection{The baseline and the admissible first-carrier perturbations}
+
+Fix a bounded continuous function \(B:[0,\infty)\to(0,\infty)\) such that
+\begin{equation}\label{eq:gl-B}
+ \int_0^\infty(1+v^2)B(v)\,dv<\infty,
+ \qquad B(v)\ge C_B e^{-gv}\quad(v\ge0)
+\end{equation}
+for some \(C_B,g>0\). Write
+\[
+ B_0=\int B(v)\,dv,\qquad \mu=\int vB(v)\,dv>0.
+\]
+Fix finitely many real rational functions \(r_j\), \(1\le j\le q\),
+whose poles lie in \(\{\Re z\ge\beta_0\}\) for some \(\beta_0>0\), and
+which satisfy \(r_j(z)=O(|z|^{-2})\) at infinity. Fix \(a_j>g\) and fixed real offsets \(q_j\), and put
+\[
+ f_{j,c}(z)=r_j(z)\exp\{(c+q_j)/(z-a_j/c)\},\qquad
+ \tau_{j,c}=f_{j,c}(0).
+\]
+Let \(G_{j,c}\) be the real inverse Laplace density of \(f_{j,c}\),
+supported on \([0,\infty)\). Define
+\begin{align}
+ \pi_{0,c}&=(1-B_0/c)\delta_0+c^{-2}B(x/c)\mathbf1_{x>0}\,dx,
+ \label{eq:gl-baseline}\\
+ \pi_{u,c}&=\left(1-c^{-3/2}\sum_j u_j\tau_{j,c}\right)\pi_{0,c}
+             +c^{-3/2}\sum_j u_jG_{j,c}(x)\,dx.
+ \label{eq:gl-perturbation}
+\end{align}
+For \(v>0\), set
+\[
+ T_j(v)=\frac{e^{-a_jv-iq_j\sqrt v}r_j(i/\sqrt v)}{\sqrt\pi\,v^{3/4}},
+ \qquad
+ K_B=\left\{u\in\mathbb R^q:
+       \left|\sum_j u_jT_j(v)\right|\le B(v)\ \text{for every }v>0\right\}.
+\]
+
+\begin{lemma}\label{lem:gl-positivity}
+Suppose a compact set \(K\subset\mathbb R^q\) satisfies, for some
+\(\eta>0\),
+\begin{equation}\label{eq:gl-strict-positivity}
+ \sup_{u\in K,\ v>0}
+ \frac{|\sum_j u_jT_j(v)|}{B(v)}\le1-\eta.
+\end{equation}
+Then \eqref{eq:gl-perturbation} consists of positive probability
+measures for all sufficiently large \(c\), uniformly over \(K\).
+Conversely, if a fixed vector \(u\notin K_B\), its continuous density
+in \eqref{eq:gl-perturbation} is negative somewhere for all sufficiently
+large \(c\). This converse concerns exactly the displayed smooth-baseline,
+first-carrier family; adding further harmonics changes the family.
+\end{lemma}
+
+\begin{proof}
+For every fixed \(h\) with \(0<h<\min_j a_j\), the contour proof in \cite{Rate} of
+the inverse-transform envelope extends to these rational amplitudes and gives
+\begin{equation}\label{eq:gl-input-uniform}
+ \sup_{v\ge0}e^{hv}
+ \left|\sqrt c\,G_{j,c}(cv)
+ -\Re\left\{T_j(v)e^{-i(2c\sqrt v+\pi/4)}\right\}\right|\longrightarrow0.
+\end{equation}
+At zero the displayed amplitude is defined by continuity. Here are the
+estimates needed for the extension. On the line \(h/c+i\omega\), the
+rational factor and its first derivative are bounded by
+\(C/(1+\omega^2)\) and \(C/(1+|\omega|^3)\), respectively. With
+\(\delta=a_j-h>0\), the real exponential factor is
+\(\exp\{-\delta(1+q_j/c)/(\omega^2+(\delta/c)^2)\}\). On a dyadic interval
+\([R,2R]\), \(R\ge2\delta/c\), the supremum plus total variation of
+the full amplitude is at most
+\[
+ C\frac{1+R^{-2}}{1+R^2}e^{-\kappa/R^2},
+\]
+and the absolute phase curvature is at least \(c/(32R^3)\).
+The resulting second-derivative estimates are summable. The central
+interval is exponentially small in \(c^2\). Replacing the amplitude
+by \(r_j(i\omega)e^{-\delta/\omega^2-iq_j/\omega}\) and the phase by
+\(-c(v\omega+1/\omega)\) incurs \(O(c^{-1})\) error in the unscaled
+Fourier integral, uniformly in \(v\). Ordinary stationary phase at
+\(\omega=\pm v^{-1/2}\) gives \eqref{eq:gl-input-uniform} on compact
+subintervals of \((0,\infty)\). On \(|\omega|\le R\) in the fixed-amplitude integral, for
+\(0\le v\le1/(2R^2)\) integration by parts gives \(O_R(c^{-1})\),
+since \(|v-\omega^{-2}|\ge1/(2\omega^2)\) and the amplitude vanishes
+to all orders at zero. The large-frequency tail is
+\(O(c^{-1/2}R^{-1/2})\), uniformly as \(v\downarrow0\). For large
+\(v\), shift instead to \(h'/c\), \(h<h'<a_j\), to obtain the
+bound \(C c^{-1/2}e^{-h'v}\). These endpoint estimates prove the
+global assertion. The support and Laplace inversion statements follow
+from the same integrable contour bounds and shifting the contour to
+the left for negative arguments.
+
+Take \(h=g\). Since \(B\ge C_Be^{-gv}\), the error in
+\eqref{eq:gl-input-uniform} divided by \(B(v)\) tends uniformly to zero.
+At \(x=cv\), multiplying the continuous density in
+\eqref{eq:gl-perturbation} by \(c^2\) gives
+\[
+ (1-o(1))B(v)+\Re\left\{\sum_j u_jT_j(v)
+                   e^{-i(2c\sqrt v+\pi/4)}\right\}+o(B(v)).
+\]
+The atom at zero is positive for large \(c\), and the correction by
+\(\tau_{j,c}\) makes total mass exactly one. This proves positivity.
+If \(u\notin K_B\), choose \(v_0>0\) where the modulus strictly exceeds
+\(B(v_0)\). By changing \(v_0\) by \(O(c^{-1})\), the phase can be
+made to align with the negative of the nonzero complex amplitude.
+Continuity and \eqref{eq:gl-input-uniform} then make the density negative.
+\end{proof}
+
+\subsection{A spectral measure avoids the turning-point asymptotics}
+
+Let
+\[
+ g_{j,c,m}=\int_0^\infty e^{-x}\frac{x^m}{m!}G_{j,c}(x)\,dx,
+ \qquad
+ Q_{j,c}(z)=\sum_{m\ge0}g_{j,c,m}z^m
+ =r_j(z-1)\exp\{(c+q_j)/(z-1-a_j/c)\}.
+\]
+For \(x\in\mathbb R\), write
+\[
+ v_x=\frac{1+x^2}{4},\qquad z_x=\frac{2i}{x-i},\qquad
+ F_j(x)=r_j(z_x)\exp\{a_j(1-x^2+2ix)/4-q_j(1+ix)/2\}.
+\]
+Define a real symmetric matrix-valued measure \(\nu\) by
+\begin{equation}\label{eq:gl-limit-measure}
+ \int\varphi(v)\,d\nu_{jk}(v)
+ =\frac1\pi\int_{\mathbb R}
+   \frac{\varphi(v_x)\Re\{F_j(x)\overline{F_k(x)}\}}{1+x^2}\,dx.
+\end{equation}
+It is positive semidefinite as a matrix measure, supported on
+\([1/4,\infty)\), and has no atom at \(1/4\).
+
+\begin{lemma}\label{lem:gl-spectral}
+The real matrix measures
+\[
+ \nu_{c,jk}=e^c\sum_{m\ge0}g_{j,c,m}g_{k,c,m}\delta_{m/c}
+\]
+converge weakly to \(\nu\). Moreover, for every
+\(h<2\min_j a_j\),
+\begin{equation}\label{eq:gl-mgf}
+ \int e^{hv}\,d\nu_{c,jk}(v)
+ \longrightarrow \int e^{hv}\,d\nu_{jk}(v).
+\end{equation}
+Consequently convergence also holds against continuous functions
+bounded in absolute value by \(C e^{hv}\), provided
+\(h<2\min_j a_j\).
+\end{lemma}
+
+\begin{proof}
+For \(r_c=e^{h/(2c)}\), cross-Parseval gives
+\[
+ \int e^{hv}\,d\nu_{c,jk}(v)
+ =\frac{e^c}{2\pi}\int_0^{2\pi}
+    Q_{j,c}(r_ce^{i\theta})\overline{Q_{k,c}(r_ce^{i\theta})}\,d\theta.
+\]
+For fixed \(\theta\ne0\), set \(x=\cot(\theta/2)\). The limiting
+exponent is
+\[
+ \frac{(a_j+a_k)(1-x^2)}4
+ +\frac{i(a_j-a_k)x}2+\frac{h(1+x^2)}4
+ -\frac{q_j+q_k}2-\frac{i(q_j-q_k)x}2.
+\]
+The Jacobian is \(2/(1+x^2)\), giving precisely the right side of
+\eqref{eq:gl-mgf}. Dominated convergence is justified directly on the
+circle. For the diagonal term put \(A=1+a_j/c\). Since \(r_c<A\)
+for sufficiently large \(c\),
+\[
+ c+2(c+q_j)\Re\frac1{r_ce^{i\theta}-A}
+ \le c-\frac{2(c+q_j)}{r_c+A}=O(1),
+\]
+uniformly in \(\theta\). The rational factors are uniformly bounded
+on these circles. Cross terms are bounded by diagonal terms.
+
+For every real vector \(u\), the measure \(u^\top\nu_cu\) is positive.
+Convergence of its total mass and of its Laplace transforms, together
+with a bounded positive exponential moment, proves weak convergence
+and identifies the limit uniquely. Polarization yields the matrix
+assertion. To handle a test function of growth \(e^{hv}\), choose
+\(h'\in(h,2\min a_j)\). The \(h'\)-moment bounds give uniformly
+negligible weighted tails, and compact truncation finishes the proof.
+In particular the square-root singularity at \(v=1/4\), created by
+the map \(x\mapsto v_x\), is handled by a measure limit rather than
+by nonuniform pointwise coefficient estimates.
+\end{proof}
+
+\subsection{Exact information and the local Gaussian experiment}
+
+Let \(q_{u,c}\) be the mixed-Poisson law associated with \(\pi_{u,c}\),
+and put
+\[
+ \ell_{j,c}(m)=c^{-3/2}
+      \left\{\frac{g_{j,c,m}}{q_{0,c}(m)}-\tau_{j,c}\right\}.
+\]
+Thus \(q_{u,c}=q_{0,c}(1+u^\top\ell_c)\) and \(E_0\ell_c=0\).
+Define the positive semidefinite matrix
+\begin{equation}\label{eq:gl-H}
+ H_{B,jk}=\int\frac{d\nu_{jk}(v)}{B(v)}
+ =\frac1\pi\int_{\mathbb R}
+ \frac{\Re\{F_j(x)\overline{F_k(x)}\}}{(1+x^2)B(v_x)}\,dx.
+\end{equation}
+
+\begin{lemma}\label{lem:gl-information}
+Under \eqref{eq:gl-B},
+\[
+ c e^c E_0[\ell_c\ell_c^\top]\longrightarrow H_B,
+ \qquad
+ \max_j\|\ell_{j,c}\|_\infty=O(\sqrt c\,e^{-c/2}).
+\]
+\end{lemma}
+
+\begin{proof}
+For \(m\ge1\), the gamma integral gives the exact identity
+\[
+ c^2 q_{0,c}(m)=E\{B(Z_{m+1}/c)\},\qquad
+ Z_{m+1}\sim\operatorname{Gamma}(m+1,1).
+\]
+Boundedness and continuity of \(B\), and gamma concentration, imply
+\(c^2q_{0,c}(m)=B(m/c)+o(1)\), uniformly for \(1\le m\le Mc\)
+for each fixed \(M\). On this interval \(B\) has a positive minimum.
+For all \(m\ge1\),
+\[
+ q_{0,c}(m)\ge C_B c^{-2}(1+g/c)^{-m-1}.
+\]
+It follows that replacing \((c^2q_{0,c}(m))^{-1}\) by \(B(m/c)^{-1}\)
+in the spectral sum changes its value by \(o(1)\) on compact intervals.
+The tails are dominated by \(C e^{gm/c}\); choose an exponential moment
+with parameter strictly between \(g\) and \(2\min a_j\) in
+Lemma~\ref{lem:gl-spectral}. This makes the tails uniformly negligible.
+The zero cell satisfies \(e^cg_{j,c,0}^2\to0\), and
+\(\tau_{j,c}\) is exponentially small in \(c^2\). Since
+\[
+ E_0\ell_{j,c}\ell_{k,c}
+ =c^{-3}\left\{\sum_{m\ge0}
+        \frac{g_{j,c,m}g_{k,c,m}}{q_{0,c}(m)}
+               -\tau_{j,c}\tau_{k,c}\right\},
+\]
+the covariance limit follows.
+
+For the score bound, use Cauchy's coefficient estimate on
+\(|z|=1+g/c\). This circle remains inside every singularity because
+\(g<a_j\), and gives
+\[
+ |g_{j,c,m}|\le C e^{-c/2}(1+g/c)^{-m}.
+\]
+The geometric lower bound for \(q_{0,c}\) proves the assertion for
+\(m\ge1\). At zero, \(q_{0,c}(0)\to1\), so the same bound holds.
+\end{proof}
+
+\begin{theorem}\label{thm:gl-general-baseline}
+Fix \(s>2\), \(d\in\mathbb R\), and a compact coefficient set \(K\)
+satisfying \eqref{eq:gl-strict-positivity}. Set
+\[
+ c_n=\log n-\log\log n+d,\qquad
+ k_n=\left\lceil\frac{n+\sqrt n(\log n)^2}{\mu}\right\rceil,
+ \qquad I_d=\frac{e^{-d}}\mu H_B.
+\]
+The experiment of \(k_n\) independent observations from \(q_{u,c_n}\)
+has the joint likelihood-ratio limit
+\[
+ \Delta\mid u\sim N(I_du,I_d),\qquad u\in K,
+\]
+uniformly on compact coefficient sets in the local asymptotic normality
+expansion. The vacancy target, centered at
+\(k_n\int e^{-sx}\pi_{0,c_n}(dx)\) and divided by
+\(n^{1-1/s}(\log n)^{-3/2+1/s}\), tends in squared mean to
+\begin{equation}\label{eq:gl-target}
+ \tau_{s,d}(u)=\frac{e^{-d/s}}\mu
+        \sum_j u_j e^{a_j/s^2-q_j/s}r_j(-s).
+\end{equation}
+Every fixed finite prior on \(K\) has convergent bounded squared-loss
+Bayes risk. Consequently, with
+\(A_n(s)=n^{2-2/s}(\log n)^{-3+2/s}\),
+\begin{equation}\label{eq:gl-minimax-lower}
+ \liminf_{n\to\infty}
+ \frac{R_{n,\lfloor(s-1)n\rfloor}}{A_n(s)}
+ \ge \inf_T\sup_{u\in K}
+ E_u\{T(\Delta)-\tau_{s,d}(u)\}^2.
+\end{equation}
+The same lower bound holds when the list of \(k_n\) possible species
+is supplied to the statistician. The analytic target limits and
+sampling-transfer errors are uniform for \(s\) in compact subsets of
+\((2,\infty)\).
+\end{theorem}
+
+\begin{proof}
+The information lemma and \(n e^{-c_n}/c_n\to e^{-d}\) give
+\(k_n E_0\ell_{c_n}\ell_{c_n}^\top\to I_d\), while the largest score
+is \(O(\log n/\sqrt n)\). Thus the multivariate triangular-array
+central limit theorem and Taylor expansion yield
+\[
+ \log L_{n,u}=u^\top\Delta_n-\tfrac12u^\top I_du+o_{P_0}(1),
+ \qquad\Delta_n\Rightarrow N(0,I_d),
+\]
+uniformly on \(K\), where \(\Delta_n\) is the sum of the one-cell
+scores. Indeed the empirical second-moment matrix concentrates about
+its expectation by the vanishing maximum score times the bounded total
+second moment; the same maximum score makes the sum of third-order
+remainders negligible. Likelihood-ratio second moments are bounded by
+\(\exp\{u^\top I_du+o(1)\}\). Joint likelihood-ratio convergence and
+uniform integrability imply convergence of bounded-loss Bayes risks
+for every finite prior. Explicitly, for weights \(p_i\), likelihood
+ratios \(L_i\) and bounded targets \(t_i\), subtract from \(\sum p_it_i^2\)
+the null expectation of \((\sum p_iL_it_i)^2/\sum p_iL_i\); the ratio
+is bounded by \(\max t_i^2\sum p_iL_i\), and the limiting denominator
+is positive almost surely.
+
+The perturbed intensity laws have mean \(\mu+O(e^{-\kappa c^2})\)
+for some \(\kappa>0\) and second moment \(O(c)\), uniformly on \(K\).
+This follows from the inverse envelope, domination by a fixed multiple
+of the baseline, and differentiating the mass corrections. Draw
+\(k_n\) independent latent intensities \(\xi_i\), set \(S=\sum_i\xi_i\)
+and \(p_i=\xi_i/S\) when \(S>0\), using a fixed point mass when
+\(S=0\). Disclose the candidate species list. The sum of the Poisson
+observations has mean \(n+\sqrt n(\log n)^2+O(1)\), variance
+\(O(n\log n)\), and is less than \(n\) with probability
+\(O((\log n)^{-3})\). Conditional on the intensities and on a sufficient
+sum, the first \(n\) labels in a uniform ordering of the observed
+multiset are iid from \(p\). On failure output a fixed tuple. Coupling
+with an iid sample on the failure event bounds the total-variation
+distance to the fixed-sample prior experiment by that probability.
+
+For \(L=n+\lfloor(s-1)n\rfloor\), predicting \(U_{n,L-n}\) is
+equivalent to predicting the vacancy count \(V=k_n-D_L\), since
+\(V=k_n-D_n-U_{n,L-n}\) and \(D_n\) is observed. Its conditional
+variance is at most \(k_n\), by nonpositive covariance of vacancy
+indicators. Its conditional mean differs from \(\sum_i e^{-s\xi_i}\)
+by at most \(C+|L-sS|\): for \(S>0\), first replace
+\((1-p_i)^L\) by \(e^{-Lp_i}\), with total error \(O(1)\) since
+\(0\le e^{-Lp}-(1-p)^L\le C Lp^2e^{-Lp}\) for \(p\le1/2\)
+and the remaining atom contributes at most one. Then use the
+Lipschitz constant one of \(e^{-u}\) on the positive half-line.
+At \(S=0\) the same bound holds directly. The independent bounded
+summands \(e^{-s\xi_i}\) have total variance at most \(k_n\), and
+\(\E(L-sS)^2=O(n(\log n)^4)\). Consequently, with
+\(v_{u,n}=k_n\int e^{-sz}\pi_{u,c_n}(dz)\),
+\[
+ \E(V-v_{u,n})^2=O(n(\log n)^4)=o(A_n(s)).
+\]
+Finally,
+\[
+ f_{j,c_n}(-s)=r_j(-s)
+   \exp\{-c_n/s+a_j/s^2-q_j/s+o(1)\}.
+\]
+After centering, \((v_{u,n}-v_{0,n})/\sqrt{A_n(s)}\) converges
+uniformly to \eqref{eq:gl-target}. The mass corrections are negligible.
+For each finite prior center and scale any vacancy decision in the
+same way, and project it onto a fixed interval containing the limiting
+targets in its interior. This reduces the deterministic-target loss for
+all sufficiently large \(n\), making the loss bounded before the
+observation-law comparison. The difference between deterministic and
+random-target root risks is \(o(1)\) by the preceding second-moment
+bound. Thus every finite prior in the limiting Gaussian experiment
+supplies a lower bound. Their supremum equals minimax risk on the
+compact Gaussian parameter set by finite nets, projection and the
+argument of Lemma~\ref{lem:can-compact}, also when the information
+matrix is singular. The analytic and transfer estimates hold uniformly
+for \(s\) on compact subintervals of \((2,\infty)\).
+\end{proof}
+
+\subsection{Strip form of the information operator}
+
+The geometry becomes simpler with \(w=-1/z\). Write
+\[
+ \rho(v)=vB(v)/\mu,\qquad
+ \mathcal F_u(w)=\sum_j u_j e^{a_jw^2-q_jw}r_j(-1/w),\qquad
+ \mathcal H_u(w)=\frac{e^{-dw}\mathcal F_u(w)}{\sqrt\pi\mu}.
+\]
+The smooth-baseline positivity restriction, Gaussian information norm,
+and target become respectively
+\begin{align}
+ |\mathcal H_u(i\sqrt v)|&\le\rho(v)v^{-1/4},\label{eq:gl-strip-left}\\
+ u^\top I_du
+ &=\int_{1/4}^\infty
+ \frac{|\mathcal H_u(1/2+i\sqrt{v-1/4})|^2}
+      {\rho(v)\sqrt{4v-1}}\,dv,\label{eq:gl-strip-right}\\
+ \tau_{s,d}(u)&=\sqrt\pi\,\mathcal H_u(1/s).
+ \label{eq:gl-strip-target}
+\end{align}
+These identities are exact for the limiting finite-carrier experiment.
+They make its relation to the strip continuation bound explicit.
+Passing to a larger analytic function class requires a separate
+approximation theorem preserving the weighted positivity constraint;
+no such density or global recovery assertion is implicit here.
+
+\section{The sharp positivity radius with invisible harmonics}
+\label{sec:ih-positivity}
+
+The single-carrier constraint in Lemma~\ref{lem:gl-positivity} can be
+doubled. Higher harmonics provide the requisite positivity corrections;
+their effects on both the observation experiment and the prediction
+target vanish at the scale of interest. The correction may depend
+nonlinearly on the local parameter. This is essential: positivity is
+required separately for each alternative.
+
+\begin{theorem}\label{thm:ih-double}
+Under \eqref{eq:gl-B}, fix the first carriers and notation of
+Theorem~\ref{thm:gl-general-baseline}. For every compact
+\(K\subset 2K_B\), the Gaussian lower bound
+\eqref{eq:gl-minimax-lower}, with exactly the same information matrix
+\(I_d\) and target \(\tau_{s,d}\), holds. In particular the first
+amplitude constraint for the lower experiment becomes
+\begin{equation}\label{eq:ih-double}
+ \left|\sum_j u_j T_j(v)\right|\le 2B(v)\qquad(v>0).
+\end{equation}
+Every compact set satisfying this inequality with a uniform strict
+margin is realized by adding finitely many higher harmonics to the
+latent intensity priors. Conversely, no fixed finite harmonic completion
+with this baseline and continuous limiting amplitudes can violate
+\eqref{eq:ih-double}. This last assertion concerns the closure of the
+specified harmonic family, not a characterization of arbitrary
+sequences of discrete laws.
+\end{theorem}
+
+\subsection{Input amplitudes and negligible observation effects}
+
+Fix an integer \(k\ge2\), a real offset \(q'\), and \(a>g\). Put
+\[
+ R(z)=(1-z)^{-2},\qquad
+ f_{k,q',c}(z)=R(z)\exp\{(k^2c+q')/(z-a/c)\}.
+\]
+Let \(G_{k,q',c}\) be its inverse density. Write
+\(\theta_c(v)=2c\sqrt v\) and
+\[
+ D_{k,q'}(v)=
+ \frac{e^{-i\pi/4}\sqrt{k}\,e^{-av}}{\sqrt\pi\,v^{3/4}}
+ R(ik/\sqrt v)e^{-iq'\sqrt v/k}.
+\]
+The uniform inverse formula \eqref{eq:gl-input-uniform}, applied with
+\(c'=k^2c\), \(a'=k^2a\), \(h'=k^2g\), and \(v'=v/k^2\), gives
+\begin{equation}\label{eq:ih-uniform-input}
+ \sup_{v\ge0}e^{gv}
+ \left|\sqrt c\,G_{k,q',c}(cv)
+   -\Re\{D_{k,q'}(v)e^{-ik\theta_c(v)}\}\right|\longrightarrow0.
+\end{equation}
+The substitution supplies the factor \(\sqrt{k}\), including the
+change from \(\sqrt{c'}\) to \(\sqrt c\). Every such amplitude divided
+by \(B\) is continuous and vanishes at zero and infinity.
+
+For the Poisson counts, Cauchy's bound on \(|z|=1+g/c\) gives
+\[
+ |[z^m]f_{k,q',c}(z-1)|
+ \le C e^{-k^2c/2}(1+g/c)^{-m}.
+\]
+Indeed, with \(A=1+a/c\) and \(r=1+g/c<A\),
+\(\Re\{(z-A)^{-1}\}\le-1/(r+A)\) on the circle, and the rational
+factor is uniformly bounded. By \eqref{eq:gl-B},
+\(q_{0,c}(m)\ge C_B c^{-2}(1+g/c)^{-m-1}\) for all \(m\ge0\).
+The mass correction \(f_{k,q',c}(0)\) and its first derivative at zero
+are \(O(e^{-\kappa c^2})\) for some \(\kappa>0\). Consequently the
+higher-harmonic contribution to the one-cell likelihood ratio relative
+to \(q_{0,c}\), including the factor \(c^{-3/2}\) and the mass
+correction, is uniformly \(O(\sqrt c\,e^{-k^2c/2})\).
+For \(c=c_n\),
+\begin{equation}\label{eq:ih-invisible}
+ k_n\sqrt{c_n}\, e^{-k^2c_n/2}=o(1)\qquad(k\ge2).
+\end{equation}
+Thus even the uniform sum of the absolute likelihood-ratio corrections
+vanishes. In particular, since the uncorrected one-cell ratios
+\(1+u^\top\ell_c\) are uniformly \(1+o(1)\), the joint log likelihood
+changes by \(o(1)\). This comparison is valid even when the
+uncorrected latent density is signed: its mixed count law is positive
+for large \(c\) by the score bound in Lemma~\ref{lem:gl-information}.
+At the target,
+\[
+ f_{k,q',c}(-s)=R(-s)
+ \exp\{-k^2c/s+k^2a/s^2-q'/s+o(1)\}=o(e^{-c/s}).
+\]
+All these conclusions hold for any fixed finite collection of such
+carriers with bounded real coefficients, uniformly for \(s\) on compact
+subsets of \((2,\infty)\).
+
+\subsection{Approximating arbitrary higher-harmonic phases}
+
+For fixed \(k\ge2\), the real linear span of
+\(D_{k,q'}(v)/B(v)\), \(q'\in\mathbb R\), is uniformly dense in
+\(C_0((0,\infty);\mathbb C)\), viewed as a real normed space.
+To see this, put \(y=\sqrt v\) and
+\(W(y)=D_{k,0}(y^2)/B(y^2)\). This is continuous, nowhere zero for
+\(0<y<\infty\), and tends to zero at both endpoints. Given a target
+function, first cut it off to a compact subinterval, making arbitrarily
+small uniform error. Divide the cutoff by \(W\) there, extending by zero
+off its support. Extend the quotient to the negative axis by conjugate
+reflection. Approximate this continuous compactly supported function
+uniformly by a smooth compactly supported function \(h\) with
+\(h(-y)=\overline{h(y)}\), for instance by convolution with a real even
+mollifier. Multiplication by bounded \(W\) preserves the approximation.
+
+With the convention \(h(y)=\int \widehat h(\xi)e^{-i\xi y}\,d\xi\),
+the Fourier density is real and integrable. Truncate its tails in
+\(L^1\), partition the remaining finite interval and replace each piece
+by an atom at any point of the piece with mass equal to its signed
+integral. The resulting finite exponential sums converge uniformly on
+any prescribed compact \(y\)-interval; their total absolute coefficient
+sum is at most \(\|\widehat h\|_1\). Choosing the compact interval
+first so that \(W\) is small outside it proves uniform convergence
+after multiplication by \(W\) on the full positive axis. Each atom at
+\(\xi\) is exactly the offset \(q'=k\xi\). In particular no complex
+coefficient is required in a real inverse density.
+
+\subsection{Positive completion and sharpness}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ih-double}]
+Suppose first that
+\(A_u(v)=e^{-i\pi/4}\sum_j u_jT_j(v)\) satisfies
+\( |A_u(v)|\le 2(1-\eta)B(v)\) for some fixed \(0<\eta<1\).
+Choose a fixed \(N\ge2\) so large that, for
+\(w_k=1-k/(N+1)\), one has \((1-\eta)/w_1\le 1-\eta/2\).
+The Fej\'er kernel
+\[
+ F_N(t)=\frac1{N+1}\left|\sum_{j=0}^N e^{ijt}\right|^2
+       =1+2\sum_{k=1}^N w_k\cos(kt)
+\]
+is nonnegative and has mean one. With
+\(\lambda=|A_u|/(2w_1 B)\) and \(\chi=\arg A_u\), the polynomial
+\begin{align*}
+ B(v)\{1-\lambda+\lambda F_N(t-\chi)\}
+ &= B(v)+\Re\{A_u(v)e^{-it}\}
+          +\sum_{k=2}^N\Re\{C_{k,u}(v)e^{-ikt}\},\\
+ C_{k,u}(v)&=\frac{w_k}{w_1}|A_u(v)|e^{ik\chi}
+\end{align*}
+is at least \(\eta B(v)/2\) for every \(t\). At zeros of \(A_u\) put
+\(C_{k,u}=0\). The ratios \(C_{k,u}/B\) are continuous, vanish at both
+endpoints, and depend continuously on \(u\) in the uniform norm.
+Indeed \(A_u/B\) is a finite linear combination in \(C_0\), and
+\(z\mapsto |z|e^{ik\arg z}\), extended by zero, is uniformly
+continuous on every bounded disk.
+
+By the approximation just proved, for every \(k\ge2\) in the sum one
+can approximate \(C_{k,u}/B\) by a finite real linear combination of
+\(D_{k,q'}/B\), with error less than \(\eta/(8N)\) in uniform norm.
+Compactness of \(K\) allows a common finite list of offsets and uniformly
+bounded coefficients: choose a finite net in the compact family of
+ratios, approximate each net point, and use the nearest net point,
+with a fixed tie rule. Thus the aggregate phase approximation costs
+at most \(\eta B/8\) everywhere.
+
+Add the resulting finite linear combination of high carriers to
+\(\sum_j u_jG_{j,c}\) in \eqref{eq:gl-perturbation}, correcting total
+mass by the corresponding values of the transforms at zero. At
+\(x=cv\), the density multiplied by \(c^2\) equals the completed
+polynomial at \(t=\theta_c(v)\), with the preceding approximation error
+and an additional \(o(B(v))\) uniform in \(u,v\), by
+\eqref{eq:gl-input-uniform} and \eqref{eq:ih-uniform-input}. This
+proves positivity for large \(c\). The atom at zero is positive as
+well. The completed density is bounded above by a fixed multiple of
+\(c^{-2}B(v)\), its second moment is \(O(c)\), and the exponentially
+small mass and derivative corrections preserve the mean
+\(\mu+O(e^{-\kappa c^2})\). Equations \eqref{eq:ih-invisible} and the
+target estimate preserve every finite-prior Gaussian limit and the
+fixed-sample transfer from Theorem~\ref{thm:gl-general-baseline}.
+
+For the closed constraint, apply the strict-margin construction to
+\((1-\delta)K\) and then let \(\delta\downarrow0\). Every fixed finite
+Gaussian prior has continuous Bayes risk under this contraction, since
+the Gaussian shifts on the range of \(I_d\) converge in total variation
+and the targets are bounded. Supremizing over finite priors proves the
+claimed compact-set lower bound.
+
+Finally, a fixed finite harmonic completion with continuous limiting
+amplitudes must give a nonnegative trigonometric polynomial in every
+phase at every \(v>0\). Otherwise, varying \(v\) by \(O(c^{-1})\) to
+hit a negative phase contradicts positivity for large \(c\), by local
+uniformity of the expansions. Its zeroth Fourier coefficient is \(B(v)\)
+and its first coefficient has modulus \(|A_u(v)|/2\). The latter cannot
+exceed the former for a nonnegative polynomial, by the triangle
+inequality. This proves necessity of \eqref{eq:ih-double} in the stated
+class and finishes the proof.
+\end{proof}
+
+\section{Realization of finite canonical priors and the global lower bound}
+\label{sec:ih-canonical-lower}
+
+Use the canonical experiment of Section~\ref{sec:canonical}, with
+\(h=1/2\), \(x=1/s\) and the bilinear pairing convention there.
+For a positive profile density \(\rho\) with the regularity specified
+below, take the real-symmetric strip outer function \(P\), positive at
+\(x\), with boundary moduli
+\begin{equation}\label{eq:ih-canonical-P}
+ |P_0(y)|=2\rho(y^2)|y|^{-1/2},\qquad
+ |P_1(y)|^2=2\rho(y^2+1/4).
+\end{equation}
+By \eqref{eq:main-scale}, \(S_s(\rho)=P(x)^2\) for this outer function.
+
+\begin{theorem}\label{thm:ih-canonical-lower}
+For every fixed \(s>2\),
+\[
+ \liminf_{n\to\infty}
+ \frac{R_{n,\lfloor(s-1)n\rfloor}}{A_n(s)}
+ \ \ge\ S_s(\rho_*)\,\mathcal G_s.
+\]
+\end{theorem}
+
+\subsection{Boundary regularity of the profile multiplier}
+\label{sec:gl-outer-regularity}
+
+The Fourier approximation of strip extremizers requires an actual
+boundary regularity statement. The Sobolev space in the following lemma
+is \(W^{1,2}(\mathbb R)\), not the Hardy space with exponent one.
+
+\begin{lemma}\label{lem:gl-outer-sobolev}
+Let \(S=\{0<\Re w<h\}\), \(h=1/2\). Suppose \(B>0\) is smooth on
+\([0,\infty)\), the functions
+\(y\mapsto\log B(y^2)\) and
+\(y\mapsto\log B(y^2+1/4)\) have bounded first and second derivatives,
+and for some \(\kappa>0\), \(C,p<\infty\),
+\[
+ C^{-1}(1+v)^{-p}e^{-\kappa\sqrt{1+v}}
+ \le B(v)\le C(1+v)^p e^{-\kappa\sqrt{1+v}}.
+\]
+Write \(\mu=\int vB(v)\,dv\), \(\rho(v)=vB(v)/\mu\),
+and let \(H\) be the real-symmetric strip outer function with boundary moduli
+\[
+ |H(iy)|=2\rho(y^2)|y|^{-1/2},\qquad
+ |H(1/2+iy)|^2=2\rho(y^2+1/4).
+\]
+The left value at zero is interpreted by continuity.
+Then both boundary functions belong to \(W^{1,2}(\mathbb R)\).
+For every fixed \(\delta>0\), so do the boundary functions of
+\[
+ K_\delta(w)=H(w)\frac{(1+w)^2}{(w+\delta)^2}.
+\]
+The functions themselves decay exponentially as \(|\Im w|\to\infty\),
+uniformly throughout the closed strip. Their boundary derivatives have
+exponential decay up to polynomial factors at infinity. Near the left boundary point zero,
+\(|H(iy)|=O(|y|^{3/2})\) and \(|H'(iy)|=O(|y|^{1/2})\).
+\end{lemma}
+
+\begin{proof}
+Factor
+\[
+ \psi(w)=\left(\frac{w}{1+w}\right)^{3/2},\qquad H(w)=\psi(w)e^{U(w)},
+\]
+where the log modulus of \(\psi\) is the Poisson extension of its
+boundary logs (replace \(w\) in the numerator by \(w+\eta\), then
+let \(\eta\downarrow0\) by logarithmic integrability),
+using the analytic branch positive on the real interval \((0,h)\).
+The quotient \(w/(1+w)\) has positive real part in the right half-plane,
+so this branch is well-defined. The residual real boundary logs
+\(f_0(y)=\log|H(iy)/\psi(iy)|\) and
+\(f_1(y)=\log|H(h+iy)/\psi(h+iy)|\) are smooth. In fact,
+\[
+ f_0(y)=\log\frac{2B(y^2)}\mu+\frac34\log(1+y^2),
+\]
+and, with \(v=y^2+1/4\),
+\[
+ f_1(y)=\frac12\log B(v)-\frac14\log v
+       +\frac34\log(v+2)+\tfrac12\log(2/\mu).
+\]
+Both have bounded first and second derivatives and at most linear
+growth. Define \(u=\Re U\) by the strip Poisson integrals of \(f_0,f_1\).
+The integrals converge since their kernels decay exponentially. Choose
+the harmonic conjugate so that \(U\) is real on the real interval;
+the even boundary logs permit this normalization.
+For some \(\kappa'>0\), both residual boundary logs satisfy
+\(f_i(y)\le C-\kappa'|y|\). The strip Poisson kernels below have
+total mass one when added and uniformly bounded first absolute moments
+as \(x\) ranges over \((0,h)\): on \(|t|\le1\) use their masses, and
+on \(|t|>1\) use exponential decay. The inequality
+\(|y-t|\ge |y|-|t|\) therefore gives
+\(u(x,y)\le C'-\kappa'|y|\) throughout the strip. Multiplying by the
+bounded factor \(\psi\) and the bounded fixed rational factor for
+\(K_\delta\) yields the claimed interior decay.
+
+For completeness, the required boundary derivative estimate follows
+directly from the Poisson kernels
+\[
+ P_0(x,t)=\frac{\sin(\pi x/h)}{2h\{\cosh(\pi t/h)-\cos(\pi x/h)\}},
+ \qquad
+ P_1(x,t)=\frac{\sin(\pi x/h)}{2h\{\cosh(\pi t/h)+\cos(\pi x/h)\}}.
+\]
+Their masses are \(1-x/h\) and \(x/h\). At the left boundary, let
+\[
+ K_0(t)=\frac{\pi}{2h^2\{\cosh(\pi t/h)-1\}},\qquad
+ K_1(t)=\frac{\pi}{2h^2\{\cosh(\pi t/h)+1\}}.
+\]
+After subtracting the kernel masses and symmetrizing the local term,
+\begin{align*}
+ u_x(0,y)={}&\frac{f_1(y)-f_0(y)}h\\
+ &+\frac12\int_{\mathbb R}K_0(t)
+       \{f_0(y+t)+f_0(y-t)-2f_0(y)\}\,dt\\
+ &+\int_{\mathbb R}K_1(t)\{f_1(y-t)-f_1(y)\}\,dt.
+\end{align*}
+The second-difference integral is uniformly bounded: its numerator is
+\(O(t^2)\) near zero by the bound on \(f_0''\), while
+\(K_0(t)=O(t^{-2})\); for large \(|t|\), bounded first derivatives and
+exponential kernel decay suffice. The last integral is uniformly bounded
+by the Lipschitz bound on \(f_1\). The analogous formula holds at the
+right boundary. Since \(u_y=f_i'\) there, this proves
+\[
+ |U'(i y)|+|U'(h+i y)|\le C(1+|y|).
+\]
+The formulas follow as limits of the differentiated interior Poisson
+integrals; symmetric second differences provide a uniform integrable
+majorant near the local singularity.
+
+Near zero on the left boundary, \(e^U\) and \(U'\) are bounded, while
+\(\psi=O(|y|^{3/2})\) and \(\psi'=O(|y|^{1/2})\). Thus
+\(H'=H(U'+\psi'/\psi)\) has the stated local bound. On the right,
+all these quantities are locally bounded. At infinity, the imposed
+moduli give exponential decay for \(H\), and the displayed derivative
+bound gives the same decay up to polynomial factors for \(H'\).
+Therefore both lie in \(L^2\). The rational multiplier defining
+\(K_\delta\), and its derivative, are bounded on both boundary lines
+for fixed \(\delta>0\), which finishes the proof.
+\end{proof}
+
+\subsection{Approximation preserving the left constraint and right information}
+
+First suppose that \(\rho(v)=vB(v)/\mu\), \(\mu=\int vB(v)\,dv\),
+where \(B\) satisfies the smoothness, logarithmic derivative and
+exponential-in-\(\sqrt{1+v}\) tail conditions of
+Lemma~\ref{lem:gl-outer-sobolev}. In particular, for every \(g>0\)
+there is \(C_g>0\) such that \(B(v)\ge C_g e^{-gv}\).
+The strip identities \eqref{eq:gl-strip-right}--\eqref{eq:gl-strip-target}
+and the doubled constraint of Theorem~\ref{thm:ih-double} give the
+following exact geometry for finite carrier signals \(H\):
+\begin{equation}\label{eq:ih-carrier-geometry}
+ |H_0|\le |P_0|,\qquad
+ \|H\|_{\mathrm{obs}}^2
+   =\int_{\mathbb R}\frac{|H_1(y)|^2}{|P_1(y)|^2}\,dy,
+ \qquad T(H)=\sqrt\pi H(x).
+\end{equation}
+Indeed, substitution \(v=y^2+1/4\) on \(y>0\) gives the right norm,
+using symmetry for negative \(y\). Polarization gives the corresponding
+real inner products. The factor two on the left is the positivity
+completion, and the factor two in \(|P_1|^2\) comes from the two
+symmetric half-lines.
+
+\begin{lemma}\label{lem:ih-carrier-density}
+For every finite collection of canonical signals \(F\), the signals
+\(H=PF\) can be approximated by finite first-carrier signals
+\(H^{(m)}\) with a common finite list of carrier parameters at each
+stage, so that
+\[
+ |H^{(m)}_0|\le |P_0|,\qquad
+ \left\|H^{(m)}_1/P_1-F_1\right\|_2\longrightarrow0,
+ \qquad H^{(m)}(x)\longrightarrow P(x)F(x).
+\]
+Each approximation is over real coefficients. The finite lists are
+fixed before taking the sample-size limit.
+\end{lemma}
+
+\begin{proof}
+First smooth by vertical translation:
+\[
+ F_\tau(w)=\int_{\mathbb R}K_\tau(u)F(w+iu)\,du,
+\]
+where \(K_\tau\) is the centered Gaussian density of standard deviation
+\(\tau\). This preserves conjugation symmetry, boundedness and the left
+constraint, and gives bounded tangential derivatives on the closed
+strip by differentiating the kernel. As \(\tau\downarrow0\), the right
+trace converges in \(L^2\) by the approximate identity property; the
+target converges by continuity. It therefore suffices to consider a
+smoothed \(F\), writing \(H=PF\). Lemma~\ref{lem:gl-outer-sobolev}
+shows that both traces of \(H\) belong to \(W^{1,2}(\mathbb R)\), and
+\(H\) has uniform exponential decay up to polynomial factors on the
+closed strip.
+
+For fixed \(\delta,\varepsilon>0\), set
+\[
+ K(w)=H(w)\frac{(1+w)^2}{(w+\delta)^2},\qquad
+ D_\varepsilon(w)=e^{\varepsilon(w^2-h^2)}\frac{w^2}{(1+w)^2}.
+\]
+The product \(D_\varepsilon K\) is \(H\) multiplied by
+\(e^{\varepsilon(w^2-h^2)}(w/(w+\delta))^2\), which has modulus at most
+one throughout the closed strip and tends pointwise to one except at
+zero as \(\delta,\varepsilon\downarrow0\). The left constraint is
+preserved; the target and the right trace relative to \(P_1\) converge
+by dominated convergence. It remains to approximate this product for
+fixed \(\delta,\varepsilon\).
+
+The two traces of \(K\) lie in \(L^1\cap W^{1,2}\). Define
+\[
+ a_j(\xi)=\frac1{2\pi}\int_{\mathbb R}K_j(y)e^{-i\xi y}\,dy,
+ \qquad j=0,1.
+\]
+They are real by conjugation symmetry and belong to \(L^1\), by
+Cauchy--Schwarz and Plancherel applied to the functions and their first
+derivatives. Integrating \(K(w)e^{-\xi w}\) around rectangles in the
+strip, and using uniform vertical decay to discard the horizontal
+segments, proves \(a_1(\xi)=e^{h\xi}a_0(\xi)\). The same argument
+on intermediate lines and Fourier inversion give
+\begin{equation}\label{eq:ih-fourier-density}
+ K(w)=\int_{\mathbb R}a_0(\xi)e^{\xi w}\,d\xi,
+ \qquad \int_{\mathbb R}|a_0(\xi)|(1+e^{h\xi})\,d\xi<\infty.
+\end{equation}
+The contour shifts can equivalently be performed strictly inside the
+strip and then passed to the boundary by continuity and uniform decay.
+
+Truncate \eqref{eq:ih-fourier-density} to finite frequency intervals
+and replace the signed density on each partition interval by an atom
+at a point of that interval, of mass equal to its signed integral.
+With truncation radii increasing and mesh tending to zero, this gives
+finite sums \(K_m(w)=\sum_l d_l e^{\xi_l w}\) with real \(d_l,\xi_l\),
+converging uniformly on compact subsets of the closed strip. They are
+uniformly bounded on the whole strip: when the mesh is at most one,
+\(\sum_l|d_l|(1+e^{h\xi_l})\) is bounded by \(e^h\) times the
+weighted integral in \eqref{eq:ih-fourier-density}.
+
+On the left, \(|D_\varepsilon(iy)|/|P_0(y)|\) extends continuously by
+zero at zero and at infinity. Near zero it is \(O(|y|^{1/2})\) since
+\(B(0)>0\); at infinity the Gaussian damping dominates the inverse
+profile tail. On the right, \(|D_\varepsilon(h+iy)|/|P_1(y)|\) belongs
+to \(L^2\) by the same damping and positivity at finite heights.
+Consequently
+\[
+ \sup_{y\ne0}\frac{|D_\varepsilon(iy)(K_m(iy)-K(iy))|}{|P_0(y)|}
+ \longrightarrow0,\qquad
+ \left\|D_{\varepsilon,1}(K_{m,1}-K_1)/P_1\right\|_2
+ \longrightarrow0.
+\]
+Here \(D_{\varepsilon,1}\) and \(K_{m,1}\) denote right traces.
+The first convergence uses compact uniform convergence and vanishing of
+the multiplier at the endpoints; the second uses dominated convergence.
+The targets converge as well. Divide each approximant by one plus its
+left relative approximation error to restore the left bound exactly.
+All the approximants vanish at zero, as required there.
+
+Finally,
+\[
+ D_\varepsilon(w)K_m(w)
+ =e^{-\varepsilon h^2}\sum_l d_l e^{\varepsilon w^2+\xi_lw}
+             (1+1/w)^{-2}.
+\]
+These are precisely finite first-carrier signals in the strip
+parametrization, with \(d=0\), \(a_l=\varepsilon\), \(q_l=-\xi_l\),
+\(r_l(z)=(1-z)^{-2}\), absorbing the common scalar normalization into
+the real coefficients. Take any \(0<g<\varepsilon\) in
+\eqref{eq:gl-B}. For a finite collection take the union of the finite
+carrier lists, padding missing coefficients by zero. Successively
+removing the finite-sum, damping, cutoff and smoothing errors proves
+the lemma.
+\end{proof}
+
+\subsection{Finite priors and approximation of the maximizing density}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ih-canonical-lower}]
+For a fixed regular \(\rho\), choose any finite canonical prior and
+apply Lemma~\ref{lem:ih-carrier-density} to its support. By
+Theorem~\ref{thm:ih-double}, each resulting finite prior has a Gaussian
+Bayes risk which lower bounds the normalized species liminf. By
+\eqref{eq:ih-carrier-geometry}, the Gaussian shifts are isometric to
+unit white noise with means \(H^{(m)}_1/P_1\) in the stated test
+convention. Indeed their Gram matrices coincide by polarization,
+and the orthogonal complement of their finite-dimensional span is
+independent pure noise. Complex conjugation of all shift representers
+in the real Hilbert space leaves these Gram matrices unchanged.
+
+Convergence of these means in \(L^2\) implies total-variation convergence
+of the Gaussian laws, for example by the Gaussian relative entropy
+formula and Pinsker's inequality on the span of the two compared
+shifts. Limit and approximating targets lie in a common bounded interval
+for all sufficiently large \(m\); projection onto this interval permits
+bounded-loss comparison. The limiting targets are
+\(P(x)\sqrt\pi F(x)\), so the Bayes risks converge to \(S_s(\rho)\)
+times the canonical Bayes risk. Supremizing over finite canonical priors
+gives the lower bound \(S_s(\rho)\mathcal G_s\). No uniform prior-size
+limit or global equivalence of experiments has been assumed.
+
+To pass to \(\rho_*\), write
+\[
+ W=2\omega_0+\omega_1,\quad B_*(v)=\frac{\rho_*(v)}{2v},\qquad
+ B_{\mathrm{ref}}(v)=(1+v)^{-3/2}e^{-2\pi\sqrt{1+v}}.
+\]
+Choose smooth cutoffs \(0\le\chi_m\le1\) of compact support away from
+\(0,1/4\), tending pointwise to one for \(v>0\), \(v\ne1/4\), and set
+\[
+ B_m(v)=B_{\mathrm{ref}}(v)\exp\!\left\{
+     \chi_m(v)\log\frac{B_*(v)}{B_{\mathrm{ref}}(v)}\right\},
+ \qquad \mu_m=\int vB_m(v)\,dv,\qquad \rho_m(v)=vB_m(v)/\mu_m.
+\]
+At the excluded points take \(B_m=B_{\mathrm{ref}}\). Each \(B_m\)
+is positive and smooth, equals the reference outside a compact set,
+and satisfies all the conditions of Lemma~\ref{lem:gl-outer-sobolev}.
+The bound \(vB_m\le v(B_*+B_{\mathrm{ref}})\) gives
+\(\mu_m\to1/2\) by dominated convergence.
+
+The harmonic densities give \(B_*(v)\asymp v^{-3/2}\) at zero,
+\(B_*(v)\asymp(v-1/4)^{-1/2}\) on the right of \(1/4\), and
+\(B_*(v)\asymp v^{-3/2}e^{-2\pi\sqrt v}\) at infinity. On the left
+of \(1/4\) it has a finite positive limit. Thus
+\(W|\log(B_*/B_{\mathrm{ref}})|\) is integrable: at each finite
+singularity a square-root inverse times a logarithm is integrable,
+and the logarithmic ratio is bounded in the tail. Since
+\[
+ \log(\rho_m/\rho_*)
+ =(1-\chi_m)\log(B_{\mathrm{ref}}/B_*)-\log(2\mu_m),
+\]
+dominated convergence yields \(\int W\log(\rho_m/\rho_*)\to0\).
+Equation~\eqref{eq:main-scale} therefore gives
+\(S_s(\rho_m)\to S_s(\rho_*)\). Taking this limit after the preceding
+fixed-profile bounds proves the theorem.
+\end{proof}
+
+\section{Joint continuation errors and their observable differences}
+\label{sec:jc-joint}
+
+We now retain the oscillating bias itself and the cross-covariances of
+the continuation estimators. This yields a simultaneous Gaussian limit
+for every fixed finite collection of tests, with no regularity assumption
+on the underlying discrete distributions. The result is a statement about
+continuation statistics, not asymptotic sufficiency of those statistics.
+
+\subsection{An exactly linear family of statistics}
+
+Set \(w_*=1/s\), \(a_0=2+(s-2)/4\), and \(c=\log n-\log\log n\).
+For the base correction put
+\[
+ h_0(w)=\frac{r_0(-1/w)}{r_0(-s)},\qquad r_0(z)=\frac{z+2}{(1-z)^2}.
+\]
+Take real linear combinations of \(h_0\) and conjugation-symmetric
+functions \(h\) holomorphic on a neighborhood of the closed strip,
+vanishing at \(0\) and \(1/2\) and with Gaussian vertical decay on
+the strip for the function and its first two derivatives. This test
+space suffices for all the constructions below. The base itself is
+bounded on the strip and has the required boundary zeros.
+
+The weight need not be nonzero on the real segment. At each integration
+point \(a\in[a_0,s]\), use the linear correction
+\begin{equation}\label{eq:jc-correction}
+ h_a(w)=h(w)+\{h(w_*)-h(1/a)\}\frac{h_0(w)}{h_0(1/a)},
+ \qquad r_{h,a}(z)=h_a(-1/z).
+\end{equation}
+Then \(r_{h,a}(-a)=h(w_*)\) and \(h_s=h\). Define
+\[
+ T_n(h)=h(w_*)\widehat\theta_{\mathrm{lo}}
+ -\sum_{J\ge1}J\Phi_J\int_{a_0}^s e^{-c/a}
+                   A_{J-1}(c,a;r_{h,a})\,da,
+\]
+where \(\Phi_J\) counts labels observed exactly \(J\) times and
+\begin{align*}
+ A_{J-1}(c,a;r)&=\frac1{2\pi}\int_0^{2\pi}
+  \frac{r(e^{i\theta}-1)}{a+e^{i\theta}-1}
+  e^{iJ\theta+c/(1-e^{i\theta})}\,d\theta,\\
+ D_J(c,a;r)&=e^{-c/2}A_{J-1}(c,a;r),\\
+ K_{c,a}(\lambda;r)&=\frac1{2\pi}\int_{\R}
+  \frac{r(iy)}{a+iy}e^{i(\lambda y+c/y)}\,dy.
+\end{align*}
+Here the low-range estimator is
+\[
+ \widehat\theta_{\mathrm{lo}}=-\sum_{J\ge1}\Phi_J(-u_0)^J
+ \Pr\{\operatorname{Poi}((\log n)/(2u_0))\ge J\},\qquad u_0=a_0-1.
+\]
+It estimates \(\sum_i(e^{-\lambda_i}-e^{-a_0\lambda_i})\) with
+uniform risk \(O_s(n^{2-1/u_0})=o(A_n(s))\), by the smoothed
+Good--Toulmin estimate of \cite[Section 5]{Rate}. There is no weight
+denominator in this definition. The maps \(h\mapsto T_n(h)\) are exactly
+real-linear, and when \(h(w_*)=0\) the statistic is an observable
+difference with zero target.
+
+To check regularity, \(r_0\) is bounded near the tangent point, is
+\(O(1/z)\) at infinity, and has a simple zero at \(-2\). For any of the other tests, the weight \(h(-1/z)\) is
+\(O(1/z)\) at infinity and vanishes at \(-2\); near the tangent point
+\(z=0\) its boundary derivatives are bounded, since Gaussian decay in
+the strip dominates every fixed power of \(1/|z|\). In the cotangent
+coordinate on the circle this gives the same or stronger decay than
+for the rational base. The denominator in \eqref{eq:jc-correction} is uniformly
+separated from zero on the compact segment. Its derivative and the
+derivative of the scalar correction in \(a\) are bounded. Consequently
+the continuation identity, the stationary-phase estimates, and the
+endpoint expansion apply to \(r_{h,a}\) and to their \(a\)-derivatives
+with the same orders as for the rational base. Specifically we use the
+weighted contour identity, uniform coefficient bound, low-range risk
+and stationary-phase kernel proof of \cite[Sections 3--5 and 13]{Rate}.
+For clarity, the uniform orders needed are \(K_{c,a}=O(c^{-1/2})\)
+and \(D_J=O(J^{-1/2})\), also for their \(a\)-derivatives. They use
+only the stated amplitude and derivative bounds. The endpoint expansion
+in the integral over \(a\) follows by \(u=1/a-1/s\), with leading
+Jacobian \(s^2\).
+
+\subsection{The profile and its phase}
+
+Let \(X=[0,\infty]\) with the compactified topology. In the Poisson
+model the observed and future counts are independent Poisson cells with
+respective means \(np_i,(s-1)np_i\). Let \(U\) count labels with zero
+observed count and positive future count. Put \(\lambda_i=np_i\), \(v_i=\lambda_i/c\), and define
+\[
+ \mu_n=\sum_i p_i\delta_{v_i},\qquad
+ \zeta_n=\sum_i p_i e^{i(2c\sqrt{v_i}+\pi/4)}\delta_{v_i}.
+\]
+Every subsequence has a further subsequence on which
+\(\mu_n\Rightarrow\mu\) and \(\zeta_n\Rightarrow\zeta\) weakly as
+finite measures, with \(\mu\) a probability measure and
+\(|\zeta|\le\mu\). Indeed \(|\int f\,d\zeta_n|\le\int |f|\,d\mu_n\)
+for continuous complex-valued \(f\), and this domination passes to the
+limit. The same construction on a specified subset of labels gives a
+subprobability profile, with the same domination.
+
+Define the continuous complex kernels
+\begin{align}
+ (Lh)(v)&=\frac{s^2h(i\sqrt v)}
+             {\sqrt\pi\,v^{3/4}(s+i/\sqrt v)},\qquad v>0,
+          \label{eq:jc-left}\\
+ (Rh)(v)&=\frac{s^2h(1/2+i\sqrt{v-1/4})}
+             {\sqrt\pi\,(4v-1)^{1/4}(s+z_v)},\qquad v>1/4,
+          \label{eq:jc-right}\\
+ z_v&=-\frac1{2v}+i\frac{\sqrt{4v-1}}{2v}.\notag
+\end{align}
+Set \(Rh=0\) on \([0,1/4]\), and extend both kernels by zero at
+the endpoints \(0,\infty\). The simple boundary zeros of \(h_0\)
+give continuity also at the turning point for \(Rh\). Define
+\begin{align*}
+ m_\zeta(h)&=-\Re\int_X Lh\,d\zeta,\\
+ V_\mu(h,k)&=\int_X\Re\{Rh\,\overline{Rk}\}\,d\mu.
+\end{align*}
+
+\begin{theorem}\label{thm:jc-joint}
+Fix \(s>2\) and finitely many tests \(h_1,\ldots,h_q\) as above. For
+any sequence of discrete laws with \(\mu_n\Rightarrow\mu\),
+\(\zeta_n\Rightarrow\zeta\), the Poisson prediction errors
+\begin{equation}\label{eq:jc-errors}
+ E_n(h_j)=\frac{T_n(h_j)-h_j(w_*)U}{\sqrt{A_n(s)}}
+\end{equation}
+converge jointly in law and in first and second moments to the Gaussian
+vector with means \(m_\zeta(h_j)\) and covariance matrix
+\(V_\mu(h_j,h_k)\), allowing singular covariance. The same assertion
+holds for arbitrary deterministic subsets of labels, using the
+corresponding restricted statistics, target, and subprobability profiles.
+For a fixed bounded continuous function \(f\) of the zero-target
+coordinates, the squared risk of \(E_n(h_0)+f(E_n(h_1),\ldots,E_n(h_q))\)
+therefore converges to the corresponding Gaussian risk. Here the latter
+assertion assumes \(h_j(w_*)=0\) for \(j\ge1\).
+\end{theorem}
+
+\begin{proof}
+We give the proof also for a restricted subset, whose notation is
+suppressed. The continuation identity with \eqref{eq:jc-correction}
+and the endpoint expansion give the high-range normalized bias
+\[
+ -\frac{nc^{-3/2}e^{-c/s}}{\sqrt{A_n(s)}}
+ \sum_i p_i s^2\sqrt c\,K_{c,s}(\lambda_i;r_{h,s})+o(1),
+\]
+where the compact stationary-phase formula and its two endpoint bounds
+give, uniformly for \(v\ge0\),
+\[
+ s^2\sqrt c\,K_{c,s}(cv;r_{h,s})
+ =\Re\{(Lh)(v)e^{i(2c\sqrt v+\pi/4)}\}+o(1).
+\]
+The prefactor tends to one, so the limiting bias is \(m_\zeta(h)\).
+The low-range error and the fluctuation of \(U\) about its mean are
+uniformly negligible in normalized \(L^2\).
+
+For the high-range statistic, write \(H_{h,J}\) for its coefficient of
+\(\Phi_J\), with \(H_{h,0}=0\). Uniformly in \(J\ge1\),
+\begin{align*}
+ H_{h,J}&=-s^2c^{-1}e^{c(1/2-1/s)}J D_J(c,s;r_{h,s})+\Delta_{h,J},\\
+ |\Delta_{h,J}|&\le C_h\sqrt J\,c^{-2}e^{c(1/2-1/s)},
+ \qquad \frac{|H_{h,J}|}{\sqrt{A_n(s)}}\le C_h\sqrt{J/n}.
+\end{align*}
+The coefficient remainder has summed second moment \(o(A_n(s))\).
+The uniform stationary-phase variance formula, with the endpoint
+weight \(r_{h,s}\), now gives
+\begin{equation}\label{eq:jc-raw-second}
+ \frac{1}{A_n(s)}\sum_i E H_{h,N_i}^2
+ =\int_X|Rh|^2\,d\mu_n+o(1).
+\end{equation}
+This is a raw second-moment identity before subtraction of squared
+cell means. It follows from the uniform kernel limit, the coefficient
+remainder estimate, and Cauchy--Schwarz for the cross term. Applying it
+to \(h+k\) and \(h-k\) gives the corresponding raw cross-moment formula.
+
+To control the subtracted cell means, fix \(M<\infty\). For
+\(\lambda_i\le Mc\), the cellwise continuation identity yields
+\[
+ |E H_{h,N_i}|\le C_h\left\{
+       \min(1,\lambda_i)+\lambda_i c^{-3/2}e^{-c/s}\right\}.
+\]
+It follows that
+\[
+ \sum_{\lambda_i\le Mc}|E H_{h,N_i}|^2
+ \le C_h\{n+Mnc^{-2}e^{-2c/s}\}=o(A_n(s)).
+\]
+For \(\lambda_i>Mc\), the same sum is bounded by the corresponding
+raw second moments. Their normalized limsup is at most
+\(\sup_{v\ge M}|Rh(v)|^2\), by the uniform version of
+\eqref{eq:jc-raw-second} on subsets. This tends to zero as
+\(M\to\infty\). Polarization therefore gives precisely the centered
+covariance \(V_\mu\).
+
+For the central limit theorem, use the coefficient bound above and
+independence of the Poisson cells. For \(\lambda_i\le Mc\),
+\[
+ \sum_{\lambda_i\le Mc}
+ \frac{E|H_{h,N_i}-E H_{h,N_i}|^4}{A_n(s)^2}
+ \le C_h n^{-2}\sum_{\lambda_i\le Mc}(\lambda_i+\lambda_i^2)
+ \le C_h(1+Mc)/n\longrightarrow0.
+\]
+For the other cells their normalized total variance is uniformly small
+as \(M\to\infty\), by \eqref{eq:jc-raw-second}. The two estimates give
+the Lindeberg condition for every real linear combination of the tests.
+Countably many cells are allowed by truncation in second moment. Thus
+the centered vector converges to the claimed Gaussian law. Its first
+and second moments converge by the calculations above. In particular
+the squared coordinates are uniformly integrable; bounded continuous
+corrections preserve this property and hence their risks converge.
+\end{proof}
+
+\begin{corollary}\label{cor:jc-uniform}
+For each fixed finite collection of tests and bounded continuous
+correction, the difference between the normalized prediction risk and
+its finite-dimensional Gaussian counterpart at \((\mu_n,\zeta_n)\)
+tends to zero uniformly over the underlying discrete distribution and
+over deterministic subsets of labels.
+\end{corollary}
+\begin{proof}
+Otherwise take a violating sequence and pass to a subsequence along
+which the profile and phase measures converge weakly on \(X\).
+Theorem~\ref{thm:jc-joint} gives risk convergence along that subsequence.
+The Gaussian risk is continuous in these measures: its mean and
+covariance entries are continuous integrals and the Gaussian second
+moments converge, including at singular covariances. This contradicts
+the supposed violation.
+\end{proof}
+
+\section{Recovery from observable differences}\label{sec:recovery}
+
+We prove the upper bound on the leading constant. The main issue is
+that the phase measure need not be the trace of an analytic function,
+or even have a density. We use differences of continuation statistics
+to produce finitely many observations of a regularized analytic signal.
+The extra Gaussian noise used in this comparison is coupled to the
+base estimator; its contribution to the final error will be negligible.
+
+\subsection{The two boundary measures}
+
+In this section put \(a=1/2\), \(x=1/s\), and write \(g(w)=sw h(w)\)
+for a continuation test in Section~\ref{sec:jc-joint}. Our bilinear
+pairing is \(\langle f,H\rangle_{\rm bil}=\int_{\R} f(y)H(y)\,dy\), real for
+conjugate-symmetric arguments. Define
+\[
+ f_0(g)(y)=\frac{g(iy)}{2\sqrt\pi(x-iy)},\qquad
+ f_1(g)(y)=\frac{g(a+iy)}{2\sqrt\pi(a+iy-x)}.
+\]
+Cauchy's integral formula, with the right side of the strip traversed
+upwards, gives
+\begin{equation}\label{eq:rec-cauchy}
+ \sqrt\pi g(x)H(x)=\langle f_0(g),H_0\rangle_{\rm bil}+
+                     \langle f_1(g),H_1\rangle_{\rm bil}
+\end{equation}
+for bounded analytic signals \(H\) continuous on the closed strip
+and tests \(g\) with rapid vertical decay. Subscripts 0 and 1 denote
+values on the left and right boundaries, respectively.
+
+Fix a probability profile \(\mu\) on \([0,\infty]\). For the left
+boundary push its restriction to \(0<v<\infty\) symmetrically to
+\(\pm\sqrt v\), giving half the mass to each sign, and call the
+result \(m_0\). For the right boundary, similarly use \(1/4<v<\infty\)
+and \(\pm\sqrt{v-1/4}\), giving \(m_1\). The omitted endpoints give
+zero in the respective kernels. Set
+\begin{equation}\label{eq:rec-LV}
+ L(dy)=2|y|^{-3/2}m_0(dy),\qquad V(dy)=2|y|^{-1}m_1(dy).
+\end{equation}
+For \(\mu=\rho(v)\,dv+\mu_{\rm sing}\), their absolutely continuous
+parts have respective densities
+\[
+ L_\rho(y)=2\rho(y^2)|y|^{-1/2},\qquad
+ V_\rho(y)=2\rho(y^2+1/4).
+\]
+The changes of variables preserve singularity off the excluded endpoints.
+For the phase measure \(\zeta\), form the left pushforward as above,
+but conjugate the mass on the negative branch. Multiply it by
+\(-2|y|^{-3/2}\) to obtain a conjugate-symmetric complex measure \(Z\)
+with \(|Z|\le L\). More precisely, on the punctured height line
+we use locally finite measures and write \(Z=zL\) with measurable
+\(|z|\le1\), \(z(-y)=\overline{z(y)}\). Every supremum over \(Z\)
+below imposes this symmetry. These measures may have infinite variation near
+zero; all pairings below are absolutely integrable against the stated
+controls, or square integrable for the Gaussian noise.
+
+The joint limit of Section~\ref{sec:jc-joint} can now be written as
+\begin{equation}\label{eq:rec-location}
+ Y(g)=g(x)T-\int f_0(g)\,dZ + W(f_1(g)),
+ \qquad \operatorname{Cov}(W(f),W(k))=\Re\int f\overline{k}\,dV.
+\end{equation}
+Here \(T\) is only a formal common location: we use one statistic with
+coefficient one and corrections computed solely from zero-coefficient
+statistics. No distributional limit of the uncentered target is assumed.
+To check the factors, at positive height the kernels of the joint limit
+satisfy \(Lh=-2f_0(g)/y^{3/2}\) and \(Rh=\sqrt{2}f_1(g)/\sqrt y\)
+with the respective height changes. In particular \(g(w)=2\sqrt\pi
+(w-x)\psi(w)\) gives the observable difference
+\begin{equation}\label{eq:rec-D}
+ D(\psi)=\int \psi(iu)\,Z(du)+W(\psi(a+i\cdot)).
+\end{equation}
+We shall control the risk uniformly over all \(|Z|\le L\), including
+measures which do not arise as empirical phase limits.
+
+\subsection{Simulating a regularized analytic signal}
+
+For \(\delta>0\) set
+\[
+ M(w)=\left(\frac{w}{w+\delta}\right)^4
+       \left(\frac{a-w}{a-w+\delta}\right)^4
+       e^{\delta(w^2-a^2)}.
+\]
+It has modulus at most one on the closed strip and tends to one
+away from the two boundary zeros as \(\delta\downarrow0\).
+The finite measures \(|M_0|L\) and \(|M_1|^2V\) have Gaussian tails:
+each integrates \(e^{\delta y^2/2}\). For width \(\sigma>0\) let
+\(K_\sigma(z)=(2\pi\sigma^2)^{-1/2}\exp(-z^2/(2\sigma^2))\).
+Define the analytic signal
+\begin{equation}\label{eq:rec-H}
+ H(w)=\int K_\sigma(-iw-u)M(iu)\,Z(du).
+\end{equation}
+For fixed \(\delta,\sigma\), \(H\) and its first derivative are
+bounded by \(C e^{-c|\Im w|^2}\) throughout the closed strip, uniformly
+in \(Z\), for some \(c>0\). Indeed the modulus of the kernel at height
+\(y\) is at most \(e^{a^2/(2\sigma^2)}K_\sigma(y-u)\); use the Gaussian
+moment above and absorb the polynomial derivative factor by decreasing
+\(c\). The same estimates justify analyticity and conjugate symmetry.
+
+With \(j(y)=e^{-\sqrt{1+y^2}}\) and \(\varepsilon>0\) put
+\begin{equation}\label{eq:rec-envelopes}
+ l=K_\sigma*(|M_0|L)+\varepsilon j,\qquad
+ v_1=K_\sigma*(|M_1|^2V)+\varepsilon j.
+\end{equation}
+These even positive smooth functions satisfy \(|H_0|\le l\). Both
+have logarithms bounded in absolute value by \(C(1+|y|)\).
+For a finite collection of conjugate-symmetric smooth compact tests
+\(f\), also allowing a fixed test with Gaussian decay, take
+\[
+ \psi_f(w)=M(w)\int f(y)K_\sigma(y+i(w-a))\,dy.
+\]
+These are valid difference weights in Section~\ref{sec:jc-joint}:
+the convolution and its derivatives have Gaussian vertical decay on
+the closed strip and \(M\) enforces the boundary zeros. In particular the quotient
+\(2\sqrt\pi(w-x)\psi_f(w)/(sw)\) extends holomorphically across zero,
+vanishes to orders at least three and four at \(0\) and \(a\), and
+has the required derivative bounds, as does \(g_0/(sw)\) below. By Fubini,
+\begin{equation}\label{eq:rec-noise}
+ D(\psi_f)=\langle f,H_1\rangle_{\rm bil}+W(M_1(K_\sigma*f)).
+\end{equation}
+In particular the sign of the imaginary shift on the left is
+\(-ia\), the shift in \(H_1(y)\). Jensen's inequality gives
+\[
+ \int |M_1|^2|K_\sigma*f|^2\,dV
+ \le\int |f|^2[K_\sigma*(|M_1|^2V)]\,dy
+ \le\int |f|^2 v_1\,dy.
+\]
+The inequality holds for every real linear combination of the tests.
+Thus the difference of the covariance matrices is positive semidefinite.
+Adding an independent centered Gaussian vector with precisely this
+covariance simulates the finite collection
+\begin{equation}\label{eq:rec-X}
+ X(f)=\langle f,H_1\rangle_{\rm bil}+W_1(f),\qquad
+ \E W_1(f)^2=\int |f|^2v_1\,dy.
+\end{equation}
+In this coupling \(W_1(f)\) contains the original noise in
+\eqref{eq:rec-noise}. The added vector depends on the fixed reference
+profile and the selected tests, never on \(Z\).
+
+\subsection{The Gaussian decision and its scale}
+
+Let \(P\) be the real-symmetric, zero-free strip outer function with
+\(|P_0|=l\), \(|P_1|=\sqrt{v_1}\), positive at \(x\). Its log modulus
+is the strip Poisson extension of the two boundary logs. Smoothness,
+positivity and the exponential floors in \eqref{eq:rec-envelopes}
+give continuous boundary values for the analytic function, and
+\(|\log|P(w)||\le C(1+|\Im w|)\) throughout the closed strip: the
+Poisson kernels have uniformly bounded first absolute moments and
+total mass one. The boundary logs here also have bounded first and
+second derivatives, since the convolution terms and their derivatives
+have Gaussian tails. The boundary derivative argument in
+Lemma~\ref{lem:gl-outer-sobolev} applies directly without a zero factor.
+Consequently \(F=H/P\) is a canonical signal. Its right traces and
+targets range over a totally bounded subset of \(L^2(\R)\times\R\):
+there is a uniform Gaussian tail times \(e^{C|y|}\), and on compact
+intervals the traces are equicontinuous, by the derivative bound for
+\(H\) and continuity of \(1/P_1\).
+
+In \eqref{eq:rec-X}, using \(f=k/P_1\) makes the observation a
+canonical observation of \(F\) tested against \(k\). This division
+preserves conjugate symmetry and transforms the covariance into the
+ordinary real \(L^2\) covariance. A finite collection of smooth compact
+canonical tests may be used: locally the boundary logs are smooth,
+and the Poisson extension has smooth boundary traces by differentiating
+the boundary argument of Lemma~\ref{lem:gl-outer-sobolev}. Alternatively,
+continuous compactly supported tests suffice in \eqref{eq:rec-noise}.
+Lemma~\ref{lem:can-scaling} gives for
+every \(\eta>0\) a bounded Lipschitz correction \(\widehat T_H\)
+computed from finitely many such \(X(f)\), with
+\begin{equation}\label{eq:rec-riskH}
+ \sup_{|Z|\le L}\E(\widehat T_H-\sqrt\pi H(x))^2
+ \le P(x)^2(\mathcal G_s+\eta),\qquad
+ \log P(x)^2=\int P_0^{\rm harm}\log l^2+\int P_1^{\rm harm}\log v_1.
+\end{equation}
+Here \(P_i^{\rm harm}\) are the harmonic densities defined in
+Section~\ref{sec:model}; each integral is over the entire height line.
+
+\subsection{Canceling the common noise}
+
+Choose, once and for all,
+\[
+ g_0(w)=(w/x)^4((a-w)/(a-x))^4 e^{w^2-x^2},\qquad f_i=f_i(g_0).
+\]
+Then \(g_0(x)=1\), \(f_0\in L^1(L)\), and \(f_1\in L^2(V)\).
+Include \(f_1\) in the joint simulation, and use the decision
+\[
+ Y(g_0)-X(f_1)+\widehat T_H.
+\]
+Subtracting the unknown location \(T\), its error is exactly
+\begin{equation}\label{eq:rec-error}
+ \widehat T_H-\sqrt\pi H(x)
+ +\left\{\langle f_0,H_0\rangle_{\rm bil}-\int f_0\,dZ\right\}
+ +\{W(f_1)-W_1(f_1)\},
+\end{equation}
+by \eqref{eq:rec-cauchy}. The last two terms tend to zero in root mean
+square, uniformly in \(Z\), first as \(\sigma,\varepsilon\downarrow0\)
+with \(\delta\) fixed and then as \(\delta\downarrow0\). Indeed the
+absolute value of the deterministic term is at most
+\[
+ \int |M_0(K_\sigma*f_0)-f_0|\,dL,
+\]
+which has the stated limit by finiteness of \(|M_0|L\), uniform
+approximation of \(f_0\), and then dominated convergence against
+\(|f_0|L\). For the noise term the squared norm is exactly
+\begin{align*}
+ &\int |f_1-M_1(K_\sigma*f_1)|^2\,dV\\
+ &\quad+\int |f_1|^2v_1\,dy
+       -\int |M_1|^2|K_\sigma*f_1|^2\,dV.
+\end{align*}
+The first integral tends to \(\int |(1-M_1)f_1|^2\,dV\) for fixed
+\(\delta\); the difference of the other two tends to zero, since
+\(|M_1|^2V\) is finite and \(K_\sigma\) is an approximate identity.
+Now let \(\delta\) tend to zero. This calculation is why the simulated
+noise must retain its original component.
+
+\subsection{Singular profiles and upper semicontinuity}
+
+For fixed \(\delta\), the measures with densities \(l,v_1\) in
+\eqref{eq:rec-envelopes} converge weakly as \(\sigma,\varepsilon\downarrow0\)
+to the finite measures \(|M_0|L,|M_1|^2V\), respectively. We need the
+following form of the entropy inequality. If \(p>0\) is an integrable
+continuous reference density with \(\int p|\log p|<\infty\), then on
+finite positive measures \(Q\) the functional
+\[
+ \mathfrak E_p(Q)=\int p\log q,\qquad q=\frac{dQ_{\rm ac}}{dy},
+\]
+is upper semicontinuous for weak convergence, with the value \(-\infty\)
+allowed. Indeed, with \(P=p\,dy\),
+\[
+ \mathfrak E_p(Q)-\int p\log p
+  =\inf_{f\in C_b(\R)}
+       \left\{\int e^f\,dQ-\int(f+1)\,dP\right\}.
+\]
+To verify this, put \(r=q/p\) and minimize \(r e^f-f-1\) pointwise.
+On the absolutely continuous part truncate \(-\log r\) to \([-N,N]\),
+using \(N\) at zero; on a null set supporting the singular part take
+\(-N\). The minimized integrands decrease to \(\log r\) and are bounded
+above by \(r-1\); the singular contribution vanishes. Bounded measurable
+choices can be approximated in \(L^1(P+Q)\) by continuous functions
+with the same bound, by regularity and truncation. This proves the
+formula, and each expression in the infimum is weakly continuous.
+
+Apply this to the two harmonic densities in \eqref{eq:rec-riskH}.
+They have finite logarithmic integrals by exponential decay. Since
+\(|M_i|\le1\), the result is
+\begin{equation}\label{eq:rec-usc}
+ \limsup_{\sigma,\varepsilon\downarrow0}P(x)^2
+ \le \exp\left\{\int P_0^{\rm harm}\log L_\rho^2
+                +\int P_1^{\rm harm}\log V_\rho\right\}
+ = S_s(\rho)\le S_s(\rho_*).
+\end{equation}
+The positive parts of the uncut logarithmic integrals are finite:
+for terms involving \(\rho\) use \(\log^+\rho\le
+\log^+\rho_*+\rho/\rho_*\) against \(2\omega_0+\omega_1\), and
+\(\log|y|\) is integrable against the harmonic kernels. Thus these
+inequalities are meaningful even for a purely singular profile. In that
+case the scale bound is zero. The singular part has not been dropped
+from the original noise or bias; its disappearance is a consequence of
+the entropy inequality after the coupled regularization.
+
+Combining \eqref{eq:rec-riskH}--\eqref{eq:rec-usc} with Minkowski's
+inequality proves the following assertion. For any fixed profile
+\(\mu\) and tolerance \(\eta'>0\) there is a rule involving a single
+base coordinate, finitely many difference coordinates, and auxiliary
+Gaussian randomization whose limiting risk for every phase dominated
+by \(\mu\) is at most \(S_s(\rho_*)\mathcal G_s+\eta'\).
+The order of choice is to take \(\delta\) small enough for the cutoff
+errors, then \(\sigma,\varepsilon\) small enough for the approximation
+and scale, and finally the finite decision tolerance small enough.
+The rule can be made deterministic: average over the independent
+Gaussian vector in \eqref{eq:rec-X}. Jensen's inequality reduces risk;
+the unbounded linear term \(-D(\psi_{f_1})\) is absorbed into the base
+test. The remaining correction is a bounded Lipschitz function of
+finitely many observable differences. All the tests are fixed before
+letting the sample size tend to infinity.
+
+\subsection{Uniform recovery without knowing the profile}
+
+Let \(\mathcal P\) denote the weakly compact space of probability
+measures on \([0,\infty]\). For each rule just obtained let
+\(r(\mu,\zeta)\) be its limiting Gaussian risk. This function is
+continuous on the compact set of pairs \(|\zeta|\le\mu\), by the
+continuous kernels and finite Gaussian risk convergence in
+Section~\ref{sec:jc-joint}. Consequently
+\(\mu\mapsto\max_{|\zeta|\le\mu}r(\mu,\zeta)\) is upper
+semicontinuous: take maximizing phases along a convergent sequence
+and extract a weakly convergent subsequence. Thus a rule designed at
+one profile works with arbitrarily small extra slack in a weak
+neighborhood of that profile. A finite number of such rules covers
+\(\mathcal P\).
+
+For clarity, weak neighborhoods here may be chosen using finitely
+many real continuous functions with compact support on \([0,\infty)\).
+Indeed, subtracting the value at infinity changes differences of
+probability integrals by zero, and the resulting continuous functions
+vanishing at infinity admit uniform compactly supported approximations.
+Choose around each profile a basic neighborhood on which its rule
+has risk less than \(S_s(\rho_*)\mathcal G_s+2\eta'\), and shrink
+all radii by half before selecting a finite subcover. Estimate the
+finite list of integrals on the union of these neighborhoods by
+independent label hashing as in \cite{Rate}. Specifically with
+\(1/s<\gamma<1\), \(e_n=n^{-\gamma}\), let \(B_i\) be independent
+Bernoulli \(e_n\) indicators and use the training estimates
+\[
+ \widehat\mu(f)=\frac1{e_n n}\sum_i B_i N_i f(N_i/c).
+\]
+The size-bias identity gives expectation
+\(\sum p_i\E f((N_i+1)/c)\), differing uniformly from
+\(\mu_n(f)\) by \(o(1)\). On bounded intensity ratios this follows
+from Poisson concentration and uniform continuity, and above twice
+the support radius from the Poisson lower-tail bound. Independence
+and \(j^2|f(j/c)|^2\le c j\sup_v v|f(v)|^2\) give variance
+\(O(c/(e_n n))=o(1)\). Choose any neighborhood whose estimated
+integrals satisfy three quarters of its radii, using a fixed tie rule
+and a fixed fallback. Uniformly with probability tending to one a
+choice exists and the true profile lies in the corresponding full
+neighborhood.
+
+Apply the chosen statistic only to the nontraining labels. Conditional
+on the hashing and training counts it is a fixed rule acting on
+independent Poisson cells. The uniform approximation on subsets in
+Corollary~\ref{cor:jc-uniform} applies. Removing the training mass
+changes the profile and phase measures in total variation norm by
+at most \(\sum B_ip_i\), of expectation \(e_n\). Uniform continuity
+on the compact space of subprobability pairs permits replacement by
+the full measures in expectation. The risks are uniformly bounded on
+the finite menu, so the selection failure contributes \(o(1)\).
+The omitted target \(U_B\) satisfies
+\[
+ \E U_B^2\le e_n^2\{(s-1)^2 n^2+(s-1)n\}+e_n(s-1)n=o(A_n(s)),
+\]
+by conditioning on the discovered labels before hashing. Averaging
+out the hashing conditional on the observed sample reduces squared
+risk. Letting \(\eta'\downarrow0\) therefore proves
+\begin{equation}\label{eq:rec-upper}
+ \limsup_n\frac{R^{\rm Poi}(n,(s-1)n)}{A_n(s)}
+ \le S_s(\rho_*)\mathcal G_s.
+\end{equation}
+The root-risk transfer of \cite{Rate} changes this by \(o(1)\) on
+the normalized scale for fixed sample sizes and rounding. Together
+with the lower bound proved above this gives the asserted exact
+variational constant. The comparison is at the level of decision
+risk; no claim of asymptotic equivalence of the entire statistical
+experiments is required.
+
+\section{Convergent finite certificates for the canonical constant}
+\label{sec:finite-certificates}
+
+The finite-prior variational characterization yields an approximation
+scheme with both upper and lower bounds. The size of the finite problems
+in this construction can grow very rapidly; the assertion concerns
+convergence, not computational efficiency.
+
+Keep \(a=1/2\), \(x=1/s\), and take \(g_0\) and
+\(f_i=f_i(g_0)\) from the recovery argument. For \(\delta,\sigma>0\),
+write
+\[
+ M(w)=e^{\delta(w^2-a^2)},\qquad
+ M_0(u)=e^{-\delta(u^2+a^2)},\qquad
+ M_1(u)=e^{-\delta u^2+2ia\delta u}.
+\]
+Here there are no singular boundary measures, so rational cutoffs are
+unnecessary. For any measurable \(Z\) with
+\(Z(-u)=\overline{Z(u)}\) and \(|Z|\le1\), set
+\begin{equation}\label{eq:fc-signal}
+ H_Z(w)=\int_{\mathbb R}K_\sigma(-iw-u)M_0(u)Z(u)\,du,
+ \qquad K_\sigma(z)=\frac{e^{-z^2/(2\sigma^2)}}{\sqrt{2\pi}\sigma}.
+\end{equation}
+These are canonical signals: they are analytic and bounded throughout
+the closed strip, their left moduli are at most one, and their right
+traces have Gaussian decay, uniformly for fixed \(\delta,\sigma\).
+Let \(\mathcal G_{s,\delta,\sigma}\) be the supremum of the
+finite-prior Bayes risks on these signals in the canonical experiment
+of Section~\ref{sec:canonical}. Define
+\begin{align}
+ e_{\delta,\sigma}={}&
+ \|M_0(K_\sigma*f_0)-f_0\|_1\notag\\
+ &+\left[2\left\{\|f_1\|_2^2-
+ \Re\int_{\mathbb R} f_1(y)
+       \overline{M_1(y)(K_\sigma*f_1)(y)}\,dy\right\}\right]^{1/2}.
+ \label{eq:fc-error}
+\end{align}
+
+\begin{theorem}\label{thm:fc-sandwich}
+For every fixed \(s>2\),
+\begin{equation}\label{eq:fc-sandwich}
+ \mathcal G_{s,\delta,\sigma}
+ \le \mathcal G_s
+ \le \left(\sqrt{\mathcal G_{s,\delta,\sigma}}
+                          +e_{\delta,\sigma}\right)^2,
+ \qquad \lim_{\delta,\sigma\downarrow0}e_{\delta,\sigma}=0.
+\end{equation}
+The inequalities remain true with the unrestricted canonical minimax
+risk in the middle. Hence this minimax risk equals \(\mathcal G_s\).
+For each fixed \(\delta,\sigma\), the outer bounds can in turn be
+approximated using explicitly bounded finite Gaussian decision problems.
+\end{theorem}
+
+\begin{proof}
+The lower bound is immediate from inclusion of the signal classes.
+For an arbitrary canonical signal \(F\), put \(Z=F_0\). With
+\[
+ \psi_f(w)=M(w)\int_{\mathbb R} f(y)K_\sigma(y+i(w-a))\,dy,
+\]
+contour shifting gives
+\[
+ \int \psi_f(a+iu)F_1(u)\,du
+ =\int\psi_f(iu)F_0(u)\,du
+ =\int f(y)H_{Z,1}(y)\,dy.
+\]
+The identity holds for smooth compactly supported tests and for the
+fixed Gaussian-decaying test \(f_1\). The Gaussian vertical decay of
+\(\psi_f\) and boundedness of \(F\) justify the contour shift.
+The observation \(X(\psi_f(a+i\,\cdot))\) thus has the desired
+mean. Its noise is \(W(Af)\), where
+\(Af=M_1(K_\sigma*f)\). Since convolution with a probability density
+contracts \(L^2\) and \(|M_1|\le1\), \(A\) is a contraction.
+Add a centered Gaussian vector independent of \(W\) with covariance
+\(\langle f,k\rangle_{L^2}-\langle Af,Ak\rangle_{L^2}\) on each
+finite list of tests, using the real symmetric Hilbert-space convention.
+This yields simulated observations \(X'(f)\) in the canonical experiment
+with signal \(H_Z\), while retaining the original noise component.
+
+The family \(H_Z\) is totally bounded in right-trace norm plus target
+distance, as the explicit nets below also show. By the proof of
+Lemma~\ref{lem:can-compact}, for every \(\eta>0\) one can estimate its
+target by a bounded rule \(D\) based on finitely many simulated tests,
+with maximum risk at most \(\mathcal G_{s,\delta,\sigma}+\eta\).
+Indeed that proof uses only finite priors supported on the family
+being approximated. Include \(f_1\) among the jointly simulated tests.
+Use the decision
+\[
+ X(f_1)-X'(f_1)+D.
+\]
+Applying \eqref{eq:rec-cauchy} to \(F\) and \(H_Z\), its error for
+\(\sqrt\pi F(x)\) is the error of \(D\) for \(\sqrt\pi H_Z(x)\),
+plus the two remainders in \eqref{eq:rec-error}. Here the first is
+bounded by \(\|M_0(K_\sigma*f_0)-f_0\|_1\), since \(|Z|\le1\).
+The second is the difference of centered noises of equal variance
+\(\|f_1\|_2^2\) and covariance
+\(\Re\int f_1\overline{Af_1}\). This proves exactly the root risk
+bound in \eqref{eq:fc-error} by Minkowski's inequality.
+Randomization can be removed by conditional averaging. Sending
+\(\eta\downarrow0\) proves the upper bound for the unrestricted
+canonical minimax risk. The lower bound for that risk is at least
+\(\mathcal G_s\), by the finite-prior definition. Finally,
+\(M_0(K_\sigma*f_0)\to f_0\) in \(L^1\) and
+\(M_1(K_\sigma*f_1)\to f_1\) in \(L^2\): use the Gaussian approximate
+identity and bounded pointwise multiplier convergence separately.
+This proves the asserted limit and equality of the canonical values.
+\end{proof}
+
+\begin{corollary}[Attainment in the Gaussian experiment]
+There exists a measurable minimax decision on the full canonical
+class. No affine decision is minimax.
+\end{corollary}
+\begin{proof}
+Choose decisions with worst risks decreasing to \(\mathcal G_s\).
+At the zero signal these risks bound their squared norms in
+\(L^2(P_{\rm null})\), so a subsequence has a weak limit \(D_*\).
+Every observation law has a density \(L_F\) relative to the null law:
+in the basis representation the finite Gaussian likelihood ratios
+form a martingale bounded in second moment by \(e^{\|F_1\|_2^2}\).
+For each fixed \(F\), its risk as a function of \(D\) is
+\[
+ \sup_{k\ge1}\E_{\rm null}
+   [\min(k,L_F)(D-\tau(F))^2].
+\]
+Each truncated term is weakly lower semicontinuous as a squared
+norm of a bounded affine map. Thus \(D_*\) has risk at most
+\(\mathcal G_s\) at every signal. The nonaffinity assertion follows
+from Theorem~\ref{thm:cn-nonlinear} below.
+\end{proof}
+
+An explicit upper bound avoiding any cancellation in
+\eqref{eq:fc-error} is
+\begin{align*}
+ e_{\delta,\sigma}\le{}&
+ \delta\|(y^2+a^2)f_0\|_1+\tfrac12\sigma^2\|f_0''\|_1\\
+ &+\left[2\|f_1\|_2\left\{
+   \delta\|(y^2+2a|y|)f_1\|_2+
+   \tfrac12\sigma^2\|f_1''\|_2\right\}\right]^{1/2}.
+\end{align*}
+Indeed, \(|1-M_0(y)|\le\delta(y^2+a^2)\) and
+\(|1-M_1(y)|\le\delta(y^2+2a|y|)\). Taylor's formula under the centered
+Gaussian gives \(\|K_\sigma*f-f\|_p\le\sigma^2\|f''\|_p/2\) for
+\(p=1,2\), and Cauchy--Schwarz bounds the second term of
+\eqref{eq:fc-error}. All norms in this upper bound are finite.
+
+\subsection{An explicit finite net}
+
+Use the norm \(\|(f,t)\|=\|f\|_2+|t|\), and the vector-valued function
+\[
+ B(u)=\left(K_\sigma(\cdot-u-ia),
+             \sqrt\pi K_\sigma(-u-ix)\right).
+\]
+With \(N_\sigma=(2\sqrt\pi\sigma)^{-1/2}\), one may take
+\begin{align*}
+ C_0&=e^{a^2/(2\sigma^2)}N_\sigma
+       +\frac{e^{x^2/(2\sigma^2)}}{\sqrt2\,\sigma},\\
+ C_1&=e^{a^2/(2\sigma^2)}N_\sigma
+       \left(\frac{1}{2\sigma^2}+\frac{a^2}{\sigma^4}\right)^{1/2}
+       +\frac{e^{x^2/(2\sigma^2)}}{\sqrt2\,\sigma^3}
+                   (\sigma e^{-1/2}+x).
+\end{align*}
+Then \(\sup_u\|B(u)\|\le C_0\), \(\sup_u\|B'(u)\|\le C_1\).
+The right-trace bounds follow by integrating the squared Gaussian
+and its differentiated form. For the target use
+\(\sup_{u\in\mathbb R}|u|e^{-u^2/(2\sigma^2)}=\sigma e^{-1/2}\).
+Thus all trace norms and all absolute targets are bounded by
+\(M_*:=1+C_0\|M_0\|_1\).
+
+Choose \(R>0\), partition \([0,R]\) into intervals of length at most
+\(r\), and reflect the partition across zero. On each positive interval
+replace \(Z\) by its average with weight \(M_0\), then by a point of a
+finite \(d\)-net of the closed complex unit disk contained in that disk.
+Such a net follows, for example, by a sufficiently fine square grid and
+radial projection onto the disk. Use conjugate values on the negative
+intervals, and put zero outside \([-R,R]\). Let \(\mathcal N\) consist
+of the signals \eqref{eq:fc-signal} as all these finitely many choices
+vary. Every signal in the family is within trace-plus-target distance
+\begin{equation}\label{eq:fc-net}
+ r_{\mathcal N}=C_0\int_{|u|>R}M_0(u)\,du
+              +(2C_1r+C_0d)\|M_0\|_1
+\end{equation}
+of some member of \(\mathcal N\). Indeed, on each interval the weighted
+difference from its average has integral zero. Subtract \(B\) at one
+endpoint inside the integral, and use the derivative bound and
+\(|Z|\le1\) to obtain the term \(2C_1r\). The other two terms follow by
+the uniform bound on \(B\).
+
+Let \(G_{\mathcal N}\) denote the minimax risk of the finite Gaussian
+signal problem. Project decisions to \([-M_*,M_*]\). The Gaussian
+total-variation bound, as in Lemma~\ref{lem:can-compact}, gives
+\[
+ G_{\mathcal N}\le\mathcal G_{s,\delta,\sigma}
+ \le G_{\mathcal N}+(4M_*+2M_*^2)r_{\mathcal N}.
+\]
+Consequently a two-sided certificate for the full value is
+\begin{equation}\label{eq:fc-full-certificate}
+ \boxed{\displaystyle
+ G_{\mathcal N}\le\mathcal G_s\le
+ \left\{\sqrt{G_{\mathcal N}+(4M_*+2M_*^2)r_{\mathcal N}}
+                              +e_{\delta,\sigma}\right\}^2.}
+\end{equation}
+For fixed \(\delta,\sigma\), the net error tends to zero as
+\(R\to\infty\), \(r,d\downarrow0\). After that limit, sending
+\(\delta,\sigma\downarrow0\) closes the certificate gap.
+
+\subsection{Finite Gaussian Bayes integrals}
+
+For completeness, the resulting finite minimax problems themselves
+admit convergent upper and lower enclosures. Project the observation
+onto a real finite-dimensional span of the right-trace mean vectors.
+Write \(m_i\in\mathbb R^k\), \(t_i\in[-M_*,M_*]\) for the resulting
+means and targets, and \(p_i\) for the density of \(N(m_i,I_k)\).
+For a probability vector \(\pi\) on this finite list, the exact
+Bayes risk is
+\begin{equation}\label{eq:fc-bayes}
+ B(\pi)=\sum_i\pi_i t_i^2-
+ \int_{\mathbb R^k}
+ \frac{(\sum_i\pi_i t_i p_i(y))^2}{\sum_i\pi_i p_i(y)}\,dy.
+\end{equation}
+The maximum of \(B(\pi)\) is \(G_{\mathcal N}\), by the finite minimax
+argument of Lemma~\ref{lem:can-compact}. Since projected losses are
+bounded by \(4M_*^2\), the function \(B\) is Lipschitz with constant
+\(4M_*^2\) in the \(\ell^1\) distance between priors. A finite rational
+simplex mesh therefore approximates the maximum with a known mesh
+error. The integrand is between zero and \(M_*^2\sum_i\pi_i p_i\).
+For \(Q>M_*\), its integral outside \([-Q,Q]^k\) is at most
+\[
+ 2k M_*^2\Pr\{N(0,1)>Q-M_*\}.
+\]
+On the remaining cube the denominator is bounded below by
+\((2\pi)^{-k/2}\exp\{-(\sqrt k Q+M_*)^2/2\}\), so ordinary interval
+subdivision of the continuous integrand converges. When \(k=0\),
+the observation is constant and the integral is simply the square
+of the prior mean of the targets.
+
+The finite Gaussian geometry is determined by the Gram matrix of the
+right traces. Equivalently one may use as mean vectors the rows of its
+positive square root, in dimension equal to the number of net points;
+zero directions contribute only independent noise. This avoids requiring
+an exact numerical rank decision. The trace inner products and the
+targets are integrals of finite Gaussian convolutions on bounded
+input intervals and have explicit Gaussian tail bounds for the output.
+The positive square root is continuous even at singular matrices; it
+can be enclosed, for instance, by uniformly approximating the scalar
+square-root function by polynomials on a known spectral interval and
+applying these to the Gram matrix. The same Gaussian-tail truncation and
+compact subdivision apply to \eqref{eq:fc-error}. Thus the bounds above
+yield arbitrarily accurate finite enclosures for each specified
+computable \(s>2\), without assuming a formula for a least favorable
+prior in the infinite experiment.
+
+
+\section{Compact-uniformity of the leading constant}
+\label{sec:compact-uniform}
+
+The exact asymptotics extend to compact sets of extrapolation ratios.
+This assertion does not cover sequences tending to either endpoint of
+the range \(1<t<\infty\).
+
+\begin{corollary}\label{cor:compact-uniform}
+Put \(C_s=S_s(\rho_{*,s})\mathcal G_s\), where the subscript on
+\(\rho_{*,s}\) records the dependence of the maximizing profile on
+\(s\). The function \(s\mapsto C_s\) is positive and continuous on
+\((2,\infty)\). For every compact interval \(J\subset(2,\infty)\),
+\[
+ \lim_{n\to\infty}\sup_{s\in J}
+ \left|\frac{R_{n,\lfloor(s-1)n\rfloor}}{A_n(s)C_s}-1\right|=0.
+\]
+The same conclusion holds in the Poisson model.
+\end{corollary}
+
+\begin{proof}
+First, \(\mathcal G_s\) is continuous. For fixed \(\delta,\sigma\),
+the signal class in \eqref{eq:fc-signal} and its right-trace observation
+experiment do not depend on \(s\). Its targets \(\sqrt\pi H_Z(1/s)\)
+are bounded and uniformly Lipschitz as functions of \(s\in J\), by
+the Gaussian kernel and its derivative. Projecting to a common bounded
+target interval makes every prior's Bayes risk Lipschitz with a common
+constant, so \(\mathcal G_{s,\delta,\sigma}\) is continuous on \(J\).
+The cancellation-free bound following \eqref{eq:fc-sandwich} shows
+that \(e_{\delta,\sigma}\to0\) uniformly there: the denominators in
+the definitions of \(g_0,f_i\) are separated from zero on the boundary
+lines, and the Gaussian-decaying numerators and their derivatives are
+uniformly bounded by polynomials times a Gaussian. A uniform finite
+upper bound for \(\mathcal G_s\) follows from the basic Cauchy estimator
+in Section~\ref{sec:canonical}. Thus \eqref{eq:fc-sandwich} makes
+\(\mathcal G_s\) a uniform limit of continuous functions on \(J\).
+The harmonic density formulas and the definition of the scale give
+continuity of \(S_s(\rho_{*,s})\) by dominated convergence. Indeed,
+uniformly for \(s\in J\), each harmonic density is comparable to its
+value at any fixed point of \(J\), by the explicit hyperbolic denominators
+and compactness of the angles in \((0,\pi)\). The same holds for
+\(\rho_{*,s}\), and the logarithmic singularities are integrable against
+these common bounds. Positivity follows from the finite positive scale
+and the nontrivial two-point canonical lower bound.
+
+Now let \(s_n\to s\in J\). For the lower bound choose the baseline,
+the finite canonical prior, and all approximating finite carriers for
+the limiting value \(s\), before letting \(n\to\infty\). Their score
+laws do not depend on \(s_n\). Their normalized targets converge to
+the same limits as at \(s\), since the target and sampling estimates of
+Theorem~\ref{thm:gl-general-baseline} are uniform on \(J\) and the
+finite target coefficients are continuous. Therefore the lower-bound
+argument gives
+\(\liminf_n R_{n,\lfloor(s_n-1)n\rfloor}/A_n(s_n)\ge C_s\).
+
+For the upper bound take the finite menu of continuation tests and
+corrections built at \(s\) for any fixed positive slack. Put
+\(x_n=1/s_n\), \(x=1/s\); for each test \(h\), replace it by
+\[
+ h_n(w)=h(w)+\{h(x)-h(x_n)\}\frac{h_0(w)}{h_0(x_n)},
+\]
+where \(h_0\) is a fixed rational test nonzero on the real interior.
+This keeps each location coefficient exactly zero or one as required,
+and \(h_n-h\) is a vanishing scalar multiple of a fixed regular test.
+Use \(s_n\) in the low range, endpoint correction, and normalization.
+The proof of Theorem~\ref{thm:jc-joint} applies along this sequence:
+all contour and derivative estimates are uniform on \(J\), the limiting
+kernels converge uniformly to those at \(s\), and the low-range and
+random-target remainders vanish uniformly. Thus the limiting Gaussian
+risks of the fixed finite corrections are unchanged. The profile and
+phase measures use \(c=\log n-\log\log n\), independent of \(s_n\),
+so the same finite profile cover works. Take the hashing exponent
+\(1/\min J<\gamma<1\) to make its omitted-target bound uniform.
+The Poisson upper bound along \(s_n\) is therefore at most \(C_s\)
+after removing the slack. The compact-uniform fixed/Poisson root-risk
+comparison and the negligible rounding error transfer this bound.
+
+It follows that the normalized risks converge to \(C_s\) along every
+sequence \(s_n\to s\in J\). Compactness, continuity, and the positive
+minimum of \(C_s\) on \(J\) give the asserted uniform relative limit.
+\end{proof}
+
+\section{Canonical affine risk and a strict nonlinear improvement}
+\label{sec:canonical-nonlinear}
+
+Use the canonical class \(\mathcal F\) and experiment of
+Section~\ref{sec:canonical}. Write \(P_0,P_1\) for the strip
+harmonic-measure densities at \(x=1/s\), and
+\(\alpha=1-2/s\), \(\beta=2/s\) for their respective masses.
+Let \(F_*\) be the zero-free conjugation-symmetric strip outer function
+which is positive at \(x\) and has boundary moduli
+\begin{equation}\label{eq:cn-extremal}
+ |F_{*,0}(y)|=1,\qquad |F_{*,1}(y)|^2=P_1(y)/\alpha.
+\end{equation}
+The logarithms of these moduli are smooth and grow at most linearly
+in \(|y|\), so the harmonic extension and its analytic completion give
+such a function. Its modulus is bounded throughout the strip and its
+right trace is in \(L^2\), hence \(F_*\in\mathcal F\). Put
+\[
+ T_*=\sqrt\pi F_*(x)>0,\qquad b_*=\alpha T_*.
+\]
+
+\begin{theorem}\label{thm:cn-nonlinear}
+The minimax affine squared risk in the canonical experiment is
+\(R_{\rm aff}^{\rm can}=\alpha T_*^2\). For every \(s>2\),
+\[
+ 0<\mathcal G_s<R_{\rm aff}^{\rm can}.
+\]
+In fact a single cubic correction to an affine estimator has strictly
+smaller maximum risk on the entire canonical class.
+\end{theorem}
+
+\begin{proof}
+First, harmonic representation for the real part of \(F/F_*\) gives
+\begin{align}
+ \tau(F)&=b(F)+\alpha T_*\Re\int_{\mathbb R}
+                  F_1(y)\overline{F_{*,1}(y)}\,dy,
+          \label{eq:cn-bias}\\
+ b(F)&=T_*\int_{\mathbb R}P_0(y)
+           \Re\{F_0(y)/F_{*,0}(y)\}\,dy,
+ \qquad |b(F)|\le b_* .\notag
+\end{align}
+Here the right contribution uses
+\(P_1/|F_{*,1}|^2=\alpha\). To justify harmonic representation,
+\(\log|F_*|\) is the harmonic extension of data bounded below by
+\(-C-\pi|y|\) on both boundary components, since
+\(P_1(y)\asymp e^{-2\pi|y|}\). The strip harmonic measures have
+uniformly bounded first absolute height moments, as follows from their
+uniform exponential tails outside \([-1,1]\). Consequently
+\(|1/F_*(w)|\le C'e^{\pi|\Im w|}\). The same growth bound, with a
+constant depending on \(F\), holds for \(F/F_*\) and for the Poisson
+extension of the boundary real part. Their real-part difference is
+harmonic with zero vertical boundary data. On truncated strips compare
+its absolute value with a positive multiple of
+\(e^{-(\kappa-\pi)R}\cos(\kappa(\Re w-h/2))
+\cosh(\kappa\Im w)\) for \(\pi<\kappa<2\pi\), where the horizontal
+edges have heights \(\pm R\). This barrier is harmonic, positive on
+the strip and dominates the difference on those edges for a sufficiently
+large fixed multiplier. Let \(R\to\infty\) to obtain the identity.
+
+In the bilinear convention of \eqref{eq:can-observation}, the affine
+test \(\ell=\alpha T_*\overline{F_{*,1}}\) gives estimator \(X(\ell)\)
+with bias \(-b(F)\) and variance
+\(\alpha^2 T_*^2\|F_{*,1}\|_2^2=\alpha\beta T_*^2\).
+Its maximum risk is \(\alpha T_*^2\). Conversely, restricting to
+\(\pm F_*\) and averaging the two risks, every affine estimator
+\(c+X(f)\) has maximum risk at least
+\[
+ c^2+\|f\|_2^2+
+   \left(\int fF_{*,1}-T_*\right)^2
+ \ge \frac{T_*^2}{1+\|F_{*,1}\|_2^2}=\alpha T_*^2.
+\]
+This proves the exact affine value.
+
+For an explicit nonlinear correction, put
+\[
+ M=e^{1/4},\qquad K(w)=\frac{2M}{\sqrt\pi}e^{4w^2-2w},
+ \qquad \psi(w)=\frac{K(w)}{F_*(w)},\qquad Z=X(\psi_1).
+\]
+The preceding growth estimate on \(1/F_*\) shows that \(\psi\)
+has Gaussian vertical decay. Define the contrast mean
+\[
+ m=m(F)=\int\psi_1 F_1=\int\psi_0 F_0,
+\]
+where the equality follows by contour shifting. Gaussian integration
+on the left boundary gives
+\[
+ \int K_0=1,\qquad \int|K_0|=M.
+\]
+Consequently \(m(F_*)=1\) and \(|m(F)|\le M\) on the entire class.
+The covariance of \(W(\ell)\) and \(W(\psi_1)\) is \(b_*m(F_*)=b_*\).
+Since \(|K(h+iy)|^2=4e^{1/2}e^{-8y^2}/\pi\), the contrast variance is
+\begin{equation}\label{eq:cn-variance}
+ v=\|\psi_1\|_2^2
+  =\frac{\alpha\sqrt{2/\pi}\,e^{1/2}}{\sin\vartheta_s}
+     \left(e^{\pi^2/8}+\cos\vartheta_s\right),\qquad
+ \vartheta_s=2\pi/s.
+\end{equation}
+Indeed, \(|\psi_1|^2=\alpha |K_1|^2/P_1\), and the normalized
+Gaussian integral of \(\cosh(2\pi y)\) against \(e^{-8y^2}\) is
+\(e^{\pi^2/8}\).
+
+Let \(Q(z)=z^3+3(1-v)z\) and write \(t_F=b(F)/b_*\), so
+\(|t_F|\le1\). For \(Z\sim N(m,v)\),
+\(\mathbb E Q(Z)=m^3+3m\) and \(\mathbb E Q'(Z)=3m^2+3\).
+Gaussian integration by parts then gives
+\begin{align*}
+ \frac1{b_*}\mathbb E_F[(X(\ell)-\tau(F))Q(Z)]
+ &=3m^2+3-t_F(m^3+3m)\\
+ &\ge 2-(|m|-1)^3\ge 2-(M-1)^3=:J>0.
+\end{align*}
+Expanding in centered Gaussian powers gives
+\begin{align*}
+ \mathbb E_F Q(Z)^2
+ &=(m^3+3m)^2+9v(1+m^2)^2+18v^2m^2+6v^3\\
+ &\le (M^3+3M)^2+9v(1+M^2)^2+18v^2M^2+6v^3=:V.
+\end{align*}
+The corrected estimator \(X(\ell)-(J/V)b_*Q(Z)\) therefore has
+maximum squared risk at most
+\[
+ R_{\rm aff}^{\rm can}-b_*^2 J^2/V
+ =R_{\rm aff}^{\rm can}\left(1-\alpha J^2/V\right).
+\]
+It is measurable and has uniformly finite squared loss, so every
+finite-prior Bayes risk is at most this value. Taking the supremum over
+finite priors gives the quantitative inequality
+\begin{equation}\label{eq:cn-upper-ratio}
+ \frac{\mathcal G_s}{R_{\rm aff}^{\rm can}}
+ \le 1-\frac{\alpha J^2}{V}<1.
+\end{equation}
+The finite-observation decision lemma can still use bounded Lipschitz
+rules on each totally bounded family; the cubic need only bound the
+canonical finite-prior value.
+\end{proof}
+
+The exact homogeneous modulus used for the line lower bounds also
+follows from \eqref{eq:cn-extremal}. For each \(A>0\), put
+\[
+ q_A=2\log(A\sqrt{\alpha/\beta}),\qquad
+ F_A(w)=e^{q_Aw}F_*(w).
+\]
+Then \(F_A\in\mathcal F\), \(\|F_{A,1}\|_2=A\), and
+\(|\tau(F_A)|^2=T_*^2(A^2\alpha/\beta)^\beta\). For every
+\(F\in\mathcal F\) with \(\|F_1\|_2\le A\), subharmonicity of
+\(\log|F|\) and Jensen's inequality give
+\[
+ \log\frac{|F(x)|^2}{|F_A(x)|^2}
+ \le \int P_1\log\frac{|F_1|^2}{|F_{A,1}|^2}
+ \le \beta\log\frac{\|F_1\|_2^2}{A^2}\le0,
+\]
+since \(|F_{A,1}|^2=A^2P_1/\beta\). This establishes the exact modulus
+and the realized directions at every radius. In particular the lower
+comparison by \(\mathcal B_s\) applies to the finite-prior definition
+of \(\mathcal G_s\): on each interval of directions, finite-prior
+Bayes risks approximate its minimax risk by the finite-net argument of
+Lemma~\ref{lem:can-compact}.
+
+\section{Bounded normal means and certified comparison factors}
+\label{sec:gauss-decision}
+
+Let \(m(A)\) denote minimax squared-error risk for estimating
+\(\theta\in[-A,A]\) from \(Y\sim N(\theta,1)\). The minimaxity of the symmetric
+endpoint prior for small radii is the classical bounded-normal-mean
+result of Casella and Strawderman \cite{CS}. We give a proof and
+quantitative checks for the radii used here. This one-dimensional
+benchmark alone does not determine the unrestricted species constant.
+
+\begin{proposition}\label{prop:binary-gaussian}
+Put \(\delta_A(y)=A\tanh(Ay)\), and let
+\(r_A(\theta)=\mathbb E_\theta(\delta_A(Y)-\theta)^2\).
+For every \(A>0\) and every \(D>0\),
+\[
+ \sup_{|\theta|\le D}r_A(\theta)
+ =\max\{r_A(0),r_A(D)\}.
+\]
+In particular, whenever \(r_A(0)\le r_A(A)\),
+\begin{equation}\label{eq:gauss-exact-binary}
+ m(A)=r_A(A)
+ =A^2e^{-A^2/2}\mathbb E[\operatorname{sech}(AZ)],
+ \qquad Z\sim N(0,1),
+\end{equation}
+and the symmetric two-point prior on \(\{-A,A\}\) is least favorable.
+There is a unique threshold \(A_0>0\) for this inequality, characterized
+by
+\[
+ 1-\mathbb E\operatorname{sech}^2(A_0Z)
+ =e^{-A_0^2/2}\mathbb E\operatorname{sech}(A_0Z).
+\]
+It holds exactly for \(A\le A_0\).
+\end{proposition}
+
+\begin{proof}
+Integration by parts under the Gaussian density gives
+\[
+ r_A(\theta)=\mathbb E g_A(\theta+Z),\qquad
+ g_A(y)=(\delta_A(y)-y)^2+2\delta_A'(y)-1.
+\]
+Write \(x=Ay\). Direct differentiation yields, for \(y>0\),
+\[
+ \frac{g_A'(y)}{2y}
+ =1-A^2\operatorname{sech}^2x
+  -A^2\frac{\tanh x}{x}
+          (1+A^2\operatorname{sech}^2x).
+\]
+Both \(\operatorname{sech}^2x\) and \(\tanh(x)/x\) are strictly
+decreasing on \((0,\infty)\). Therefore the displayed expression is
+strictly increasing, with limit one at infinity. Thus \(g_A'\) is
+either nonnegative throughout \((0,\infty)\), or has a single sign
+change from negative to positive at some \(c>0\).
+
+The derivative of the even risk is
+\[
+ r_A'(\theta)=\int_0^\infty g_A'(y)
+    \{\varphi(y-\theta)-\varphi(y+\theta)\}\,dy,
+ \qquad \theta>0.
+\]
+For \(0<\theta_1<\theta_2\), the ratio of the two positive kernels is
+\[
+ e^{-(\theta_2^2-\theta_1^2)/2}
+ \frac{\sinh(y\theta_2)}{\sinh(y\theta_1)},
+\]
+which is strictly increasing in \(y>0\), since \(u\coth u\) is
+strictly increasing. If \(r_A'(\theta_1)\ge0\), compare that ratio
+with its value at the sign-change point \(c\). The negative part of
+\(g_A'\) receives a no larger factor and its positive part a no smaller
+factor. Hence \(r_A'(\theta_2)>0\). Consequently the risk has no
+interior local maximum on the positive half-line, proving the first
+assertion.
+
+The estimator \(\delta_A\) is the posterior mean under the symmetric
+endpoint prior. The two endpoint risks agree, so its Bayes risk is
+\(r_A(A)\). If the central risk is no larger, the first assertion
+makes this Bayes rule minimax. Its posterior variance is
+\(A^2\operatorname{sech}^2(Ay)\), while the mixture observation density
+is \(e^{-A^2/2}\varphi(y)\cosh(Ay)\). This proves
+\eqref{eq:gauss-exact-binary}. The central risk is
+\(A^2\{1-\mathbb E\operatorname{sech}^2(AZ)\}\).
+After division by \(A^2\), this is strictly increasing from zero to one,
+whereas the endpoint expression is strictly decreasing from one to
+zero. This proves the existence and uniqueness of \(A_0\).
+\end{proof}
+
+For example, at \(A=31/32\), the rigorous enclosures below prove
+\[
+ 0.4407064299<m(31/32)<0.4407071124,
+\]
+whereas the optimal affine risk is exactly
+\[
+ \frac{(31/32)^2}{1+(31/32)^2}
+ =\frac{961}{1985}=0.4841309823\ldots.
+\]
+Thus the local nonlinear improvement is certified for this same
+Gaussian decision problem, not inferred by comparing different models.
+
+\subsection{Comparison with a homogeneous Gaussian modulus}
+
+Apply the realized directions \(F_A\) of Section~\ref{sec:canonical-nonlinear}.
+With \(K=T_*^2(\alpha/\beta)^\beta\) they satisfy
+\(\|F_{A,1}\|_2=A\), \(\tau(F_A)=\sqrt K A^\beta\). Restriction to
+\(\theta F_A/A\), \(|\theta|\le A\), reduces the experiment to
+\(N(\theta,1)\) with target \(\sqrt K A^{\beta-1}\theta\).
+Finite priors approximate its minimax risk by the net argument of
+Lemma~\ref{lem:can-compact}. Consequently
+\[
+ \mathcal G_s\ge K\mathcal B_s,\qquad
+ \mathcal B_s=\sup_{A>0} A^{-2+2\beta}m(A),\qquad
+ R_{\rm aff}^{\rm can}=K\alpha^\alpha\beta^\beta.
+\]
+Thus each radius yields a lower bound for the ratio
+\(\mathcal G_s/R_{\rm aff}^{\rm can}\). The general Gaussian distinction
+between affine and unrestricted risk is discussed in \cite{CL}; here
+both the realized directions and the strict improvement have explicit proofs.
+
+\subsection{Analytic quadrature remainder and interval checks}
+
+For \(k\in\{1,2\}\), let
+\(f_k(z)=\varphi(z)\operatorname{sech}^k(Az)\). Its derivatives obey
+\[
+ \int_{\mathbb R}|f_k''(z)|\,dz
+ \le 2+2kA+k^2A^2.
+\]
+Indeed \(|(\operatorname{sech}^k(Az))'|\le kA\),
+\(|(\operatorname{sech}^k(Az))''|\le k^2A^2\), and one may use
+\(\int|\varphi'|<1\), \(\int|\varphi''|\le2\).
+The composite midpoint rule of mesh \(h\) on \([-T,T]\) consequently
+has error at most
+\[
+ \frac{h^2}{8}(2+2kA+k^2A^2),
+\]
+and the omitted tails are bounded by
+\(2\varphi(T)/T\). The checker uses \(h=1/1024\), \(T=8\), and
+outward interval arithmetic for every evaluated term.
+
+For \(s=3,4,6\), respectively, the rational radii
+\(31/32,13/16,21/32\) satisfy the central-risk inequality in
+Proposition~\ref{prop:binary-gaussian}. The resulting certified ratios
+of \(A^{-2+4/s}m(A)\) to the affine factor are
+\[
+ \begin{array}{c|c|c}
+ s&A&\text{certified ratio interval}\\\hline
+ 3&31/32&(0.85069,0.85071)\\
+ 4&13/16&(0.93459,0.93462)\\
+ 6&21/32&(0.97948,0.97951)
+ \end{array}
+\]
+These are certified values at particular radii; optimization over all
+radii is not asserted.
+
+For \(s=5/2\), a convenient lower witness is instead the three-point
+prior with mass \(w=21/50\) at zero and equal remaining mass at
+\(\pm A\), \(A=2\). Put \(C=(1-w)e^{-A^2/2}\). Its Bayes risk is
+\[
+ m_{\rm tr}=A^2\left\{w+(C^2-w^2)
+           \mathbb E\frac{1}{w+C\cosh(AZ)}\right\}.
+\]
+Indeed the posterior mean is
+\(AC\sinh(Ay)/(w+C\cosh(Ay))\), and integration of the posterior
+variance against the mixture density gives the formula. For
+\(F(z)=1/(w+C\cosh(Az))\), the uniform bounds
+\(|F|\le1/w\), \(|F'|\le A/w\), \(|F''|\le3A^2/w\)
+give the same midpoint certificate with derivative bound
+\((2+2A+3A^2)/w\) and Gaussian tail bound divided by \(w\).
+It proves
+\[
+ 0.80599<\frac{A^{-2/5}m_{\rm tr}}
+                 {(4/5)^{4/5}(1/5)^{1/5}}<0.80601.
+\]
+This witness gives a Bayes lower bound only; no least-favorability
+claim is required for the three-point prior.
+
+For the upper comparison, direct interval evaluation of
+\eqref{eq:cn-variance} and the right side of \eqref{eq:cn-upper-ratio}
+gives the following enclosures for the cubic risk bound relative to the
+affine value:
+\[
+ \begin{array}{c|c}
+ s&1-\alpha J^2/V\\\hline
+ 5/2&(0.99512960,0.99512961)\\
+ 3&(0.99392815,0.99392816)\\
+ 4&(0.99509887,0.99509888)\\
+ 6&(0.99770904,0.99770905)
+ \end{array}
+\]
+These are bounds on the formula, not evaluations of the maximum
+risk of the cubic estimator.
+
+\subsection{Both endpoint comparison factors tend to one}
+
+Write \(\beta=2/s\), \(\alpha=1-\beta\) and
+\(B_{\rm aff}=\beta^\beta\alpha^\alpha\). The affine rule minimizing
+the maximum risk over \([-A,A]\) gives
+\(m(A)\le A^2/(1+A^2)\), and hence
+\(\mathcal B_s\le B_{\rm aff}\). The following entirely explicit
+two-sided squeeze holds for every \(0<\beta<1\):
+\begin{equation}\label{eq:gauss-endpoint-squeeze}
+ \max\left\{\pi^{-2\alpha},
+ \frac{e^{-\beta/2}}{\sqrt{1+\beta}\,\alpha^\alpha}\right\}
+ \le \frac{\mathcal B_s}{B_{\rm aff}}\le1.
+\end{equation}
+For the second lower bound take \(A^2=\beta\) and the binary prior.
+Since \(\cosh x\le e^{x^2/2}\),
+\[
+ m(A)\ge A^2 e^{-A^2/2}/\sqrt{1+A^2}.
+\]
+For the first lower bound, use the density
+\(p_A(\theta)=A^{-1}\cos^2(\pi\theta/(2A))\) on \([-A,A]\).
+Its Fisher information is \(\pi^2/A^2\), and its boundary values
+vanish. For the joint observation-prior density \(q\), integration by
+parts in \(\theta\) gives
+\[
+ \mathbb E[(\delta(Y)-\theta)\partial_\theta\log q(Y,\theta)]=1.
+\]
+The score has second moment \(1+\pi^2/A^2\), by conditioning on
+\(\theta\). Cauchy--Schwarz therefore gives
+\(m(A)\ge A^2/(A^2+\pi^2)\). Maximizing
+\(A^{2\beta}/(A^2+\pi^2)\) at \(A^2=\pi^2\beta/\alpha\)
+proves the first term in \eqref{eq:gauss-endpoint-squeeze}.
+The two terms tend to one as \(\alpha\downarrow0\) and
+\(\beta\downarrow0\), respectively. Thus the comparison factor tends
+to one at both ends of the fixed-parameter range.
+
+\subsection{Four-point priors using two distinct modulus directions}
+\label{sec:four-point-lower}
+
+The lower bound can be improved by using two directions simultaneously.
+For \(0<A<B\) and \(0<p<1\) use the prior assigning probability
+\(p/2\) to each of \(\pm F_A\) and \((1-p)/2\) to each of
+\(\pm F_B\), where \(F_A,F_B\) are the modulus directions in
+Section~\ref{sec:canonical-nonlinear}. Their normalized observation
+mean vectors have correlation
+\begin{equation}\label{eq:four-correlation}
+ r=\frac{\sinh(\beta\log(A/B))}{\beta\sinh(\log(A/B))}.
+\end{equation}
+Indeed the right traces have the form
+\(F_{A,1}(y)=A\sqrt{\alpha/\beta}\,e^{iq_Ay}F_{*,1}(y)\), and
+\(|F_{*,1}|^2=P_1/\alpha\). Thus the correlation equals
+\(\beta^{-1}\int P_1(y)\cos((q_A-q_B)y)\,dy\) in the real Gaussian
+Hilbert space. The Fourier transform of the right harmonic density at
+real frequency \(\xi\ne0\) is \(\sinh(\xi x)/\sinh(\xi h)\): the
+bounded harmonic function with boundary values zero on the left and
+\(e^{i\xi y}\) on the right is
+\[
+ \frac{\sinh(\xi\Re w)}{\sinh(\xi h)}e^{i\xi\Im w}.
+\]
+Evaluating it at \(x\), and using \(q_A-q_B=2\log(A/B)\),
+\(h=1/2\), proves \eqref{eq:four-correlation}. In particular
+\(0<r<1\).
+
+Let \(Z_1,Z_2\) be independent standard normals and put
+\[
+ U=AZ_1,\quad V=B(r Z_1+\sqrt{1-r^2}Z_2),\quad
+ c_A=pe^{-A^2/2},\quad c_B=(1-p)e^{-B^2/2},\quad
+ a=A^\beta,\quad b=B^\beta.
+\]
+Then an exact lower bound is
+\begin{equation}\label{eq:four-lower}
+ \frac{\mathcal G_s}{R_{\rm aff}^{\rm can}}
+ \ge \frac{1}{\beta^\beta\alpha^\alpha}
+      \mathbb E\frac{N(U,V)}{c_A\cosh U+c_B\cosh V},
+\end{equation}
+where
+\begin{align*}
+ N(U,V)&=a^2c_A^2+b^2c_B^2\\
+ &\quad+\frac{c_Ac_B}2\left\{(a-b)^2\cosh(U+V)
+                                +(a+b)^2\cosh(U-V)\right\}.
+\end{align*}
+To see this, divide the targets by
+\(T_*(\alpha/\beta)^{\beta/2}\); their resulting values are
+\(\pm a,\pm b\). Relative to the centered Gaussian observation law,
+the mixture density is \(D=c_A\cosh U+c_B\cosh V\), and the
+posterior mean equals
+\((a c_A\sinh U+b c_B\sinh V)/D\). Multiplying the posterior
+variance by \(D\) and simplifying gives \(N/D\). Restoring the target
+scale and dividing by \(R_{\rm aff}^{\rm can}=\alpha T_*^2\) gives
+precisely \eqref{eq:four-lower}.
+
+The following finite priors improve the one-direction witnesses.
+The first three columns after \(s\) are exact rational choices;
+the last two columns are numerical evaluations of
+\eqref{eq:four-lower} and \eqref{eq:cn-upper-ratio}, respectively.
+\[
+ \begin{array}{c|ccc|cc}
+ s&A&B&p&\text{four-point lower ratio}&\text{cubic upper ratio}\\\hline
+ 5/2&0.9&2.875&0.75&0.88330687&0.99512961\\
+ 3&0.82&2.5&0.81&0.90631820&0.99392815\\
+ 4&0.77&2.31&0.93&0.94283864&0.99509887\\
+ 6&0.645&2.78&0.9985&0.97968523&0.99770904
+ \end{array}
+\]
+The four-point values are quadrature approximations to explicit
+Bayes lower bounds, with no claim that the priors are optimal.
+The numerical checker compares the centered posterior-variance integral
+at Gauss--Hermite order 96 with the posterior mean's squared error
+integrated separately under the shifted laws at order 160. It also
+checks the species normalization independently against the earlier
+profile formula. The scalar and cubic comparisons admit the separate
+interval checks described above.
+
+
+\subsection{Interval certificates for the four-point ratios}
+\label{sec:four-point-certificate}
+
+Write \(D=c_A\cosh U+c_B\cosh V\) and
+\(f(z)=\varphi(z_1)\varphi(z_2)N(U,V)/D\), with \(U,V\) the two
+linear forms of Section~\ref{sec:four-point-lower} and \(\varphi\) the
+standard normal density. The following calculation independently
+encloses the expectation in \eqref{eq:four-lower} for the four priors.
+On the real plane \(0\le f\le9g\), where \(g=\varphi(z_1)\varphi(z_2)D\)
+is the four-component Gaussian mixture density. Indeed \(N/D^2\) is a
+posterior variance and the absolute values of the rescaled targets are
+less than three. Each component has identity covariance and its mean has
+Euclidean norm less than three.
+
+For a complex shift \(z=u+i\eta\), \(|\eta_j|\le d=3/10\), the
+imaginary parts of the two linear forms have magnitude at most
+\(3\sqrt{2}d\). Hence \(\Re D(u+i\eta)\ge(1-9d^2)D(u)>0\), by
+\(\cos z\ge1-z^2/2\) for real \(z\). The positive coefficients in
+\(N\) give \(|N(u+i\eta)|\le N(u)\), since
+\(|\cosh(x+iy)|\le\cosh x\) for real \(x,y\). We obtain
+\[
+ |f(u+i\eta)|\le\frac{e^{d^2}}{1-9d^2}f(u)<6f(u).
+\]
+In the convention \(\widehat f(\xi)=\int e^{-i\xi\cdot u}f(u)\,du\),
+shifting the integration contours by \(-id\operatorname{sgn}(\xi_j)\)
+gives \(|\widehat f(\xi)|\le54e^{-d\|\xi\|_1}\). The uniform Gaussian
+bound in the tube justifies the shifts and, by Cauchy estimates, gives
+rapid decay of all real derivatives. Poisson summation for mesh
+\(h_0=1/16\) consequently gives the absolute error bound
+\[
+ \left|h_0^2\sum_{k\in\mathbb Z^2} f(h_0 k)-\int f\right|
+ \le54\sum_{k\ne0}r_0^{\|k\|_1}
+ =\frac{216r_0}{(1-r_0)^2},\qquad r_0=e^{-2\pi d/h_0}.
+\]
+To truncate the grid to \([-12,12]^2\), each shifted univariate normal
+has omitted grid mass at most \(2\varphi(9)/9\) by monotonicity of the
+tails and the Gaussian tail inequality. Its full grid mass is at most
+\(1+2h_0/\sqrt{2\pi}\) by comparing each side of its mode to the
+corresponding integral and retaining at most two grid terms. Summing over
+the two possible escaping coordinates and using \(f\le9g\), the omitted
+grid error is bounded by
+\[
+ 18\,\frac{2\varphi(9)}9\left(1+\frac{2h_0}{\sqrt{2\pi}}\right).
+\]
+
+The checker evaluates the finite grid with outward interval arithmetic,
+adds these two remainders and divides by \(\beta^\beta\alpha^\alpha\).
+The four exact Bayes-to-affine ratios are thereby enclosed as follows.
+\[
+ \begin{array}{c|c}
+ s&\text{certified four-point ratio interval}\\\hline
+ 5/2&(0.883306870,\,0.883306871)\\
+ 3&(0.906318200,\,0.906318201)\\
+ 4&(0.942838643,\,0.942838644)\\
+ 6&(0.979685229,\,0.979685230)
+ \end{array}
+\]
+These intervals concern the particular Gaussian priors. The absolute
+species-scale constants also require evaluation of the profile integral.
+
+\section{Relation to continuation risk and endpoint constants}
+\label{sec:comparison}
+
+\subsection{Matching the normalization to the profile oracle}
+
+Write \(P_i=P_i^{\rm harm}\), \(x=1/s\) and \(a=1/2\). The affine
+value in Theorem~\ref{thm:cn-nonlinear} is
+\[
+ R_{\rm aff}^{\rm can}
+ =\pi\alpha^\alpha\exp\left(\int_{\R}P_1\log P_1\right).
+\]
+We show that its product with \(S_s(\rho_*)\) is exactly the earlier
+profile-dependent continuation bound \(\mathcal C_{\rm prof}(s)\)
+of \cite{Rate}. This also checks the different factors of two in the
+input and observation conventions. Put
+\[
+ \mathfrak b_s(v)=\frac{s^4}{\pi\sqrt v(1+s^2v)},\qquad
+ \mathfrak q_s(v)=\frac{s^4v}{2\pi\sqrt{v-1/4}(s^2v-s+1)}
+ \quad(v>1/4).
+\]
+For the comparison let
+\begin{align*}
+ \log\Lambda_s(\rho)={}&\alpha\log\alpha+\int W\log\rho
+    +\int\omega_0\log(\mathfrak b_s/\omega_0^2)
+    +\int\omega_1\log(\mathfrak q_s/\omega_1).
+\end{align*}
+The last two integrations run over the supports of their respective
+harmonic densities. The optimized profile bound is
+\(\mathcal C_{\rm prof}(s)=\Lambda_s(\rho_*)\).
+
+To compare logs, use the zero-free analytic function
+\[
+ \Psi(w)=\frac{\sin(2\pi x)(w-x)}
+                {\sin(\pi(w-x))\sin(\pi(w+x))},\qquad \Psi(x)=1/\pi.
+\]
+On each boundary, \(|\Psi(w)|=2|w-x|P_i(y)\). Direct substitution
+shows that on the left and right, respectively,
+\[
+ \frac{\mathfrak b_s\sqrt v}{4\omega_0^2}
+   =\frac{s^2|w|^2}{\pi|\Psi(w)|^2},\qquad
+ \frac{\mathfrak q_s}{2P_1(y)\omega_1}
+   =\frac{s^2|w|^2}{\pi|\Psi(w)|^2}.
+\]
+The harmonic mean of the logarithm of the common expression is
+\(\log\pi\), since \(sx=1\) and \(\Psi(x)=1/\pi\). Indeed the
+log moduli have at most linear growth at infinity and the only
+boundary logarithmic singularity is that of \(w\) at zero, handled
+by replacing \(w\) by \(w+\varepsilon\) and using dominated
+convergence. This gives
+\begin{equation}\label{eq:scale-product}
+ S_s(\rho)R_{\rm aff}^{\rm can}=\Lambda_s(\rho),\qquad
+ C(t)=\mathcal C_{\rm prof}(s)\frac{\mathcal G_s}{R_{\rm aff}^{\rm can}}.
+\end{equation}
+The equality includes zero scales by the logarithmic convention.
+Combining the homogeneous modulus, line bounds, and explicit nonlinear
+rule gives
+\begin{equation}\label{eq:strict-profile}
+ \frac{\mathcal B_s}{\alpha^\alpha\beta^\beta}
+ \le \frac{C(t)}{\mathcal C_{\rm prof}(s)}<1
+ \qquad(s=1+t>2).
+\end{equation}
+The strict inequality concerns the unrestricted species risk. It is
+stronger than the improvement over fixed continuation weights already
+proved in \cite{Rate}.
+
+\subsection{Sharp iterated endpoint laws}
+
+\begin{theorem}\label{thm:endpoints}
+The leading constant in Theorem~\ref{thm:leading} satisfies
+\[
+ C(t)\sim\frac{1}{\pi\alpha^3}\sim\frac{8}{\pi(t-1)^3}
+ \quad(t\downarrow1),\qquad
+ C(t)\sim\frac{s^5}{4\pi}\quad(t\to\infty).
+\]
+These are limits of the fixed-ratio leading constant. They do not
+assert a joint asymptotic along sequences \(t=t_n\).
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:gauss-endpoint-squeeze} and \eqref{eq:strict-profile}, it
+suffices to compute the asymptotics of \(\mathcal C_{\rm prof}\).
+Let \(W=2\omega_0+\omega_1\) as before. After subtracting
+\[
+ J_s=\int\omega_0\log\mathfrak b_s+\int\omega_1\log\mathfrak q_s
+\]
+from \(\log\mathcal C_{\rm prof}(s)\), the remainder is
+\[
+ \alpha\log\alpha-(1+\alpha)\log(1+\alpha)+2\alpha\log2
+ +\int W\,\mathsf h(2\omega_0/W),
+\]
+where \(\mathsf h(z)=-z\log z-(1-z)\log(1-z)\), with the continuous
+endpoint values. The last integral is between zero and
+\((1+\alpha)\mathsf h(2\alpha/(1+\alpha))\) by concavity. Thus the
+remainder tends to zero at either endpoint.
+
+Write \(L_i=\int_{\R}P_i(y)\log|y|\,dy\) and
+\(r_x=\sin(2\pi x)/\pi\). On the left
+\(\mathfrak b_s=s^2/(\pi |y||w-x|^2)\), and on the right
+\(\mathfrak q_s=s^2|w|^2/(2\pi |y||w-x|^2)\). The harmonic mean
+of \(\log|w|\) is \(\log x\), and that of \(\log|w-x|\) is
+\(\log r_x\). For the latter identity divide \(w-x\) by the strip
+to disk map \(\sin(\pi(w-x))/\sin(\pi(w+x))\), of boundary modulus
+one and derivative \(1/r_x\) at \(x\). Hence
+\begin{equation}\label{eq:endpoint-J}
+ J_s=-\log\pi-\beta\log2-3L_0-L_1-2\log r_x.
+\end{equation}
+As \(x\downarrow0\), \(L_0=\log x+o(1)\), \(L_1=o(1)\).
+Indeed \(xP_0(xu)\to[\pi(1+u^2)]^{-1}\), dominated by
+\(C/(1+u^2)\) by the elementary bounds on \(\cosh\) and \(\cos\).
+The Cauchy density integrates \(\log|u|\) to zero by inversion, and
+\((\alpha-1)\log x\to0\). Also \(P_1(y)\le Cxe^{-2\pi|y|}\) for
+small \(x\). As \(x\uparrow a\), interchange the sides and use
+\(a-x=\alpha/2\) instead of \(x\), giving \(L_1=\log(\alpha/2)+o(1)\)
+and \(L_0=o(1)\). Since \(r_x\sim2x\) at zero and \(r_x\sim\alpha\)
+at the other endpoint, \eqref{eq:endpoint-J} proves both formulas.
+\end{proof}
+
+
+\subsection{Interval certification of the profile constants}
+\label{sec:profile-certificate}
+
+For an independent check of the absolute scale, the companion script
+\texttt{profile\_certificate.py} encloses \(\mathcal C_{\rm prof}(s)\)
+using one real integral with explicit error bounds. Put
+\(z=\sqrt{u^2+1/4}\), \(A=4uP_0(z)/z\), \(B=2P_1(u)\), and
+\[
+ D(u)=(A+B)\log(A+B)-A\log A-B\log B
+               -(6P_0(u)+2P_1(u))\log u.
+\]
+The change of variable \(v=u^2+1/4\) in the entropy integral above,
+together with \eqref{eq:endpoint-J}, gives
+\begin{align*}
+ \log\mathcal C_{\rm prof}(s)
+ ={}&-\log\pi-\beta\log2-2\log r_x
+     +\alpha\log\alpha-(1+\alpha)\log(1+\alpha)\\
+    &+2\alpha\log2+\int_0^\infty D(u)\,du.
+\end{align*}
+For the four ratios checked, \(|\cos(2\pi/s)|<7/8\), so
+\(P_i(u)\le8\). For \(u\ge8\), \(P_i(u)\le4e^{-2\pi u}\).
+The entropy term lies between zero and \((A+B)\log2\). Thus for
+\(d=2^{-52}\), \(T=8\), \(p=2\pi\), the discarded integrals satisfy
+\begin{align*}
+ \int_0^d|D(u)|\,du
+ &\le64d(1-\log d)+48d\log2,\\
+ \int_T^\infty|D(u)|\,du
+ &\le e^{-pT}\{32(T/p+1/p^2)+24(\log2)/p\},
+\end{align*}
+using \(\log u\le u\) on the upper tail.
+
+On each dyadic interval \([2^j,2^{j+1}]\), \(-52\le j\le2\),
+take \(\max(16,32\cdot2^j)\) equal panels. On a panel \(I\) of
+length \(w\), the four-node Gauss--Legendre rule has absolute error
+at most
+\[
+ \frac{w^9}{44100}\sup_{u\in I}|D^{(8)}(u)/8!|.
+\]
+Indeed the degree-seven Hermite interpolant matching values and first
+derivatives at the four Gaussian nodes is integrated exactly. Its
+pointwise remainder is bounded by the displayed derivative supremum
+times the square of the monic node polynomial. The integral of that
+square is \(w^9/(9\binom84^2)\), by rescaling the Legendre polynomial
+of degree four.
+
+The derivative bound is obtained by evaluating the order-eight Taylor
+coefficients in outward interval arithmetic with the constant input
+coefficient equal to the entire panel and the linear one equal to one.
+In addition to polynomial multiplication and division, the coefficient
+recurrences use \((e^f)'=f'e^f\), \(f(\log f)'=f'\), and
+\((\sqrt f)^2=f\). The constant coefficients of all divisors and
+logarithm arguments are checked positive. Thus every point of a panel
+is covered by the same interval computation. The interval sum of the
+quadrature terms is enlarged by both omitted-tail bounds and the sum of
+the panel errors before exponentiating. The resulting strict rational
+enclosures are
+\[
+\begin{array}{c|cc}
+ s&\text{lower endpoint}&\text{upper endpoint}\\\hline
+ 5/2&130.004213&130.004215\\
+ 3&86.614861&86.614863\\
+ 4&152.421090&152.421093\\
+ 6&735.124058&735.124061
+\end{array}
+\]
+The decimal endpoints here denote exact rationals. These enclosures
+concern the profile factor and can be combined with the certified
+decision ratios to bound the unrestricted leading constant.
+
+\section{Scope, numerical values and relation to prior work}
+\label{sec:scope}
+
+Combining the four-point prior with the cubic rule and the exact scale
+identity \eqref{eq:scale-product} gives strict bounds on the unrestricted
+leading constant. All the endpoints in the following table are exact
+terminating decimals, rounded outwards. The last column gives rounded
+values of the earlier profile bound for comparison.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+\(t\)&Lower endpoint for \(C(t)\)&Upper endpoint for \(C(t)\)&Profile bound (approx.)\\
+\midrule
+\(3/2\)&114.83361&129.37105&130.004214\\
+\(2\)&78.50062&86.08896&86.614862\\
+\(3\)&143.70849&151.67406&152.421092\\
+\(5\)&720.19018&733.43993&735.124060\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script \texttt{check\_constant\_bounds.py} recomputes the
+Gaussian and profile interval bounds and multiplies the appropriate
+rational endpoints exactly. In particular,
+\[
+  78.50062<C(2)<86.08896.
+\]
+The numerical bounds certify the explicit witnesses. The reduction
+from discrete prediction to the Gaussian decision problem is analytic.
+
+The lower bound uses only two positive radii and their
+negatives. No optimality among four-point priors, or among all priors,
+is asserted. Nor is the cubic correction claimed to be optimal.
+The exact value is specified by \eqref{eq:leading}, \eqref{eq:main-scale}
+and \eqref{eq:can-value}. The finite enclosures of
+Section~\ref{sec:finite-certificates} provide a convergent procedure
+independent of the choice of these particular witnesses.
+
+\paragraph{Relation to prior work.}
+Orlitsky, Suresh and Wu \cite{OSW} developed smoothed Good--Toulmin
+procedures. Polyanskiy and Wu \cite{PW} connected lower-bound
+optimization with estimator bias and variance through convex duality,
+and obtained the polynomial exponent for species extrapolation.
+Eriksson \cite{E} developed sharper extrapolation guarantees and
+identified a qualification in the logarithmic lower bound of \cite{PW}.
+The companion paper \cite{Rate} proves the matching logarithmic rate,
+first-order sampling equivalence and an adaptive continuation bound.
+The present comparison retains the complex phase of the bias, proves
+that all finite canonical priors are realized at the correct scale,
+and uses zero-target statistics to recover the same decision value
+uniformly over discrete laws. The equality of decision risks does not
+require a global equivalence of the original sample experiment to
+Gaussian white noise.
+
+The remaining interior problem is to evaluate the canonical minimax
+value more simply or efficiently, for example by giving an explicit
+optimal nonlinear rule or a least-favorable family of priors. The
+present compact-uniform theorem does not justify extrapolating the
+endpoint asymptotics to arbitrary moving ratios \(t_n\).
+
+\begin{thebibliography}{9}
+\bibitem{Rate} C. D. Long.
+\emph{The exact logarithmic minimax rate for long-extrapolation species prediction}.
+Research draft, version 0.2, December 9, 2026.
+\href{https://github.com/long-mathematics/partial-population-inference/blob/4e6f450ba1205a337cd9528c02d6c3df12546845/manuscripts/unseen_species_minimax.tex}{Archived manuscript and proofs}.
+
+\bibitem{OSW}
+A. Orlitsky, A. T. Suresh, and Y. Wu.
+\emph{Optimal prediction of the number of unseen species}.
+Proceedings of the National Academy of Sciences 113(47), 13283--13288
+(2016).
+\href{https://doi.org/10.1073/pnas.1607774113}{doi:10.1073/pnas.1607774113}.
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC5127330/}{Open full text}.
+
+\bibitem{PW}
+Y. Polyanskiy and Y. Wu.
+\emph{Dualizing Le Cam's method for functional estimation, with applications
+to estimating the unseens}.
+arXiv:1902.05616v2, January 4, 2021.
+\href{https://arxiv.org/html/1902.05616v2}{Full text}.
+See Theorem 11, Lemma 14, Section 5.2, and Appendix C.
+
+\bibitem{E}
+E. Eriksson.
+\emph{The Unseen Species Problem Revisited}.
+arXiv:2602.08769v4, September 9, 2026.
+\href{https://arxiv.org/html/2602.08769v4}{Full text}.
+See Corollary 24, Proposition 26, and the logarithmic-bound qualification
+in Section 1.2.2.
+
+\bibitem{CS}
+G. Casella and W. E. Strawderman.
+Estimating a bounded normal mean.
+\emph{The Annals of Statistics}, 9(4):870--878, 1981.
+\href{https://doi.org/10.1214/aos/1176345527}{doi:10.1214/aos/1176345527}.
+
+\bibitem{CL}
+T.~T. Cai and M.~G. Low.
+A note on nonparametric estimation of linear functionals.
+\emph{The Annals of Statistics}, 31(4):1140--1153, 2003.
+\url{https://tony-cai.com/assets/pdf/papers/Linear-Functionals.pdf}.
+
+\end{thebibliography}
+\end{document}

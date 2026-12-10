@@ -1,10 +1,13 @@
 PYTHON ?= python
 LATEXMK ?= latexmk
-.PHONY: check check-discovery check-transfer check-new check-capture check-projection check-empirical check-pdfs check-incidence check-minimax pdf publish-pdfs
+.PHONY: check check-discovery check-transfer check-new check-capture check-projection check-empirical check-pdfs check-incidence check-minimax check-constant pdf publish-pdfs
 check: check-discovery check-transfer check-new check-capture check-projection check-empirical check-pdfs check-incidence check-minimax
-check-minimax:
+check-minimax: check-constant
 	$(PYTHON) verification/unseen_species_minimax/audit.py --check
 	$(PYTHON) verification/unseen_species_minimax/leading_constants.py --check
+check-constant:
+	$(PYTHON) verification/unseen_species_minimax/check_constant_bounds.py
+	$(PYTHON) verification/unseen_species_minimax/species_constants.py --check
 check-incidence:
 	PYTHONPATH=src $(PYTHON) verification/incidence/check_kernels.py
 	PYTHONPATH=src $(PYTHON) verification/verify_incidence_risk.py
@@ -37,6 +40,7 @@ pdf:
 	$(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error -outdir=build manuscripts/classical_data.tex
 	$(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error -outdir=build manuscripts/incidence_inference.tex
 	$(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error -outdir=build manuscripts/unseen_species_minimax.tex
+	$(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error -outdir=build manuscripts/species_prediction_constant.tex
 	$(PYTHON) scripts/check_latex_logs.py
 publish-pdfs: pdf
 	$(PYTHON) scripts/pdfs.py --publish

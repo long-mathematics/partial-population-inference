@@ -69,6 +69,25 @@
         "verification/unseen_species_minimax/leading_constants.py": "2d493936476f592225048a0e0dc2c3809fa272ab17cafdbfd1caafd10e4b8510",
         "verification/unseen_species_minimax/leading_constants_reference.json": "4d0b5c839bae6f6f206f9ab5e2a16ddd1951075eefebdd2f9dd9c4abb8b8256d"
       }
+    },
+    {
+      "source": "manuscripts/species_prediction_constant.tex",
+      "source_sha256": "88480c131730dc3f3ded92cb24aa8fbe061035f7433d33e62ef967b07ec582da",
+      "pdf": "pdf/species_prediction_constant.pdf",
+      "pdf_sha256": "3dcc15a2c3bdf2ebe6a807527e014fc357aaa2b57469da970eb713abc98d4be1",
+      "dependencies": {
+        "manuscripts/unseen_species_minimax.tex": "1828fadb12b80ce500b6c41976e954b9d74ea4080ffe933c8969082d72a1937f",
+        "verification/unseen_species_minimax/leading_constants_reference.json": "4d0b5c839bae6f6f206f9ab5e2a16ddd1951075eefebdd2f9dd9c4abb8b8256d",
+        "verification/unseen_species_minimax/check_constant_bounds.py": "65d042aa6b2883e2d98451350ec5da90e08e2cf220b344afaba917a49d99e757",
+        "verification/unseen_species_minimax/gaussian_certificate.py": "dbe77ee05037d161001cbf869ffcbac36679ed6c6192ff8b9e74e56856f58e76",
+        "verification/unseen_species_minimax/gaussian_certificate.json": "cc30e8bf30f28b873ca80831408d34da1d9d96d082620b456aae65c2ac3a04ad",
+        "verification/unseen_species_minimax/four_point_certificate.py": "180895e568e9b77959e4c32ec1ecf66b2487b6112a85e2456cbea569518e39ca",
+        "verification/unseen_species_minimax/four_point_certificate.json": "5a1ab92d53848974b3fe2c1f27831d546dc29623d18fed1bed994660218cd65b",
+        "verification/unseen_species_minimax/profile_certificate.py": "a790d8cd17e3055a6d11571b09f3070c4320f3a6397a3d9e6c91c57a0b5b36dc",
+        "verification/unseen_species_minimax/profile_certificate.json": "55829b34b47c0511dfdaaedc849c9a80095bd0a96496d2bc00b280279ad644a9",
+        "verification/unseen_species_minimax/species_constants.py": "18bc94f7e61c98eec994b98dc550ac711ba31df05acb1b8018ddd003a2f32a97",
+        "verification/unseen_species_minimax/species_constants.json": "775a290d9b881278f82dd36397fc6779f2717cdd8535e20bdbae82ea4e0a325d"
+      }
     }
   ]
 }

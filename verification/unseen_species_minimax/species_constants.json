@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "working_digits": 45,
+  "scope": "Numerical quadratures of the exact strip normalization and lower/upper witnesses, not interval certificates. Four-point Gaussian values use double precision and two quadrature formulas. Scalar and cubic comparison ratios are checked separately by gaussian_certificate.py.",
+  "cases": [
+    {
+      "s": 2.5,
+      "t": 1.5,
+      "log_species_scale": 3.856659556228664,
+      "species_scale": 47.30706055948477,
+      "log_canonical_affine_risk": 1.0109073092035006,
+      "canonical_affine_risk": 2.7480932545319368,
+      "profile_constant_reconstructed": 130.00421401525392,
+      "profile_constant_reference": 130.00421401525392,
+      "profile_relative_discrepancy": 1.956655236348482e-17,
+      "scalar_Gaussian_lower_witness": "ternary Bayes risk",
+      "scalar_Gaussian_radius": "2/1",
+      "scalar_Gaussian_witness_risk": 0.6448005964328027,
+      "scalar_lower_over_profile": 0.8060007455410034,
+      "species_scalar_lower": 104.78349341976681,
+      "four_point_witness": {
+        "radii": [
+          0.9,
+          2.875
+        ],
+        "first_pair_mass": 0.75,
+        "correlation": 0.9272440874950247,
+        "centered_order_96_ratio": 0.883306870640848,
+        "shifted_order_160_ratio": 0.8833068706408616,
+        "absolute_discrepancy": 1.3550769589364708e-14
+      },
+      "lower_over_profile": 0.8833068706408616,
+      "cubic_contrast_variance": 1.1749267309268152,
+      "upper_over_profile": 0.9951296066941683,
+      "species_lower": 114.83361545193877,
+      "species_upper": 129.3710423615841
+    },
+    {
+      "s": 3.0,
+      "t": 2.0,
+      "log_species_scale": 3.833772425524215,
+      "species_scale": 46.23663390416813,
+      "log_canonical_affine_risk": 0.6276989915502941,
+      "canonical_affine_risk": 1.8732951482818303,
+      "profile_constant_reconstructed": 86.61486196556133,
+      "profile_constant_reference": 86.61486196556133,
+      "profile_relative_discrepancy": 3.005735832989117e-17,
+      "scalar_Gaussian_lower_witness": "binary Bayes risk (minimax at this radius)",
+      "scalar_Gaussian_radius": "31/32",
+      "scalar_Gaussian_witness_risk": 0.44070677115234896,
+      "scalar_lower_over_profile": 0.8507001390539833,
+      "species_scalar_lower": 73.6832751182446,
+      "four_point_witness": {
+        "radii": [
+          0.82,
+          2.5
+        ],
+        "first_pair_mass": 0.81,
+        "correlation": 0.896965085858125,
+        "centered_order_96_ratio": 0.9063182000730619,
+        "shifted_order_160_ratio": 0.9063182000730601,
+        "absolute_discrepancy": 1.783461532474066e-15
+      },
+      "lower_over_profile": 0.9063182000730601,
+      "cubic_contrast_variance": 1.4855343893212252,
+      "upper_over_profile": 0.9939281517809845,
+      "species_lower": 78.50062579620409,
+      "species_upper": 86.08894967019546
+    },
+    {
+      "s": 4.0,
+      "t": 3.0,
+      "log_species_scale": 4.575064324593153,
+      "species_scale": 97.03428062681374,
+      "log_canonical_affine_risk": 0.4515827052894549,
+      "canonical_affine_risk": 1.5707963267948966,
+      "profile_constant_reconstructed": 152.42109158178422,
+      "profile_constant_reference": 152.42109158178422,
+      "profile_relative_discrepancy": 5.974199770769255e-17,
+      "scalar_Gaussian_lower_witness": "binary Bayes risk (minimax at this radius)",
+      "scalar_Gaussian_radius": "13/16",
+      "scalar_Gaussian_witness_risk": 0.37968190248916917,
+      "scalar_lower_over_profile": 0.9346016061271856,
+      "species_scalar_lower": 142.45299699999435,
+      "four_point_witness": {
+        "radii": [
+          0.77,
+          2.31
+        ],
+        "first_pair_mass": 0.93,
+        "correlation": 0.8660254037844388,
+        "centered_order_96_ratio": 0.9428386432834335,
+        "shifted_order_160_ratio": 0.9428386432834301,
+        "absolute_discrepancy": 3.330669073875469e-15
+      },
+      "lower_over_profile": 0.9428386432834301,
+      "cubic_contrast_variance": 2.258638090761104,
+      "upper_over_profile": 0.9950988738068473,
+      "species_lower": 143.70849519474888,
+      "species_upper": 151.6740565774438
+    },
+    {
+      "s": 6.0,
+      "t": 5.0,
+      "log_species_scale": 6.124098806120807,
+      "species_scale": 456.73292283078615,
+      "log_canonical_affine_risk": 0.47594046751963864,
+      "canonical_affine_risk": 1.609527193960139,
+      "profile_constant_reconstructed": 735.1240596730479,
+      "profile_constant_reference": 735.1240596730479,
+      "profile_relative_discrepancy": 5.301761113903512e-17,
+      "scalar_Gaussian_lower_witness": "binary Bayes risk (minimax at this radius)",
+      "scalar_Gaussian_radius": "21/32",
+      "scalar_Gaussian_witness_risk": 0.2955696828872669,
+      "scalar_lower_over_profile": 0.9794946195087324,
+      "species_scalar_lower": 720.0500611211668,
+      "four_point_witness": {
+        "radii": [
+          0.645,
+          2.78
+        ],
+        "first_pair_mass": 0.9985,
+        "correlation": 0.7451527212598774,
+        "centered_order_96_ratio": 0.9796852293865642,
+        "shifted_order_160_ratio": 0.9796852293865616,
+        "absolute_discrepancy": 2.7276470496662186e-15
+      },
+      "lower_over_profile": 0.9796852293865616,
+      "cubic_contrast_variance": 3.9837328731061663,
+      "upper_over_profile": 0.9977090447133121,
+      "species_lower": 720.1901830283704,
+      "species_upper": 733.4399233221685
+    }
+  ]
+}
